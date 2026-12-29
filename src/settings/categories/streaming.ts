@@ -1,10 +1,10 @@
 import type { SettingCategory } from "@/types/settings-schema";
 import StreamingServerList from "@/components/settings/custom/StreamingServerList.vue";
-import IconLucideLibrary from "~icons/lucide/library";
+import IconMaterialSymbolsLibraryMusicRounded from "~icons/material-symbols/library-music-rounded";
 
 const mediaSourceCategory: SettingCategory = {
   id: "mediaSource",
-  icon: IconLucideLibrary,
+  icon: IconMaterialSymbolsLibraryMusicRounded,
   sections: [
     {
       id: "streaming",

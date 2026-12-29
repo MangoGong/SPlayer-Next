@@ -3,10 +3,10 @@ import { useHeartMode } from "@/composables/useHeartMode";
 import { useFmMode } from "@/composables/useFmMode";
 import { toast } from "@/composables/useToast";
 import * as player from "@/core/player";
-import IconDices from "~icons/lucide/dices";
-import IconCalendarDays from "~icons/lucide/calendar-days";
+import IconDices from "~icons/material-symbols/casino-rounded";
+import IconCalendarDays from "~icons/material-symbols/calendar-month-rounded";
 import IconHeart from "~icons/sp/heart-mode";
-import IconRadio from "~icons/lucide/radio";
+import IconRadio from "~icons/material-symbols/radio-rounded";
 
 /**
  * 首页快捷入口

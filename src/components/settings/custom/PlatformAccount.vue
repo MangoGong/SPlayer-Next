@@ -181,7 +181,7 @@ const handleQrSuccess = async (qrProfile?: PlatformProfile): Promise<void> => {
         v-else
         class="size-10 rounded-xl bg-on-surface/6 flex items-center justify-center text-on-surface-variant shrink-0"
       >
-        <IconLucideMusic class="size-5" />
+        <IconMaterialSymbolsMusicNoteRounded class="size-5" />
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-2 text-base">
@@ -211,7 +211,7 @@ const handleQrSuccess = async (qrProfile?: PlatformProfile): Promise<void> => {
         @click="confirmOpen = true"
       >
         <template #icon>
-          <IconLucideUnplug class="size-4" />
+          <IconMaterialSymbolsPowerOffRounded class="size-4" />
         </template>
         {{ t("settings.platformLogin.logout") }}
       </SButton>
@@ -223,7 +223,7 @@ const handleQrSuccess = async (qrProfile?: PlatformProfile): Promise<void> => {
           @click="openCookieModal"
         >
           <template #icon>
-            <IconLucideKey class="size-3.5" />
+            <IconMaterialSymbolsKeyRounded class="size-3.5" />
           </template>
           {{ t("settings.platformLogin.manualCookie") }}
         </SButton>
@@ -236,10 +236,10 @@ const handleQrSuccess = async (qrProfile?: PlatformProfile): Promise<void> => {
         >
           <template #trigger>
             <SButton variant="secondary" size="small" type="primary">
-              <template #icon><IconLucideQrCode class="size-4" /></template>
+              <template #icon><IconMaterialSymbolsQrCode2Rounded class="size-4" /></template>
               {{ t("settings.platformLogin.loginQr") }}
               <template #extra>
-                <IconLucideChevronDown class="size-3.5 ml-0.5 opacity-70" />
+                <IconMaterialSymbolsKeyboardArrowDownRounded class="size-3.5 ml-0.5 opacity-70" />
               </template>
             </SButton>
           </template>
@@ -253,7 +253,7 @@ const handleQrSuccess = async (qrProfile?: PlatformProfile): Promise<void> => {
           type="primary"
           @click="openSingleQrModal"
         >
-          <template #icon><IconLucideQrCode class="size-4" /></template>
+          <template #icon><IconMaterialSymbolsQrCode2Rounded class="size-4" /></template>
           {{ t("settings.platformLogin.loginQr") }}
         </SButton>
       </template>

@@ -386,7 +386,7 @@ const playbackContext = computed<PlaybackContext>(() => ({
     <!-- 空关键词 -->
     <div v-if="!keyword" class="flex-1 flex items-center justify-center">
       <div class="text-center text-on-surface-variant/60">
-        <IconLucideSearch class="size-14 mx-auto mb-4 opacity-30" />
+        <IconMaterialSymbolsSearchRounded class="size-14 mx-auto mb-4 opacity-30" />
         <div class="text-sm">{{ t("search.emptyKeyword") }}</div>
       </div>
     </div>
@@ -394,7 +394,7 @@ const playbackContext = computed<PlaybackContext>(() => ({
     <div v-else-if="error" class="flex-1 flex items-center justify-center px-6">
       <div class="text-center flex flex-col items-center">
         <div class="text-red-500/85 mb-4">
-          <IconLucideTriangleAlert class="size-14 mx-auto mb-3 opacity-50" />
+          <IconMaterialSymbolsWarningRounded class="size-14 mx-auto mb-3 opacity-50" />
           <div class="text-sm font-medium mb-1">{{ t("search.errorTitle") }}</div>
           <div class="text-xs opacity-80 break-all max-w-xs">{{ error }}</div>
         </div>
@@ -405,7 +405,7 @@ const playbackContext = computed<PlaybackContext>(() => ({
           @click="onRetry"
         >
           <template #icon>
-            <IconLucideRotateCw class="size-3.5" />
+            <IconMaterialSymbolsRedoRounded class="size-3.5" />
           </template>
           {{ t("common.retry") }}
         </SButton>
@@ -421,7 +421,7 @@ const playbackContext = computed<PlaybackContext>(() => ({
     <!-- 无结果 -->
     <div v-else-if="isEmptyResult" class="flex-1 flex items-center justify-center">
       <div class="text-center text-on-surface-variant/60">
-        <IconLucideSearchX class="size-14 mx-auto mb-4 opacity-30" />
+        <IconMaterialSymbolsSearchOffRounded class="size-14 mx-auto mb-4 opacity-30" />
         <div class="text-sm mb-1">{{ t("search.noResults") }}</div>
         <div class="text-xs opacity-70">{{ t("search.noResultsHint") }}</div>
       </div>

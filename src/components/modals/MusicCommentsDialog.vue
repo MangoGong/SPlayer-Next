@@ -345,8 +345,8 @@ onBeforeUnmount(() => {
       >
         <SButton circle size="small" type="primary" @click="handleToggleVoice(item)">
           <template #icon>
-            <IconLucidePause v-if="isVoiceActive(item) && voicePlaying" />
-            <IconLucidePlay v-else />
+            <IconMaterialSymbolsPauseRounded v-if="isVoiceActive(item) && voicePlaying" />
+            <IconMaterialSymbolsPlayArrowRounded v-else />
           </template>
         </SButton>
         <SSlider
@@ -408,7 +408,10 @@ onBeforeUnmount(() => {
           v-if="item.voice.tag"
           class="flex items-center gap-1 text-xs leading-5 text-on-surface-variant/70"
         >
-          <IconLucideHeadphones v-if="item.voice.tag.startsWith('🎧')" class="size-3.5 shrink-0" />
+          <IconMaterialSymbolsHeadphonesRounded
+            v-if="item.voice.tag.startsWith('🎧')"
+            class="size-3.5 shrink-0"
+          />
           {{ item.voice.tag.replace(/^🎧️?\s*/u, "") }}
         </div>
       </div>
@@ -446,12 +449,12 @@ onBeforeUnmount(() => {
           >
             <template #trigger>
               <SButton variant="ghost" circle size="small">
-                <template #icon><IconLucideArrowUpDown /></template>
+                <template #icon><IconMaterialSymbolsSwapVertRounded /></template>
               </SButton>
             </template>
           </SPopselect>
           <SButton variant="ghost" circle size="small" :loading="loading" @click="refresh">
-            <template #icon><IconLucideRefreshCw /></template>
+            <template #icon><IconMaterialSymbolsRefreshRounded /></template>
           </SButton>
         </div>
       </div>
@@ -465,7 +468,7 @@ onBeforeUnmount(() => {
           <div class="text-sm">{{ t("comments.loading") }}</div>
         </div>
         <div v-else>
-          <IconLucideMessageCircleOff class="mx-auto mb-3 size-12 opacity-30" />
+          <IconMaterialSymbolsCommentsDisabledRounded class="mx-auto mb-3 size-12 opacity-30" />
           <div class="text-sm">
             {{ t(sources.length ? "comments.empty" : "comments.noSource") }}
           </div>
@@ -532,7 +535,7 @@ onBeforeUnmount(() => {
                     v-if="item.likedCount != null"
                     class="flex shrink-0 items-center gap-1 pt-0.5 text-xs tabular-nums text-on-surface-variant"
                   >
-                    <IconLucideThumbsUp class="size-3.5" />
+                    <IconMaterialSymbolsThumbUpRounded class="size-3.5" />
                     <span>{{ item.likedCount }}</span>
                   </div>
                 </div>
@@ -587,7 +590,7 @@ onBeforeUnmount(() => {
                       v-if="floorReplies[item.id]?.loadingInitial"
                       class="size-3.5 shrink-0"
                     />
-                    <IconLucideChevronDown v-else class="size-3.5 shrink-0" />
+                    <IconMaterialSymbolsKeyboardArrowDownRounded v-else class="size-3.5 shrink-0" />
                   </SButton>
 
                   <div
@@ -627,7 +630,7 @@ onBeforeUnmount(() => {
                               v-if="reply.likedCount"
                               class="ml-auto flex shrink-0 items-center gap-1 tabular-nums text-on-surface-variant"
                             >
-                              <IconLucideThumbsUp class="size-3" />
+                              <IconMaterialSymbolsThumbUpRounded class="size-3" />
                               {{ reply.likedCount }}
                             </span>
                           </div>
@@ -680,7 +683,7 @@ onBeforeUnmount(() => {
                         @click="floorReplies[item.id].expanded = false"
                       >
                         <span>{{ t("comments.collapseReplies") }}</span>
-                        <IconLucideChevronUp class="size-3.5 shrink-0" />
+                        <IconMaterialSymbolsKeyboardArrowUpRounded class="size-3.5 shrink-0" />
                       </SButton>
                     </div>
                   </div>

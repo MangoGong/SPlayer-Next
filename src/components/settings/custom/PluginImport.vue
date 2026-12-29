@@ -82,13 +82,13 @@ const handleImportFromUrl = async (): Promise<void> => {
       <div class="flex items-center gap-2 shrink-0">
         <SButton variant="secondary" size="small" :loading="importing" @click="handleImportLocal">
           <template #icon>
-            <IconLucideFolderOpen class="size-4" />
+            <IconMaterialSymbolsFolderOpenRounded class="size-4" />
           </template>
           {{ t("settings.plugins.importLocal") }}
         </SButton>
         <SButton variant="secondary" size="small" type="primary" @click="openUrlDialog">
           <template #icon>
-            <IconLucideLink class="size-4" />
+            <IconMaterialSymbolsLinkRounded class="size-4" />
           </template>
           {{ t("settings.plugins.importFromUrl") }}
         </SButton>

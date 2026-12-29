@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { AiModelConfig, AiModelProtocol, AiModelSaveInput } from "@shared/types/ai";
 import { toast } from "@/composables/useToast";
-import IconLucideBot from "~icons/lucide/bot";
-import IconLucidePlus from "~icons/lucide/plus";
-import IconLucideEdit from "~icons/lucide/pencil";
-import IconLucideTrash from "~icons/lucide/trash-2";
-import IconLucideCheck from "~icons/lucide/check";
+import IconMaterialSymbolsSmartToyRounded from "~icons/material-symbols/smart-toy-rounded";
+import IconMaterialSymbolsAddRounded from "~icons/material-symbols/add-rounded";
+import IconMaterialSymbolsEditRounded from "~icons/material-symbols/edit-rounded";
+import IconMaterialSymbolsDeleteRounded from "~icons/material-symbols/delete-rounded";
+import IconMaterialSymbolsCheckRounded from "~icons/material-symbols/check-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -170,7 +170,7 @@ onMounted(load);
         </div>
       </div>
       <SButton variant="secondary" size="small" @click="openAdd">
-        <template #icon><IconLucidePlus class="size-4" /></template>
+        <template #icon><IconMaterialSymbolsAddRounded class="size-4" /></template>
         {{ t("settings.aiModel.add") }}
       </SButton>
     </div>
@@ -182,7 +182,7 @@ onMounted(load);
       <div
         class="flex size-12 items-center justify-center rounded-xl bg-on-surface/6 text-on-surface-variant"
       >
-        <IconLucideBot class="size-6" />
+        <IconMaterialSymbolsSmartToyRounded class="size-6" />
       </div>
       <div class="text-sm text-on-surface-variant">{{ t("settings.aiModel.empty") }}</div>
       <div class="text-xs text-on-surface-variant/60">{{ t("settings.aiModel.emptyHint") }}</div>
@@ -219,15 +219,15 @@ onMounted(load);
               :disabled="switchingId !== null"
               @click="handleActivate(item.id)"
             >
-              <template #icon><IconLucideCheck class="size-4" /></template>
+              <template #icon><IconMaterialSymbolsCheckRounded class="size-4" /></template>
               {{ t("common.enable") }}
             </SButton>
             <SButton v-else variant="secondary" size="small" type="primary" disabled>
-              <template #icon><IconLucideCheck class="size-4" /></template>
+              <template #icon><IconMaterialSymbolsCheckRounded class="size-4" /></template>
               {{ t("common.active") }}
             </SButton>
             <SButton variant="secondary" size="small" @click="openEdit(item)">
-              <template #icon><IconLucideEdit class="size-4" /></template>
+              <template #icon><IconMaterialSymbolsEditRounded class="size-4" /></template>
               {{ t("common.edit") }}
             </SButton>
             <SButton
@@ -236,7 +236,7 @@ onMounted(load);
               type="error"
               @click="openRemoveConfirm(item.id)"
             >
-              <template #icon><IconLucideTrash class="size-4" /></template>
+              <template #icon><IconMaterialSymbolsDeleteRounded class="size-4" /></template>
               {{ t("common.delete") }}
             </SButton>
           </div>

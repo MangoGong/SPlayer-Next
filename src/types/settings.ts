@@ -139,6 +139,8 @@ export interface LyricSettings {
   autoGenerateWordByWord: boolean;
   /** 中文繁简转换模式（基于 OpenCC） */
   cjkTransform: CjkTransformMode;
+  /** 修复日文歌词中混入的简体汉字（转为日本新字体） */
+  repairJapaneseKanji: boolean;
   /** 字号随窗口高度调整 */
   adaptiveFontSize: boolean;
   /** 歌词主行字号（px） */

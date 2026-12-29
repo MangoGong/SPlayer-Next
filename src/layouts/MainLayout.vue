@@ -6,6 +6,7 @@ import { useOrpheusProtocol } from "@/composables/useOrpheusProtocol";
 import { useExternalFileHandler } from "@/composables/useExternalFileHandler";
 import { useResponsiveLayout } from "@/composables/useResponsiveLayout";
 import { useRouteScrollMemory } from "@/composables/useRouteScrollMemory";
+import { useWindowControls } from "@/composables/useWindowControls";
 import { coverTransitionActive, installCoverTransitions } from "@/services/coverTransition";
 import {
   fullPlayerReady,
@@ -18,6 +19,7 @@ const router = useRouter();
 const status = useStatusStore();
 const settings = useSettingsStore();
 const { sidebarCollapsed } = useResponsiveLayout();
+const { decorationStyle } = useWindowControls();
 
 // 接入 orpheus 协议唤起与外部音频文件播放
 useOrpheusProtocol();
@@ -111,13 +113,12 @@ onBeforeUnmount(() => {
   fullPlayerReady.value = false;
 });
 
-/** 侧边栏样式 */
+/** 侧边栏样式（保留 default / sidebar-full / floating 三种模式，统一去硬边框改色调表面分离） */
 const sidebarClass = computed(() => {
   const classes: string[] = [];
   if (appearance.layoutMode === "floating") {
-    classes.push("ml-3 mt-3 mb-3 rounded-xl border border-solid border-primary/10");
+    classes.push("ml-3 mt-3 mb-3 rounded-[24px] shadow-md3-1");
   } else {
-    classes.push("border-r border-r-solid border-r-primary/10");
     if (showPlayerBar.value && appearance.layoutMode === "default") classes.push("mb-20");
   }
   return classes.join(" ");
@@ -130,13 +131,14 @@ const mainMarginClass = computed(() =>
 
 /** 外层播放条样式 */
 const playerBarWrapperClass = computed(() => {
-  const base = "fixed bottom-0 z-50 transition-[left] duration-300 pointer-events-none";
+  const base =
+    "fixed bottom-0 z-50 transition-[left] duration-300 ease-md-spatial pointer-events-none";
   const collapsed = sidebarCollapsed.value;
   switch (appearance.layoutMode) {
     case "sidebar-full":
       return `${base} ${collapsed ? "left-16" : "left-60"} right-0`;
     case "floating":
-      return `${base} ${collapsed ? "left-[76px]" : "left-[252px]"} right-0 px-4 pb-6`;
+      return `${base} ${collapsed ? "left-[76px]" : "left-[252px]"} right-0 px-5 pb-4`;
     default:
       return `${base} left-0 right-0`;
   }
@@ -148,9 +150,9 @@ const playerBarInnerClass = computed(() => {
   const base = isPlayerExpanded.value ? "pointer-events-none" : "pointer-events-auto";
   switch (appearance.layoutMode) {
     case "floating":
-      return `${base} mx-auto max-w-4xl glass-panel rounded-full shadow-xl border border-solid border-primary/10`;
+      return `${base} mx-auto max-w-4xl rounded-[28px] bg-surface-container-high/88 backdrop-blur-2xl backdrop-saturate-150 shadow-md3-3 border border-solid border-outline-variant/20`;
     default:
-      return `${base} h-20 bg-surface-panel border-t border-t-solid border-t-primary/10`;
+      return `${base} h-20 bg-surface-container-high shadow-md3-1`;
   }
 });
 </script>
@@ -164,16 +166,24 @@ const playerBarInnerClass = computed(() => {
   >
     <!-- 侧边栏 -->
     <aside
-      class="shrink-0 bg-surface-panel overflow-y-auto z-10 transition-[width,margin] duration-300"
+      class="shrink-0 bg-surface-container-low overflow-y-auto z-10 transition-[width,margin,border-radius] duration-300 ease-md-spatial"
       :class="[sidebarCollapsed ? 'w-16' : 'w-60', sidebarClass]"
     >
       <SideBar />
     </aside>
 
     <!-- 右侧主区域 -->
-    <div class="flex-1 flex flex-col min-w-0 min-h-0" :class="mainMarginClass">
-      <!-- 顶部导航 -->
-      <header class="h-16 shrink-0 flex items-center px-3">
+    <div
+      class="flex-1 flex flex-col min-w-0 min-h-0 bg-surface overflow-hidden"
+      :class="[mainMarginClass, appearance.layoutMode !== 'floating' && 'rounded-tl-[28px]']"
+    >
+      <!-- 顶部导航（根据 KDE / 系统配置启用局部毛玻璃顶栏） -->
+      <header
+        class="h-16 shrink-0 flex items-center px-3.5 z-20 transition-colors duration-240 ease-md-effects"
+        :class="
+          decorationStyle.enableBlur ? 'bg-surface/75 backdrop-blur-xl backdrop-saturate-150' : ''
+        "
+      >
         <NavHeader />
       </header>
 

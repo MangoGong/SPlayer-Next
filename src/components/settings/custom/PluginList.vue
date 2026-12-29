@@ -193,7 +193,7 @@ const refreshMarket = async (): Promise<void> => {
         :loading="refreshing"
         @click="refreshMarket"
       >
-        <template #icon><IconLucideRefreshCw class="size-4" /></template>
+        <template #icon><IconMaterialSymbolsRefreshRounded class="size-4" /></template>
         {{ t("common.refreshCache") }}
       </SButton>
     </div>
@@ -208,7 +208,7 @@ const refreshMarket = async (): Promise<void> => {
         <div
           class="size-12 rounded-xl bg-on-surface/6 flex items-center justify-center text-on-surface-variant"
         >
-          <IconLucidePuzzle class="size-6" />
+          <IconMaterialSymbolsExtensionRounded class="size-6" />
         </div>
         <div class="text-sm text-on-surface-variant">{{ t("settings.plugins.empty") }}</div>
         <div class="text-xs text-on-surface-variant/60">{{ t("settings.plugins.emptyHint") }}</div>
@@ -239,12 +239,12 @@ const refreshMarket = async (): Promise<void> => {
     >
       <span>{{ t("settings.plugins.publishHint") }}</span>
       <SButton variant="text" type="primary" size="tiny" @click="openExternal(SUBMIT_URL)">
-        <template #icon><IconLucideUpload /></template>
+        <template #icon><IconMaterialSymbolsUploadRounded /></template>
         {{ t("settings.plugins.publishAction") }}
       </SButton>
       <span class="opacity-40">·</span>
       <SButton variant="text" type="primary" size="tiny" @click="openExternal(DOCS_URL)">
-        <template #icon><IconLucideBookOpen /></template>
+        <template #icon><IconMaterialSymbolsMenuBookRounded /></template>
         {{ t("settings.plugins.docs") }}
       </SButton>
     </div>
@@ -293,7 +293,7 @@ const refreshMarket = async (): Promise<void> => {
         <div class="flex items-center gap-2 text-sm">
           <STag type="default" size="small">v{{ updateDialogInfo.manifest.version }}</STag>
           <template v-if="updateDialogInfo.updateInfo.version">
-            <IconLucideArrowRight class="size-4 text-on-surface-variant/50" />
+            <IconMaterialSymbolsArrowForwardRounded class="size-4 text-on-surface-variant/50" />
             <STag type="primary" size="small">v{{ updateDialogInfo.updateInfo.version }}</STag>
           </template>
         </div>

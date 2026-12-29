@@ -41,11 +41,11 @@ const handleSelect = (item: DropdownMenuItem): void => {
 
 /** 内容区域样式 */
 const contentClass =
-  "min-w-32 max-w-52 rounded-lg bg-surface-bright shadow-lg p-1 text-sm data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out";
+  "min-w-36 max-w-56 rounded-[20px] bg-surface-container-highest border border-solid border-outline-variant/25 shadow-md3-2 p-1.5 text-sm data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out";
 
 /** 菜单项样式 */
 const menuItemClass =
-  "flex items-center gap-2 px-2 py-1.5 rounded-md text-on-surface outline-none select-none cursor-pointer data-[highlighted]:bg-on-surface/12 data-[disabled]:opacity-40 data-[disabled]:pointer-events-none";
+  "flex items-center gap-2.5 px-3 py-2 rounded-xl text-on-surface outline-none select-none cursor-pointer transition-colors duration-180 ease-md-effects data-[highlighted]:bg-secondary-container data-[highlighted]:text-on-secondary-container data-[disabled]:opacity-40 data-[disabled]:pointer-events-none";
 </script>
 
 <template>
@@ -71,7 +71,7 @@ const menuItemClass =
             <ContextMenuSubTrigger :disabled="item.disabled" :class="menuItemClass">
               <component :is="item.icon" v-if="item.icon" class="size-3.5 opacity-60 shrink-0" />
               <span class="flex-1">{{ item.label }}</span>
-              <IconLucideChevronRight class="size-3 opacity-40 shrink-0" />
+              <IconMaterialSymbolsChevronRightRounded class="size-4 opacity-50 shrink-0" />
             </ContextMenuSubTrigger>
             <ContextMenuPortal>
               <ContextMenuSubContent

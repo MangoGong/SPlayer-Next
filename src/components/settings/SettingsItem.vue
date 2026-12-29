@@ -3,10 +3,15 @@ import type { SettingItem } from "@/types/settings-schema";
 import { useSettingModel } from "@/settings/useSettingModel";
 import { dialog } from "@/composables/useDialog";
 
-const props = defineProps<{
-  item: SettingItem;
-  highlightKey?: string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    item: SettingItem;
+    highlightKey?: string;
+    /** MD3E 分组圆角列表中的位置 */
+    groupPosition?: "single" | "first" | "middle" | "last";
+  }>(),
+  { groupPosition: "single" },
+);
 
 const { t } = useI18n();
 
@@ -77,6 +82,33 @@ const isChildrenActive = computed(() => {
 const isDisabled = computed(() => props.item.disabled?.() ?? false);
 const isVisible = computed(() => props.item.visible?.() ?? true);
 
+const visibleChildren = computed(() => {
+  if (!props.item.children?.length) return [];
+  if (props.item.hideChildren && !isChildrenActive.value) return [];
+  return props.item.children.filter((child) => !child.visible || child.visible());
+});
+
+const hasVisibleChildren = computed(() => visibleChildren.value.length > 0);
+
+/** 按 MD3E 分组圆角规范计算当前卡片的圆角类（首/中/末分段圆角） */
+const cardRadiusClass = computed(() => {
+  const pos = props.groupPosition;
+  const hasKids = hasVisibleChildren.value;
+  const topRound = pos === "single" || pos === "first" ? "rounded-t-[22px]" : "rounded-t-[6px]";
+  const bottomRound =
+    !hasKids && (pos === "single" || pos === "last") ? "rounded-b-[22px]" : "rounded-b-[6px]";
+  return `${topRound} ${bottomRound}`;
+});
+
+/** 计算子项在父项分组中的位置，保证末个子项继承外层底圆角 */
+const childGroupPosition = (index: number): "single" | "first" | "middle" | "last" => {
+  const isLastChild = index === visibleChildren.value.length - 1;
+  if (isLastChild && (props.groupPosition === "last" || props.groupPosition === "single")) {
+    return "last";
+  }
+  return "middle";
+};
+
 const descriptionText = computed(() =>
   t(props.item.descriptionKey ?? `settings.${props.item.key}.description`),
 );
@@ -93,8 +125,8 @@ const descriptionText = computed(() =>
     />
     <div
       v-else
-      class="flex items-center justify-between gap-4 rounded-xl bg-surface-panel border border-solid border-outline-variant/15 px-4 py-3.5 transition-all duration-300"
-      :class="highlightKey === item.key ? 'animate-highlight-pulse' : ''"
+      class="flex items-center justify-between gap-4 bg-surface-container-low hover:bg-surface-container px-4.5 py-3.5 transition-[background-color,border-radius,box-shadow] duration-220 ease-md-effects"
+      :class="[cardRadiusClass, highlightKey === item.key ? 'animate-highlight-pulse' : '']"
     >
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-2 text-base">
@@ -193,15 +225,16 @@ const descriptionText = computed(() =>
       </div>
     </div>
     <div
-      v-if="item.children?.length && (!item.hideChildren || isChildrenActive)"
-      class="mt-2.5 flex flex-col gap-2.5 transition-opacity duration-200"
+      v-if="hasVisibleChildren"
+      class="mt-0.75 flex flex-col gap-0.75 transition-opacity duration-200"
       :class="isChildrenActive ? '' : 'opacity-50 pointer-events-none'"
     >
       <SettingsItem
-        v-for="child in item.children"
+        v-for="(child, ci) in visibleChildren"
         :key="child.key"
         :item="child"
         :highlight-key="highlightKey"
+        :group-position="childGroupPosition(ci)"
       />
     </div>
   </div>

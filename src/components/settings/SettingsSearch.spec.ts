@@ -27,7 +27,7 @@ const mountSearch = (locale: "zh-CN" | "en-US" = "zh-CN") => {
     global: {
       plugins: [i18n],
       components: { SInput },
-      stubs: { IconLucideSearch: true, IconLucideX: true },
+      stubs: { IconMaterialSymbolsSearchRounded: true, IconMaterialSymbolsCloseRounded: true },
     },
   });
   return i18n;

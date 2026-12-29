@@ -94,21 +94,21 @@ const onKeydown = (event: KeyboardEvent): void => {
       role="checkbox"
       :tabindex="mergedDisabled ? -1 : 0"
       :aria-checked="indeterminate ? 'mixed' : checked ? 'true' : 'false'"
-      class="shrink-0 inline-flex items-center justify-center border border-solid outline-none transition-[background-color,border-color,color,box-shadow] duration-200"
+      class="shrink-0 inline-flex items-center justify-center border-2 border-solid outline-none transition-[background-color,border-color,color,transform] duration-220 ease-md-spatial active:scale-90"
       :class="[
         sizeClassMap[mergedSize],
-        'rounded-[5px]',
+        'rounded-[6px]',
         checked || indeterminate
           ? 'bg-primary border-primary text-on-primary'
-          : 'bg-transparent border-on-surface/35 text-transparent hover:border-on-surface/55',
+          : 'bg-transparent border-outline text-transparent hover:border-on-surface',
       ]"
       @keydown="onKeydown"
     >
-      <IconLucideMinus
+      <IconMaterialSymbolsRemoveRounded
         v-if="indeterminate"
         :class="[iconSizeClassMap[mergedSize], 'pointer-events-none']"
       />
-      <IconLucideCheck
+      <IconMaterialSymbolsCheckRounded
         v-else-if="checked"
         :class="[iconSizeClassMap[mergedSize], 'pointer-events-none']"
       />

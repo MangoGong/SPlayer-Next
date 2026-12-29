@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import SButton from "./SButton.vue";
-import IconLucideX from "~icons/lucide/x";
+import IconMaterialSymbolsCloseRounded from "~icons/material-symbols/close-rounded";
 
 export interface STagProps {
   /** 颜色类型 */
@@ -105,7 +105,7 @@ const closeBtn = computed(() => closeBtnSize[props.size]);
   <span
     class="inline-flex items-center justify-center select-none whitespace-nowrap"
     :class="[
-      round || circle ? 'rounded-full' : isTinyOutline ? 'rounded' : 'rounded-md',
+      round || circle ? 'rounded-full' : isTinyOutline ? 'rounded-md' : 'rounded-full',
       isTinyOutline ? 'font-bold' : 'font-medium',
       sizeClass,
       variantClass,
@@ -121,7 +121,7 @@ const closeBtn = computed(() => closeBtnSize[props.size]);
       :icon-size="closeBtn.icon"
       @click.stop="$emit('close')"
     >
-      <template #icon><IconLucideX /></template>
+      <template #icon><IconMaterialSymbolsCloseRounded /></template>
     </SButton>
   </span>
 </template>

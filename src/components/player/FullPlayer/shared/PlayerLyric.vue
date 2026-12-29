@@ -37,7 +37,7 @@ const { start: startTick, stop: stopTick } = usePlaybackTime((currentMs) => {
 /** 仅在歌词实际可见时推送时间并运行渲染器 */
 const syncActivity = (): void => {
   if (lyricMounted.value && contentActive.value && props.visible) {
-    lyricRef.value?.setCurrentTime(lyricTimeMs());
+    lyricRef.value?.setCurrentTime(lyricTimeMs(), true);
     lyricRef.value?.resume();
     startTick();
   } else {
@@ -106,6 +106,33 @@ const lyricSubFontSize = computed(() => {
     ? `max(12px, calc(${settings.lyric.translationFontSize} / 1080 * 100vh))`
     : `${settings.lyric.translationFontSize}px`;
 });
+/** 默认歌词字体回退链（优先可变 Inter 与 Noto Sans SC/JP，保持苹果歌词视觉质感） */
+const DEFAULT_LYRIC_FONT =
+  '"MD3-Inter-VF", "Inter", "MD3-NotoSansSC-VF", "Noto Sans SC", "MD3-NotoSansJP-VF", "Noto Sans JP", sans-serif';
+
+/** 日文歌词默认回退链（优先可变日文字体，缺字时回退至可变简体字体保持字重一致） */
+const DEFAULT_LYRIC_FONT_JA =
+  '"MD3-Inter-VF", "Inter", "MD3-NotoSansJP-VF", "Noto Sans JP", "MD3-NotoSansSC-VF", "Noto Sans SC", sans-serif';
+
+/** 韩文歌词默认回退链（缺字时回退至可变 CJK 字体保持字重一致） */
+const DEFAULT_LYRIC_FONT_KO =
+  '"MD3-Inter-VF", "Inter", "Noto Sans CJK KR", "Noto Sans KR", "MD3-NotoSansSC-VF", "Noto Sans SC", "MD3-NotoSansJP-VF", "Noto Sans JP", sans-serif';
+
+const lyricFontFamily = computed(() => settings.lyric.fontFamily || DEFAULT_LYRIC_FONT);
+
+const lyricFontJa = computed(
+  () =>
+    settings.lyric.fontFamilyJapanese ||
+    (settings.lyric.fontFamily ? undefined : DEFAULT_LYRIC_FONT_JA),
+);
+
+const lyricFontKo = computed(
+  () =>
+    settings.lyric.fontFamilyKorean ||
+    (settings.lyric.fontFamily ? undefined : DEFAULT_LYRIC_FONT_KO),
+);
+
+const lyricFontVariation = computed(() => `"wght" ${settings.lyric.fontWeight}`);
 </script>
 
 <template>
@@ -119,10 +146,11 @@ const lyricSubFontSize = computed(() => {
         '--lp-credit-opacity': '1',
         '--lp-sub-font-size': lyricSubFontSize,
         fontWeight: String(settings.lyric.fontWeight),
-        fontFamily: settings.lyric.fontFamily || undefined,
+        fontVariationSettings: lyricFontVariation,
+        fontFamily: lyricFontFamily,
         '--lyric-font-zh': settings.lyric.fontFamilyChinese || undefined,
-        '--lyric-font-ja': settings.lyric.fontFamilyJapanese || undefined,
-        '--lyric-font-ko': settings.lyric.fontFamilyKorean || undefined,
+        '--lyric-font-ja': lyricFontJa,
+        '--lyric-font-ko': lyricFontKo,
         '--lyric-font-latin': settings.lyric.fontFamilyLatin || undefined,
         mixBlendMode: settings.lyric.lyricBlendMode,
       }"

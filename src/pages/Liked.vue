@@ -9,8 +9,8 @@ import { useUserStore } from "@/stores/user";
 import { useStatusStore } from "@/stores/status";
 import SongList from "@/components/list/SongList.vue";
 import * as player from "@/core/player";
-import IconLucideListChecks from "~icons/lucide/list-checks";
-import IconLucideRefreshCw from "~icons/lucide/refresh-cw";
+import IconMaterialSymbolsChecklistRounded from "~icons/material-symbols/checklist-rounded";
+import IconMaterialSymbolsRefreshRounded from "~icons/material-symbols/refresh-rounded";
 
 const { t } = useI18n();
 const library = useLibraryStore();
@@ -90,13 +90,13 @@ const moreMenuItems = computed<DropdownMenuItem[]>(() => {
     items.push({
       key: "refresh",
       label: t("common.refreshCache"),
-      icon: markRaw(IconLucideRefreshCw),
+      icon: markRaw(IconMaterialSymbolsRefreshRounded),
     });
   }
   items.push({
     key: "batch",
     label: t("songList.batch.manage"),
-    icon: markRaw(IconLucideListChecks),
+    icon: markRaw(IconMaterialSymbolsChecklistRounded),
   });
   return items;
 });
@@ -121,7 +121,7 @@ const handleMoreMenu = (key: string): void => {
             v-if="currentTracks.length > 0"
             class="text-sm text-on-surface-variant/50 flex items-center gap-1"
           >
-            <IconLucideMusic class="size-3.5" />
+            <IconMaterialSymbolsMusicNoteRounded class="size-3.5" />
             {{ t("common.totalSongs", { count: currentTracks.length }) }}
           </span>
         </div>
@@ -136,7 +136,7 @@ const handleMoreMenu = (key: string): void => {
             @click="handlePlayAll"
           >
             <template #icon>
-              <IconLucidePlay />
+              <IconMaterialSymbolsPlayArrowRounded />
             </template>
             {{ t("common.playAll") }}
           </SButton>
@@ -144,7 +144,7 @@ const handleMoreMenu = (key: string): void => {
             <template #trigger>
               <SButton variant="secondary" circle>
                 <template #icon>
-                  <IconLucideEllipsis />
+                  <IconMaterialSymbolsMoreHorizRounded />
                 </template>
               </SButton>
             </template>
@@ -160,7 +160,9 @@ const handleMoreMenu = (key: string): void => {
             data-search-input
           >
             <template #prefix>
-              <IconLucideSearch class="size-4 text-on-surface-variant/40 shrink-0" />
+              <IconMaterialSymbolsSearchRounded
+                class="size-4 text-on-surface-variant/40 shrink-0"
+              />
             </template>
           </SInput>
           <div class="w-48">

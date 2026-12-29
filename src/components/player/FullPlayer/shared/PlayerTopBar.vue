@@ -53,7 +53,7 @@ const selectLayout = (layout: PlayerLayout): void => {
       >
         <template #trigger>
           <SButton type="cover" variant="ghost" circle :size="40">
-            <template #icon><IconLucideLayoutTemplate /></template>
+            <template #icon><IconMaterialSymbolsDashboardRounded /></template>
           </SButton>
         </template>
         <div class="flex flex-col gap-2.5">
@@ -120,8 +120,8 @@ const selectLayout = (layout: PlayerLayout): void => {
       </SPopover>
       <SButton type="cover" variant="ghost" circle :size="40" @click="toggleFullscreen">
         <template #icon>
-          <IconLucideMinimize v-if="isFullscreen" />
-          <IconLucideMaximize v-else />
+          <IconMaterialSymbolsFullscreenExitRounded v-if="isFullscreen" />
+          <IconMaterialSymbolsFullscreenRounded v-else />
         </template>
       </SButton>
       <WindowControls cover />

@@ -55,17 +55,17 @@ const contentClass = computed(() => {
     "fixed top-0 bottom-0 flex flex-col focus:outline-none",
     props.cover
       ? "bg-transparent text-cover shadow-none"
-      : "bg-surface-bright text-on-surface shadow-xl",
+      : "bg-surface-container-high text-on-surface shadow-md3-3 border border-solid border-outline-variant/20",
   ];
 
   if (props.side === "left") {
     base.push(
-      "left-0 rounded-r-3",
+      "left-0 rounded-r-[28px] border-l-0",
       "data-[state=open]:animate-drawer-in-left data-[state=closed]:animate-drawer-out-left",
     );
   } else {
     base.push(
-      "right-0 rounded-l-3",
+      "right-0 rounded-l-[28px] border-r-0",
       "data-[state=open]:animate-drawer-in-right data-[state=closed]:animate-drawer-out-right",
     );
   }
@@ -115,7 +115,7 @@ const contentClass = computed(() => {
               class="ml-auto shrink-0"
             >
               <template #icon>
-                <IconLucideX />
+                <IconMaterialSymbolsCloseRounded />
               </template>
             </SButton>
           </DialogClose>

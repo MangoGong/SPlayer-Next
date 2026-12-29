@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import IconKeyboard from "~icons/lucide/keyboard";
-import IconCheck from "~icons/lucide/check";
-import IconChevronLeft from "~icons/lucide/chevron-left";
+import IconKeyboard from "~icons/material-symbols/keyboard-rounded";
+import IconCheck from "~icons/material-symbols/check-rounded";
+import IconChevronLeft from "~icons/material-symbols/chevron-left-rounded";
 
 const { t } = useI18n();
 defineProps<{ loading?: boolean }>();

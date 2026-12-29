@@ -2,7 +2,7 @@ import type { SettingCategory, SettingItem } from "@/types/settings-schema";
 import { defaultSystemConfig } from "@shared/defaults/settings";
 import type { Platform } from "@shared/types/platform";
 import PlatformAccount from "@/components/settings/custom/PlatformAccount.vue";
-import IconLucideUserRoundCog from "~icons/lucide/user-round-cog";
+import IconMaterialSymbolsManageAccountsRounded from "~icons/material-symbols/manage-accounts-rounded";
 
 /**
  * 复用账号设置行和登录方式的搜索词
@@ -23,7 +23,7 @@ const accountItem = (key: string, platform: Platform, keywords: string[] = []): 
 
 const platformCategory: SettingCategory = {
   id: "platformConfig",
-  icon: IconLucideUserRoundCog,
+  icon: IconMaterialSymbolsManageAccountsRounded,
   sections: [
     {
       id: "ncmPlatform",

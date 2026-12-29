@@ -1,10 +1,10 @@
 import type { SettingCategory } from "@/types/settings-schema";
 import SkipKeywordsConfig from "@/components/settings/custom/SkipKeywordsConfig.vue";
-import IconLucideSettings from "~icons/lucide/settings";
+import IconMaterialSymbolsSettingsRounded from "~icons/material-symbols/settings-rounded";
 
 const otherCategory: SettingCategory = {
   id: "other",
-  icon: IconLucideSettings,
+  icon: IconMaterialSymbolsSettingsRounded,
   sections: [
     {
       id: "preset",

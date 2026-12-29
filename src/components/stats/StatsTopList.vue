@@ -6,9 +6,9 @@ import * as player from "@/core/player";
 import { navigateToAlbum, navigateToArtist } from "@/utils/navigate";
 import { formatCompact } from "@/utils/format";
 import { useLibraryStore } from "@/stores/library";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideDisc3 from "~icons/lucide/disc-3";
-import IconLucideUser from "~icons/lucide/user";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsAlbumRounded from "~icons/material-symbols/album-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
 
 /** 榜单卡片内的排行项 */
 interface RankItem {
@@ -90,7 +90,7 @@ const sections = computed<RankSection[]>(() => [
   {
     id: "songs",
     title: t("stats.topSongs"),
-    icon: IconLucideMusic,
+    icon: IconMaterialSymbolsMusicNoteRounded,
     circle: false,
     items: songItems.value,
     onClick: (item) => playSong(item.track),
@@ -98,7 +98,7 @@ const sections = computed<RankSection[]>(() => [
   {
     id: "albums",
     title: t("stats.topAlbums"),
-    icon: IconLucideDisc3,
+    icon: IconMaterialSymbolsAlbumRounded,
     circle: false,
     items: albumItems.value,
     onClick: (item) =>
@@ -111,7 +111,7 @@ const sections = computed<RankSection[]>(() => [
   {
     id: "artists",
     title: t("stats.topArtists"),
-    icon: IconLucideUser,
+    icon: IconMaterialSymbolsPersonRounded,
     circle: true,
     items: artistItems.value,
     onClick: (item) =>

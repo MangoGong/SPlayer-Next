@@ -6,7 +6,7 @@ import LocalLyricRepoConfig from "@/components/settings/custom/LocalLyricRepoCon
 import LyricSourceOrderConfig from "@/components/settings/custom/LyricSourceOrderConfig.vue";
 import LyricFormatOrderConfig from "@/components/settings/custom/LyricFormatOrderConfig.vue";
 import ExcludeLyricsConfig from "@/components/settings/custom/ExcludeLyricsConfig.vue";
-import IconLucideMic2 from "~icons/lucide/mic-2";
+import IconMaterialSymbolsMicExternalOnRounded from "~icons/material-symbols/mic-external-on-rounded";
 
 /** 来源偏好选项：auto + 全部平台（来自平台总表）+ self */
 const lyricSourcePreferenceOptions = [
@@ -23,7 +23,7 @@ const lyricEngine = () => useSettingsStore().lyric.engine;
 
 const lyricCategory: SettingCategory = {
   id: "lyric",
-  icon: IconLucideMic2,
+  icon: IconMaterialSymbolsMicExternalOnRounded,
   sections: [
     {
       id: "lyricContent",
@@ -86,6 +86,12 @@ const lyricCategory: SettingCategory = {
             { value: "t2jp", labelKey: "settings.cjkTransform.t2jp" },
           ],
           defaultValue: "none",
+        },
+        {
+          key: "repairJapaneseKanji",
+          type: "switch",
+          binding: { store: "settings", path: "lyric.repairJapaneseKanji" },
+          defaultValue: true,
         },
       ],
     },
@@ -200,9 +206,9 @@ const lyricCategory: SettingCategory = {
           binding: { store: "settings", path: "lyric.fontWeight" },
           min: 100,
           max: 900,
-          step: 100,
-          defaultValue: 700,
-          marks: { 100: "100", 400: "400", 700: "700", 900: "900" },
+          step: 50,
+          defaultValue: 750,
+          marks: { 100: "100", 400: "400", 750: "750", 900: "900" },
         },
         {
           key: "lyricBlendMode",

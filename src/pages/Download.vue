@@ -6,10 +6,10 @@ import type { TabItem } from "@/components/ui/STabs.vue";
 import { useDownloadStore } from "@/stores/download";
 import { dialog } from "@/composables/useDialog";
 import DownloadList from "@/components/list/DownloadList.vue";
-import IconLucidePlay from "~icons/lucide/play";
-import IconLucideTrash2 from "~icons/lucide/trash-2";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideDownload from "~icons/lucide/download";
+import IconMaterialSymbolsPlayArrowRounded from "~icons/material-symbols/play-arrow-rounded";
+import IconMaterialSymbolsDeleteRounded from "~icons/material-symbols/delete-rounded";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsDownloadRounded from "~icons/material-symbols/download-rounded";
 
 const { t } = useI18n();
 const downloadStore = useDownloadStore();
@@ -65,7 +65,7 @@ onMounted(() => void downloadStore.init());
           {{ t("download.title") }}
         </h1>
         <span class="flex items-center gap-1.5 text-sm text-on-surface-variant/50 shrink-0">
-          <IconLucideMusic class="size-3.5" />
+          <IconMaterialSymbolsMusicNoteRounded class="size-3.5" />
           {{ t("common.totalSongs", { count: currentTasks.length }) }}
         </span>
       </div>
@@ -86,11 +86,11 @@ onMounted(() => void downloadStore.init());
             :disabled="currentTasks.length === 0"
             @click="listRef?.playAll()"
           >
-            <template #icon><IconLucidePlay /></template>
+            <template #icon><IconMaterialSymbolsPlayArrowRounded /></template>
             {{ t("common.playAll") }}
           </SButton>
           <SButton variant="secondary" round :disabled="!hasFinished" @click="requestClearFinished">
-            <template #icon><IconLucideTrash2 /></template>
+            <template #icon><IconMaterialSymbolsDeleteRounded /></template>
             {{ t("download.clearFinished") }}
           </SButton>
         </div>
@@ -102,7 +102,7 @@ onMounted(() => void downloadStore.init());
       <DownloadList v-if="currentTasks.length > 0" ref="listRef" :tasks="currentTasks" />
       <div v-else class="h-full flex items-center justify-center">
         <div class="text-center text-on-surface-variant/50">
-          <IconLucideDownload class="size-12 mx-auto mb-3 opacity-30" />
+          <IconMaterialSymbolsDownloadRounded class="size-12 mx-auto mb-3 opacity-30" />
           <div class="text-sm">{{ emptyText }}</div>
         </div>
       </div>

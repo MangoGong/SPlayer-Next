@@ -67,7 +67,7 @@ const onClear = (): void => {
           :disabled="queueLength === 0"
           @click="scrollToCurrent"
         >
-          <template #icon><IconLucideLocate /></template>
+          <template #icon><IconMaterialSymbolsMyLocationRounded /></template>
         </SButton>
         <SButton
           variant="ghost"
@@ -76,10 +76,10 @@ const onClear = (): void => {
           :disabled="queueLength === 0"
           @click="clearConfirmOpen = true"
         >
-          <template #icon><IconLucideTrash2 /></template>
+          <template #icon><IconMaterialSymbolsDeleteRounded /></template>
         </SButton>
         <SButton variant="ghost" circle size="small" @click="$emit('close')">
-          <template #icon><IconLucideX /></template>
+          <template #icon><IconMaterialSymbolsCloseRounded /></template>
         </SButton>
       </div>
     </div>
@@ -138,7 +138,7 @@ const onClear = (): void => {
                 class="opacity-0 group-hover:opacity-100"
                 @click.stop="removeAt(index)"
               >
-                <template #icon><IconLucideX /></template>
+                <template #icon><IconMaterialSymbolsCloseRounded /></template>
               </SButton>
             </div>
           </div>
@@ -148,7 +148,7 @@ const onClear = (): void => {
     <!-- 空 -->
     <div v-else class="flex-1 flex items-center justify-center text-on-surface-variant/50">
       <div class="text-center">
-        <IconLucideListMusic class="size-8 mx-auto mb-1.5 opacity-40" />
+        <IconMaterialSymbolsQueueMusicRounded class="size-8 mx-auto mb-1.5 opacity-40" />
         <div class="text-xs">{{ t("playlist.empty") }}</div>
       </div>
     </div>

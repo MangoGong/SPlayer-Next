@@ -6,7 +6,7 @@ import { useHotkeyRecorder } from "@/core/hotkey/recorder";
 import { formatAccelerator } from "@shared/utils/accelerator";
 import { toast } from "@/composables/useToast";
 import { dialog } from "@/composables/useDialog";
-import IconLucideRotateCcw from "~icons/lucide/rotate-ccw";
+import IconMaterialSymbolsUndoRounded from "~icons/material-symbols/undo-rounded";
 import { isMac } from "@/utils/config";
 
 defineOptions({ inheritAttrs: false });
@@ -288,7 +288,7 @@ const errorTitleOf = (id: HotkeyActionId, scope: Scope): string => {
               :title="t('settings.hotkeys.resetRow')"
               @click="resetSingle(action.id)"
             >
-              <template #icon><IconLucideRotateCcw /></template>
+              <template #icon><IconMaterialSymbolsUndoRounded /></template>
             </SButton>
           </div>
           <SDivider v-if="idx < group.actions.length - 1" />

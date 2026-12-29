@@ -181,3 +181,51 @@ provide(fullPlayerContextKey, {
     </Transition>
   </Teleport>
 </template>
+
+<style scoped>
+/* 全屏播放页统一采用 Inter + Noto Sans 可变字体栈（覆盖主界面圆角字体） */
+.player-panel {
+  font-family: var(
+    --user-font,
+    "MD3-Inter-VF",
+    "Inter",
+    "MD3-NotoSansSC-VF",
+    "Noto Sans SC",
+    "MD3-NotoSansJP-VF",
+    "Noto Sans JP",
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Noto Color Emoji"
+  );
+  font-variation-settings: normal;
+}
+
+.player-panel :deep(:lang(ja)) {
+  font-family: var(
+    --lyric-font-ja,
+    "MD3-Inter-VF",
+    "Inter",
+    "MD3-NotoSansJP-VF",
+    "Noto Sans JP",
+    "MD3-NotoSansSC-VF",
+    "Noto Sans SC",
+    sans-serif
+  );
+}
+
+.player-panel :deep(:lang(ko)) {
+  font-family: var(
+    --lyric-font-ko,
+    "MD3-Inter-VF",
+    "Inter",
+    "Noto Sans CJK KR",
+    "Noto Sans KR",
+    "MD3-NotoSansSC-VF",
+    "Noto Sans SC",
+    "MD3-NotoSansJP-VF",
+    "Noto Sans JP",
+    sans-serif
+  );
+}
+</style>

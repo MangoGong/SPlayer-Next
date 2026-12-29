@@ -85,7 +85,9 @@ const openAlbum = (item: CoverItem): void => {
       <!-- 问候 -->
       <header class="flex items-start justify-between gap-6">
         <div class="min-w-0">
-          <h1 class="text-3xl font-bold text-on-surface text-balance">{{ greetingTitle }}</h1>
+          <h1 class="text-3xl font-extrabold tracking-tight text-on-surface text-balance">
+            {{ greetingTitle }}
+          </h1>
           <p class="mt-2 text-sm text-on-surface-variant/70">{{ greetingSub }}</p>
         </div>
         <div class="shrink-0 flex items-center gap-6">
@@ -99,10 +101,16 @@ const openAlbum = (item: CoverItem): void => {
         </div>
       </header>
       <!-- Hero -->
-      <SCard v-if="heroLoading || hero" radius="xl" flush class="min-h-40 -mb-3">
-        <div class="flex items-stretch gap-4 p-4">
+      <SCard
+        v-if="heroLoading || hero"
+        radius="xl"
+        :bordered="false"
+        flush
+        class="min-h-40 -mb-3 shadow-md3-1"
+      >
+        <div class="flex items-stretch gap-5 p-5">
           <!-- 封面 -->
-          <div class="size-32 shrink-0 self-center overflow-hidden rounded-lg">
+          <div class="size-32 shrink-0 self-center overflow-hidden rounded-2xl shadow-md3-1">
             <SImg :src="hero?.cover" :alt="hero?.title" class="size-full" />
           </div>
           <!-- 信息 -->
@@ -121,7 +129,7 @@ const openAlbum = (item: CoverItem): void => {
                 :disabled="heroLoading"
                 @click="playHero"
               >
-                <template #icon><IconLucidePlay /></template>
+                <template #icon><IconMaterialSymbolsPlayArrowRounded /></template>
                 {{ t("home.hero.play") }}
               </SButton>
               <SButton
@@ -132,7 +140,7 @@ const openAlbum = (item: CoverItem): void => {
                 :disabled="heroLoading"
                 @click="addHeroToQueue"
               >
-                <template #icon><IconLucidePlus /></template>
+                <template #icon><IconMaterialSymbolsAddRounded /></template>
                 {{ t("home.hero.addQueue") }}
               </SButton>
             </div>
@@ -207,7 +215,7 @@ const openAlbum = (item: CoverItem): void => {
               <div
                 class="absolute inset-0 flex items-center justify-center rounded-lg bg-black/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
               >
-                <IconLucidePlay class="size-5 text-white" />
+                <IconMaterialSymbolsPlayArrowRounded class="size-5 text-white" />
               </div>
             </div>
             <div class="min-w-0 flex-1">
@@ -225,7 +233,7 @@ const openAlbum = (item: CoverItem): void => {
           v-else
           class="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-on-surface/12 py-10 text-on-surface-variant/40"
         >
-          <IconLucideHeadphones class="size-7" />
+          <IconMaterialSymbolsHeadphonesRounded class="size-7" />
           <span class="text-sm">{{ t("home.continue.empty") }}</span>
         </div>
       </section>

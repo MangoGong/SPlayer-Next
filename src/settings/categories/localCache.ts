@@ -7,11 +7,11 @@ import FolderVisibilityConfig from "@/components/settings/custom/FolderVisibilit
 import ArtistSeparatorsConfig from "@/components/settings/custom/ArtistSeparatorsConfig.vue";
 import FileCacheManager from "@/components/settings/custom/FileCacheManager.vue";
 import DbCacheManager from "@/components/settings/custom/DbCacheManager.vue";
-import IconLucideHardDrive from "~icons/lucide/hard-drive";
+import IconMaterialSymbolsHardDriveRounded from "~icons/material-symbols/hard-drive-rounded";
 
 const localCacheCategory: SettingCategory = {
   id: "localCache",
-  icon: IconLucideHardDrive,
+  icon: IconMaterialSymbolsHardDriveRounded,
   sections: [
     {
       id: "localLibrary",

@@ -1,8 +1,11 @@
 import { app, clipboard, ClipboardItem, dialog, ipcMain, shell } from "electron";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { stat, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
 import { join, basename, extname } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Track } from "@shared/types/player";
+import type { LocalVariableFontPayload } from "@shared/types/window";
 import { getFonts } from "font-list";
 import type { LocaleCode } from "@shared/types/settings";
 import { setLocale } from "@main/utils/i18n";
@@ -97,6 +100,106 @@ export const registerSystemIpc = (): void => {
       });
     }
     return fontsCache;
+  });
+
+  // 跨平台扫描系统可选可变字体，通过 FontFace API 注册以绕过 Linux Fontconfig 静态实例锁定
+  ipcMain.handle("system:getLocalVariableFonts", (): LocalVariableFontPayload[] => {
+    const home = homedir();
+    const searchRoots =
+      process.platform === "win32"
+        ? [
+            join(
+              process.env.LOCALAPPDATA || join(home, "AppData", "Local"),
+              "Microsoft",
+              "Windows",
+              "Fonts",
+            ),
+            "C:\\Windows\\Fonts",
+          ]
+        : process.platform === "darwin"
+          ? [join(home, "Library", "Fonts"), "/Library/Fonts"]
+          : [join(home, ".local", "share", "fonts"), "/usr/local/share/fonts"];
+
+    // 浅层递归收集候选字体文件路径（最多 3 层，避免全盘扫描开销）
+    const fontFiles = new Map<string, string>();
+    const collectFonts = (dir: string, depth: number): void => {
+      if (depth > 3 || !existsSync(dir)) return;
+      try {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+          const full = join(dir, entry.name);
+          if (entry.isDirectory()) {
+            collectFonts(full, depth + 1);
+          } else if (/\.(ttf|woff2|otf)$/i.test(entry.name)) {
+            const key = entry.name.toLowerCase();
+            if (!fontFiles.has(key)) fontFiles.set(key, full);
+          }
+        }
+      } catch {
+        // 忽略无权限目录
+      }
+    };
+    searchRoots.forEach((root) => collectFonts(root, 0));
+
+    const findMatch = (patterns: RegExp[]): string | undefined => {
+      for (const regex of patterns) {
+        for (const [name, fullPath] of fontFiles.entries()) {
+          if (regex.test(name)) return fullPath;
+        }
+      }
+      return undefined;
+    };
+
+    const targets: Array<{
+      family: string;
+      weight: string;
+      unicodeRange?: string;
+      patterns: RegExp[];
+    }> = [
+      {
+        family: "MD3-GoogleSansRounded-VF",
+        weight: "1 1000",
+        patterns: [/^googlesansrounded-regular\.ttf$/, /^googlesansflex.*\.(woff2|ttf)$/],
+      },
+      {
+        // Google Sans Flex 开源西里尔扩展补丁（仅接管西里尔俄语区）
+        family: "MD3-KittyTuneFlex-VF",
+        weight: "1 1000",
+        unicodeRange: "U+0400-052F",
+        patterns: [/^kittytuneflex.*\.woff2$/, /^kittytuneflex.*\.ttf$/],
+      },
+      {
+        family: "MD3-Inter-VF",
+        weight: "100 900",
+        patterns: [/^inter-variablefont_opsz,wght\.ttf$/, /^intervariable.*\.(woff2|ttf)$/],
+      },
+      {
+        family: "MD3-NotoSansSC-VF",
+        weight: "100 900",
+        patterns: [/^notosanssc-vf\.ttf$/, /^notosanssc\[wght\]\.(woff2|ttf)$/],
+      },
+      {
+        family: "MD3-NotoSansJP-VF",
+        weight: "100 900",
+        patterns: [/^notosansjp-vf\.ttf$/, /^notosansjp\[wght\]\.(woff2|ttf)$/],
+      },
+    ];
+
+    const loaded: LocalVariableFontPayload[] = [];
+    for (const item of targets) {
+      const fullPath = findMatch(item.patterns);
+      if (!fullPath) continue;
+      try {
+        loaded.push({
+          family: item.family,
+          weight: item.weight,
+          unicodeRange: item.unicodeRange,
+          buffer: new Uint8Array(readFileSync(fullPath)),
+        });
+      } catch {
+        // 忽略单个字体读取失败，自动降级至系统字体
+      }
+    }
+    return loaded;
   });
 
   // 重启应用

@@ -68,7 +68,7 @@ const resetLyricOffset = (): void => writeOffset(0);
       :disabled="!hasLyric"
       @click="copyDialogOpen = true"
     >
-      <template #icon><IconLucideCopy /></template>
+      <template #icon><IconMaterialSymbolsContentCopyRounded /></template>
     </SButton>
     <SButton
       type="cover"
@@ -79,7 +79,7 @@ const resetLyricOffset = (): void => writeOffset(0);
       :title="t('player.lyricMatch.title')"
       @click="matchDialogOpen = true"
     >
-      <template #icon><IconLucideTextSearch /></template>
+      <template #icon><IconMaterialSymbolsFindInPageRounded /></template>
     </SButton>
     <div class="h-px w-6 bg-cover/25 my-1" />
     <SButton
@@ -90,7 +90,7 @@ const resetLyricOffset = (): void => writeOffset(0);
       :disabled="!hasTrack"
       @click="advanceLyric"
     >
-      <template #icon><IconLucidePlus /></template>
+      <template #icon><IconMaterialSymbolsAddRounded /></template>
     </SButton>
     <SPopover v-model:open="offsetPopoverOpen" trigger="click" side="left" :side-offset="8" cover>
       <template #trigger>
@@ -136,11 +136,11 @@ const resetLyricOffset = (): void => writeOffset(0);
       :disabled="!hasTrack"
       @click="delayLyric"
     >
-      <template #icon><IconLucideMinus /></template>
+      <template #icon><IconMaterialSymbolsRemoveRounded /></template>
     </SButton>
     <div class="h-px w-6 bg-cover/25 my-1" />
     <SButton type="cover" variant="ghost" circle :size="40" @click="settingsDialog.show('lyric')">
-      <template #icon><IconLucideSettings2 /></template>
+      <template #icon><IconMaterialSymbolsTuneRounded /></template>
     </SButton>
     <CopyLyricsDialog v-model:open="copyDialogOpen" />
     <LyricMatchDialog v-model:open="matchDialogOpen" />

@@ -124,7 +124,7 @@ const setOpen = (val: boolean): void => {
         :class="[
           'fixed left-1/2 -translate-x-1/2',
           top ? '' : 'top-1/2 -translate-y-1/2',
-          'rounded-xl shadow-xl overflow-hidden',
+          'rounded-[28px] shadow-md3-3 overflow-hidden',
           'flex flex-col',
           top
             ? 'data-[state=open]:animate-dialog-in-top data-[state=closed]:animate-dialog-out-top'
@@ -132,7 +132,7 @@ const setOpen = (val: boolean): void => {
           'focus:outline-none',
           cover
             ? 'bg-black/55 backdrop-blur-xl backdrop-saturate-160 border border-solid border-white/10 text-cover'
-            : 'bg-surface-alt border border-solid border-outline-variant/30 text-on-surface',
+            : 'bg-surface-container-high border border-solid border-outline-variant/25 text-on-surface',
         ]"
       >
         <!-- 标题 + 描述 -->
@@ -180,7 +180,7 @@ const setOpen = (val: boolean): void => {
             class="absolute top-3 right-3"
           >
             <template #icon>
-              <IconLucideX />
+              <IconMaterialSymbolsCloseRounded />
             </template>
           </SButton>
         </DialogClose>

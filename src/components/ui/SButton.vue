@@ -144,9 +144,9 @@ const variantStyles = {
   },
   secondary: {
     default:
-      "bg-on-surface/12 text-on-surface not-disabled:hover:bg-on-surface/18 not-disabled:active:bg-on-surface/24",
+      "bg-secondary-container text-on-secondary-container not-disabled:hover:bg-secondary-container/85 not-disabled:active:bg-secondary-container/75",
     primary:
-      "bg-primary/16 text-primary not-disabled:hover:bg-primary/22 not-disabled:active:bg-primary/28",
+      "bg-primary-container text-on-primary-container not-disabled:hover:bg-primary-container/85 not-disabled:active:bg-primary-container/75",
     cover: "bg-cover/16 text-cover not-disabled:hover:bg-cover/22 not-disabled:active:bg-cover/28",
     info: "bg-blue-500/16 text-blue-500 not-disabled:hover:bg-blue-500/22 not-disabled:active:bg-blue-500/28",
     success:
@@ -154,21 +154,20 @@ const variantStyles = {
     warning:
       "bg-amber-500/16 text-amber-600 not-disabled:hover:bg-amber-500/22 not-disabled:active:bg-amber-500/28",
     error:
-      "bg-red-500/16 text-red-500 not-disabled:hover:bg-red-500/22 not-disabled:active:bg-red-500/28",
+      "bg-error-container text-on-error-container not-disabled:hover:bg-error-container/85 not-disabled:active:bg-error-container/75",
   },
   tertiary: {
     default:
-      "bg-on-surface/5 text-on-surface not-disabled:hover:bg-on-surface/10 not-disabled:active:bg-on-surface/16",
+      "bg-surface-container-high/80 text-on-surface not-disabled:hover:bg-surface-container-highest not-disabled:active:bg-on-surface/14",
     primary:
-      "bg-primary/8 text-primary not-disabled:hover:bg-primary/14 not-disabled:active:bg-primary/20",
+      "bg-primary/10 text-primary not-disabled:hover:bg-primary/16 not-disabled:active:bg-primary/22",
     cover: "bg-cover/8 text-cover not-disabled:hover:bg-cover/14 not-disabled:active:bg-cover/20",
     info: "bg-blue-500/8 text-blue-500 not-disabled:hover:bg-blue-500/14 not-disabled:active:bg-blue-500/20",
     success:
       "bg-green-600/8 text-green-600 not-disabled:hover:bg-green-600/14 not-disabled:active:bg-green-600/20",
     warning:
       "bg-amber-500/8 text-amber-600 not-disabled:hover:bg-amber-500/14 not-disabled:active:bg-amber-500/20",
-    error:
-      "bg-red-500/8 text-red-500 not-disabled:hover:bg-red-500/14 not-disabled:active:bg-red-500/20",
+    error: "bg-error/10 text-error not-disabled:hover:bg-error/16 not-disabled:active:bg-error/22",
   },
   ghost: {
     default:
@@ -209,12 +208,13 @@ const variantClass = computed(() => {
   <button
     v-ripple="enableRipple"
     :disabled="isDisabled"
-    class="s-button inline-flex items-center gap-1.5 font-sans select-none outline-none cursor-pointer transition-[color,background-color,border-color,opacity] duration-200 disabled:cursor-not-allowed disabled:op-50"
+    class="s-button inline-flex items-center gap-1.5 font-sans select-none outline-none cursor-pointer disabled:cursor-not-allowed disabled:op-50"
     :class="[
       block && 'w-full',
       strong && 'font-semibold',
       size === 'auto' && !circle ? 'justify-start' : 'justify-center',
-      circle || round ? 'rounded-full' : 'rounded-1.5',
+      circle || round || size !== 'tiny' ? 'rounded-full' : 'rounded-lg',
+      !circle && variant !== 'text' && 'md-morph',
       sizeClass,
       variantClass,
     ]"

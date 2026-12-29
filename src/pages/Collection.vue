@@ -13,11 +13,11 @@ import SongList from "@/components/list/SongList.vue";
 import { formatTime } from "@/utils/time";
 import { coverTransitionActive, getCoverPreview } from "@/services/coverTransition";
 import * as player from "@/core/player";
-import IconLucidePencil from "~icons/lucide/pencil";
-import IconLucideTrash2 from "~icons/lucide/trash-2";
-import IconLucideListChecks from "~icons/lucide/list-checks";
-import IconMoreHorizontal from "~icons/lucide/more-horizontal";
-import IconCopy from "~icons/lucide/copy";
+import IconMaterialSymbolsEditRounded from "~icons/material-symbols/edit-rounded";
+import IconMaterialSymbolsDeleteRounded from "~icons/material-symbols/delete-rounded";
+import IconMaterialSymbolsChecklistRounded from "~icons/material-symbols/checklist-rounded";
+import IconMoreHorizontal from "~icons/material-symbols/more-horiz-rounded";
+import IconCopy from "~icons/material-symbols/content-copy-rounded";
 
 const { t } = useI18n();
 const route = useRoute();
@@ -187,12 +187,21 @@ const moreMenuItems = computed<DropdownMenuItem[]>(() => {
   const isOnline = source !== "local" && source !== "streaming";
   const isLocal = source === "local";
   const list: DropdownMenuItem[] = [
-    { key: "batchManage", label: t("songList.batch.manage"), icon: IconLucideListChecks },
-    { key: "edit", label: editLabel.value, icon: IconLucidePencil, show: manage.canManage.value },
+    {
+      key: "batchManage",
+      label: t("songList.batch.manage"),
+      icon: IconMaterialSymbolsChecklistRounded,
+    },
+    {
+      key: "edit",
+      label: editLabel.value,
+      icon: IconMaterialSymbolsEditRounded,
+      show: manage.canManage.value,
+    },
     {
       key: "delete",
       label: t("collection.delete", { type: typeLabel.value }),
-      icon: IconLucideTrash2,
+      icon: IconMaterialSymbolsDeleteRounded,
       separator: true,
       show: manage.canManage.value,
     },
@@ -305,8 +314,8 @@ onBeforeUnmount(() => {
               >
                 <STooltip :content="scopeLabel">
                   <span class="inline-flex size-6 cursor-default items-center justify-center">
-                    <IconLucideHardDrive v-if="source === 'local'" class="size-4" />
-                    <IconLucideGlobe2 v-else class="size-4" />
+                    <IconMaterialSymbolsHardDriveRounded v-if="source === 'local'" class="size-4" />
+                    <IconMaterialSymbolsPublicRounded v-else class="size-4" />
                   </span>
                 </STooltip>
                 <SDivider vertical />
@@ -314,10 +323,13 @@ onBeforeUnmount(() => {
                   <span
                     class="inline-flex size-6 cursor-default items-center justify-center text-primary/65"
                   >
-                    <IconLucideDisc3 v-if="type === 'album'" class="size-4" />
-                    <IconLucideListMusic v-else-if="type === 'playlist'" class="size-4" />
-                    <IconLucideRadio v-else-if="type === 'radio'" class="size-4" />
-                    <IconLucideCloud v-else class="size-4" />
+                    <IconMaterialSymbolsAlbumRounded v-if="type === 'album'" class="size-4" />
+                    <IconMaterialSymbolsQueueMusicRounded
+                      v-else-if="type === 'playlist'"
+                      class="size-4"
+                    />
+                    <IconMaterialSymbolsRadioRounded v-else-if="type === 'radio'" class="size-4" />
+                    <IconMaterialSymbolsCloudRounded v-else class="size-4" />
                   </span>
                 </STooltip>
               </div>
@@ -350,11 +362,11 @@ onBeforeUnmount(() => {
                   class="flex items-center gap-3 text-sm leading-none text-on-surface-variant/50"
                 >
                   <span v-if="creatorText" class="flex items-center gap-1 min-w-0">
-                    <IconLucideUser class="shrink-0" />
+                    <IconMaterialSymbolsPersonRounded class="shrink-0" />
                     <span class="truncate">{{ creatorText }}</span>
                   </span>
                   <span class="flex items-center gap-1 shrink-0">
-                    <IconLucideListMusic class="shrink-0" />
+                    <IconMaterialSymbolsQueueMusicRounded class="shrink-0" />
                     {{
                       t("common.totalSongs", {
                         count: collection?.tracks.length ?? preview?.trackCount ?? 0,
@@ -362,11 +374,11 @@ onBeforeUnmount(() => {
                     }}
                   </span>
                   <span v-if="totalDuration" class="flex items-center gap-1 shrink-0">
-                    <IconLucideHourglass class="shrink-0" />
+                    <IconMaterialSymbolsHourglassEmptyRounded class="shrink-0" />
                     {{ t("collection.totalDuration", { time: totalDuration }) }}
                   </span>
                   <span v-if="updateTimeText" class="flex items-center gap-1 shrink-0">
-                    <IconLucideCalendar class="shrink-0" />
+                    <IconMaterialSymbolsCalendarTodayRounded class="shrink-0" />
                     {{ updateTimeText }}
                   </span>
                 </div>
@@ -384,7 +396,7 @@ onBeforeUnmount(() => {
                 @click="handlePlayAll"
               >
                 <template #icon>
-                  <IconLucidePlay />
+                  <IconMaterialSymbolsPlayArrowRounded />
                 </template>
                 {{ t("common.playAll") }}
               </SButton>
@@ -416,7 +428,7 @@ onBeforeUnmount(() => {
                 <template #trigger>
                   <SButton variant="secondary" circle>
                     <template #icon>
-                      <IconLucideEllipsis />
+                      <IconMaterialSymbolsMoreHorizRounded />
                     </template>
                   </SButton>
                 </template>
@@ -431,7 +443,9 @@ onBeforeUnmount(() => {
               data-search-input
             >
               <template #prefix>
-                <IconLucideSearch class="size-4 text-on-surface-variant/40 shrink-0" />
+                <IconMaterialSymbolsSearchRounded
+                  class="size-4 text-on-surface-variant/40 shrink-0"
+                />
               </template>
             </SInput>
           </div>
@@ -471,11 +485,11 @@ onBeforeUnmount(() => {
       <!-- 错误态 -->
       <div v-else-if="error" key="error" class="flex-1 flex items-center justify-center px-6">
         <div class="text-center text-red-500/85">
-          <IconLucideTriangleAlert class="size-14 mx-auto mb-4 opacity-50" />
+          <IconMaterialSymbolsWarningRounded class="size-14 mx-auto mb-4 opacity-50" />
           <div class="text-sm font-medium mb-1">{{ t("search.errorTitle") }}</div>
           <div class="text-xs opacity-80 break-all max-w-xs mb-4">{{ error }}</div>
           <SButton type="primary" variant="secondary" @click="loadCollection">
-            <template #icon><IconLucideRefreshCw /></template>
+            <template #icon><IconMaterialSymbolsRefreshRounded /></template>
             {{ t("common.retry") }}
           </SButton>
         </div>
@@ -483,7 +497,7 @@ onBeforeUnmount(() => {
       <!-- 空状态 -->
       <div v-else-if="collection" key="empty" class="flex-1 flex items-center justify-center">
         <div class="text-center text-on-surface-variant/50">
-          <IconLucideMusic class="size-12 mx-auto mb-3 opacity-30" />
+          <IconMaterialSymbolsMusicNoteRounded class="size-12 mx-auto mb-3 opacity-30" />
           <div class="text-sm">{{ t("collection.empty") }}</div>
         </div>
       </div>

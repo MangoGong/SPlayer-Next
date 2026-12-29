@@ -1,11 +1,11 @@
 import type { SettingCategory } from "@/types/settings-schema";
 import { LOCALES } from "@shared/types/settings";
 import StorageManager from "@/components/settings/custom/StorageManager.vue";
-import IconLucideCog from "~icons/lucide/cog";
+import IconMaterialSymbolsSettingsRounded from "~icons/material-symbols/settings-rounded";
 
 const generalCategory: SettingCategory = {
   id: "general",
-  icon: IconLucideCog,
+  icon: IconMaterialSymbolsSettingsRounded,
   sections: [
     {
       id: "language",

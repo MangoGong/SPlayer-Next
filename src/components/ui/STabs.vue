@@ -207,23 +207,22 @@ const panelTransitionClasses = computed(() => {
     :style="(type === 'line' || type === 'bar') && justifyContent ? { justifyContent } : undefined"
     :class="[
       type === 'segment' && [
-        'flex w-full gap-1 p-0.5 bg-on-surface/3 border border-solid border-on-surface/15',
+        'flex w-full gap-1 p-1 bg-surface-container rounded-full',
         segmentOuterHeight[size],
-        round ? 'rounded-full' : 'rounded-lg',
       ],
       type === 'line' &&
         (justifyContent ? 'flex w-full pb-1' : 'flex w-full justify-start gap-3 pb-1'),
       type === 'bar' && (justifyContent ? 'flex w-full pb-1' : 'inline-flex shrink-0 gap-3 pb-1'),
     ]"
   >
-    <div v-if="type === 'line'" class="absolute inset-x-0 bottom-0 h-0.5 bg-outline-variant/65" />
+    <div v-if="type === 'line'" class="absolute inset-x-0 bottom-0 h-0.5 bg-outline-variant/45" />
 
     <div
       v-if="indicatorStyle.width"
       :class="[
-        'absolute pointer-events-none transition-[left,width] duration-320 ease-[cubic-bezier(0.4,0,0.2,1)]',
+        'absolute pointer-events-none transition-[left,width] duration-340 ease-md-spatial',
         type === 'segment'
-          ? ['bg-primary/12', round ? 'rounded-full' : 'rounded-md']
+          ? 'bg-secondary-container rounded-full'
           : 'bottom-0.5 h-[3px] bg-primary rounded-full',
       ]"
       :style="indicatorStyle"
@@ -236,20 +235,22 @@ const panelTransitionClasses = computed(() => {
       role="tab"
       :aria-selected="modelValue === tab.key"
       :aria-disabled="tab.disabled ? 'true' : 'false'"
-      class="relative z-1 inline-flex items-center justify-center whitespace-nowrap outline-none transition-colors duration-200"
+      class="relative z-1 inline-flex items-center justify-center whitespace-nowrap outline-none transition-colors duration-220 ease-md-effects"
       :class="[
-        type === 'segment' ? ['flex-1 h-full', segmentTabClasses[size]] : sizeClasses[size],
+        type === 'segment'
+          ? ['flex-1 h-full rounded-full', segmentTabClasses[size]]
+          : sizeClasses[size],
         tab.disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer',
         modelValue === tab.key
           ? {
-              bar: 'text-primary font-medium',
-              line: 'text-primary font-medium',
-              segment: 'text-on-surface font-medium',
+              bar: 'text-primary font-semibold',
+              line: 'text-primary font-semibold',
+              segment: 'text-on-secondary-container font-semibold',
             }[type]
           : {
-              bar: 'text-on-surface-variant',
-              line: 'text-on-surface-variant',
-              segment: 'text-on-surface',
+              bar: 'text-on-surface-variant hover:text-on-surface',
+              line: 'text-on-surface-variant hover:text-on-surface',
+              segment: 'text-on-surface-variant hover:text-on-surface',
             }[type],
       ]"
       @click="select(tab)"

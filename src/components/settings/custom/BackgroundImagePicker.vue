@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useThemeStore } from "@/stores/theme";
-import IconLucideImage from "~icons/lucide/image";
-import IconLucideImagePlus from "~icons/lucide/image-plus";
-import IconLucideX from "~icons/lucide/x";
+import IconMaterialSymbolsImageRounded from "~icons/material-symbols/image-rounded";
+import IconMaterialSymbolsAddPhotoAlternateRounded from "~icons/material-symbols/add-photo-alternate-rounded";
+import IconMaterialSymbolsCloseRounded from "~icons/material-symbols/close-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -43,7 +43,7 @@ const handleClear = (): void => {
         draggable="false"
         alt=""
       />
-      <IconLucideImage v-else class="size-6 text-on-surface-variant/50" />
+      <IconMaterialSymbolsImageRounded v-else class="size-6 text-on-surface-variant/50" />
     </div>
     <SButton
       variant="secondary"
@@ -57,7 +57,7 @@ const handleClear = (): void => {
       "
       @click="handlePick"
     >
-      <template #icon><IconLucideImagePlus /></template>
+      <template #icon><IconMaterialSymbolsAddPhotoAlternateRounded /></template>
     </SButton>
     <SButton
       v-if="theme.imageBackground.src"
@@ -67,7 +67,7 @@ const handleClear = (): void => {
       :title="t('settings.backgroundImage.clear')"
       @click="handleClear"
     >
-      <template #icon><IconLucideX /></template>
+      <template #icon><IconMaterialSymbolsCloseRounded /></template>
     </SButton>
   </div>
 </template>

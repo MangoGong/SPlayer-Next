@@ -138,7 +138,7 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
       >
         <template #trigger>
           <SButton type="cover" variant="secondary" circle :size="32">
-            <template #icon><IconLucideEllipsis /></template>
+            <template #icon><IconMaterialSymbolsMoreHorizRounded /></template>
           </SButton>
         </template>
       </SDropdownMenu>
@@ -220,7 +220,10 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
               : player.toggleShuffleMode()
         "
       >
-        <IconLucideHeartOff v-if="fmMode" class="size-[clamp(18px,2.4vh,30px)]" />
+        <IconMaterialSymbolsHeartBrokenRounded
+          v-if="fmMode"
+          class="size-[clamp(18px,2.4vh,30px)]"
+        />
         <IconSpHeartMode v-else-if="heartMode" class="size-[clamp(18px,2.4vh,30px)]" />
         <IconSpAmShuffleActive
           v-else-if="shuffleMode === 'on'"
@@ -274,7 +277,10 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
         :disabled="fmMode"
         @click="player.cycleRepeatMode()"
       >
-        <IconLucideInfinity v-if="fmMode" class="size-[clamp(18px,2.4vh,30px)]" />
+        <IconMaterialSymbolsAllInclusiveRounded
+          v-if="fmMode"
+          class="size-[clamp(18px,2.4vh,30px)]"
+        />
         <IconSpAmRepeatOne v-else-if="repeatMode === 'one'" class="size-[clamp(26px,4vh,48px)]" />
         <IconSpAmRepeatActive v-else class="size-[clamp(26px,4vh,48px)]" />
       </SButton>

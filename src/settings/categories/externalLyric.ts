@@ -1,7 +1,7 @@
 import type { SettingCategory, SettingSection } from "@/types/settings-schema";
 import { useSettingsStore } from "@/stores/settings";
 import { isMac } from "@/utils/config";
-import IconLucideMonitor from "~icons/lucide/monitor";
+import IconMaterialSymbolsDesktopWindowsRounded from "~icons/material-symbols/desktop-windows-rounded";
 
 const desktopLyricSection: SettingSection = {
   id: "desktopLyric",
@@ -400,7 +400,7 @@ const taskbarLyricSection: SettingSection = {
 
 const externalLyricCategory: SettingCategory = {
   id: "externalLyric",
-  icon: IconLucideMonitor,
+  icon: IconMaterialSymbolsDesktopWindowsRounded,
   sections: [
     desktopLyricSection,
     dynamicIslandSection,

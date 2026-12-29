@@ -3,7 +3,7 @@ import { useCopyText } from "@/composables/useCopyText";
 import { toast } from "@/composables/useToast";
 import { useSettingsStore } from "@/stores/settings";
 import type { ExternalApiStatus } from "@shared/types/settings";
-import IconLucideCopy from "~icons/lucide/copy";
+import IconMaterialSymbolsContentCopyRounded from "~icons/material-symbols/content-copy-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -73,7 +73,7 @@ onBeforeUnmount(() => unsubscribe?.());
       {{ address }}
     </div>
     <SButton variant="ghost" circle size="small" @click="copy(address)">
-      <template #icon><IconLucideCopy /></template>
+      <template #icon><IconMaterialSymbolsContentCopyRounded /></template>
     </SButton>
     <SButton
       type="primary"

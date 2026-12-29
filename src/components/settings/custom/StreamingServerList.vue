@@ -196,7 +196,7 @@ const formatTime = (t?: number): string => (t ? new Date(t).toLocaleString() : "
       </div>
       <SButton variant="secondary" size="small" @click="openAdd">
         <template #icon>
-          <IconLucidePlus class="size-4" />
+          <IconMaterialSymbolsAddRounded class="size-4" />
         </template>
         {{ t("streaming.server.add") }}
       </SButton>
@@ -210,7 +210,7 @@ const formatTime = (t?: number): string => (t ? new Date(t).toLocaleString() : "
       <div
         class="size-12 rounded-xl bg-on-surface/6 flex items-center justify-center text-on-surface-variant"
       >
-        <IconLucideServer class="size-6" />
+        <IconMaterialSymbolsDnsRounded class="size-6" />
       </div>
       <div class="text-sm text-on-surface-variant">{{ t("streaming.empty.noServer") }}</div>
       <div class="text-xs text-on-surface-variant/60">{{ t("streaming.empty.addHint") }}</div>
@@ -256,7 +256,7 @@ const formatTime = (t?: number): string => (t ? new Date(t).toLocaleString() : "
               @click="handleDisconnect"
             >
               <template #icon>
-                <IconLucideUnplug class="size-4" />
+                <IconMaterialSymbolsPowerOffRounded class="size-4" />
               </template>
               {{ t("streaming.server.disconnect") }}
             </SButton>
@@ -269,13 +269,13 @@ const formatTime = (t?: number): string => (t ? new Date(t).toLocaleString() : "
               @click="handleConnect(cfg)"
             >
               <template #icon>
-                <IconLucidePlugZap class="size-4" />
+                <IconMaterialSymbolsElectricalServicesRounded class="size-4" />
               </template>
               {{ t("streaming.server.connect") }}
             </SButton>
             <SButton variant="secondary" size="small" @click="openEdit(cfg)">
               <template #icon>
-                <IconLucideEdit class="size-4" />
+                <IconMaterialSymbolsEditRounded class="size-4" />
               </template>
               {{ t("common.edit") }}
             </SButton>
@@ -286,7 +286,7 @@ const formatTime = (t?: number): string => (t ? new Date(t).toLocaleString() : "
               @click="openRemoveConfirm(cfg.id)"
             >
               <template #icon>
-                <IconLucideTrash class="size-4" />
+                <IconMaterialSymbolsDeleteRounded class="size-4" />
               </template>
               {{ t("common.delete") }}
             </SButton>
@@ -331,7 +331,7 @@ const formatTime = (t?: number): string => (t ? new Date(t).toLocaleString() : "
           :class="testResult.ok ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-500'"
         >
           <div class="flex items-center gap-2">
-            <IconLucideCheck v-if="testResult.ok" class="size-3.5" />
+            <IconMaterialSymbolsCheckRounded v-if="testResult.ok" class="size-3.5" />
             <span>
               {{ testResult.ok ? t("streaming.server.testOk") : t("streaming.server.testFail") }}
             </span>

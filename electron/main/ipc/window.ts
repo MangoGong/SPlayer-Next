@@ -1,4 +1,8 @@
 import { app, dialog, ipcMain } from "electron";
+import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import type { WindowDecorationStyle } from "@shared/types/window";
 import { store } from "@main/store";
 import { isWin } from "@main/utils/config";
 import { coreLog } from "@main/utils/logger";
@@ -161,4 +165,61 @@ export const registerWindowIpc = (onStartupComplete: () => void): void => {
   ipcMain.handle("window:isFullscreen", () => isMainWindowFullscreen());
   ipcMain.on("window:hide", () => hideMainWindow());
   ipcMain.on("window:quit", () => app.quit());
+
+  // 探测系统窗口装饰风格与标题栏模糊（读取 Linux KDE kwinrc / klassyrc / kdeglobals）
+  ipcMain.handle("window:getDecorationStyle", (): WindowDecorationStyle => {
+    const result: WindowDecorationStyle = {
+      style: "material-you",
+      buttonShape: "small-circle",
+      boldIcons: true,
+      enableBlur: true,
+    };
+    if (process.platform !== "linux") return result;
+    try {
+      const cfgDir = join(homedir(), ".config");
+      const readText = (file: string): string =>
+        existsSync(file) ? readFileSync(file, "utf-8") : "";
+      const kwinrc = readText(join(cfgDir, "kwinrc"));
+      const klassyrc = readText(join(cfgDir, "klassy", "klassyrc"));
+      const kdeglobals = readText(join(cfgDir, "kdeglobals"));
+
+      const lib = (kwinrc.match(/^\s*library\s*=\s*(.+)$/m)?.[1] || "").toLowerCase();
+      const theme = (kwinrc.match(/^\s*theme\s*=\s*(.+)$/m)?.[1] || "").toLowerCase();
+      const look = (
+        kdeglobals.match(/^\s*LookAndFeelPackage\s*=\s*(.+)$/m)?.[1] || ""
+      ).toLowerCase();
+
+      const isKlassyOrMaterial =
+        lib.includes("klassy") ||
+        lib.includes("material") ||
+        theme.includes("klassy") ||
+        theme.includes("material") ||
+        look.includes("klassy") ||
+        look.includes("material") ||
+        klassyrc.length > 0;
+      result.style = isKlassyOrMaterial
+        ? "material-you"
+        : lib.includes("breeze")
+          ? "breeze"
+          : "material-you";
+
+      if (/BoldButtonIcons\s*=\s*(Normal|Fine)/i.test(klassyrc)) {
+        result.boldIcons = false;
+      }
+      if (/ButtonShape\s*=\s*SmallCircle/i.test(klassyrc)) {
+        result.buttonShape = "small-circle";
+      } else if (/ButtonShape\s*=\s*FullHeight/i.test(klassyrc)) {
+        result.buttonShape = "circle";
+      }
+
+      const wmBgMatch = kdeglobals.match(/^\s*activeBackground\s*=\s*([\d,\s]+)$/m);
+      if (wmBgMatch) {
+        const channels = wmBgMatch[1].split(",").map((s) => Number(s.trim()));
+        result.enableBlur = channels.length >= 4 ? channels[3] < 255 : true;
+      }
+    } catch {
+      // 读取失败则沿用 Material You + 毛玻璃默认值
+    }
+    return result;
+  });
 };

@@ -4,9 +4,9 @@ import type { PluginInfo, PluginGrant } from "@shared/types/plugin";
 import { usePluginsStore } from "@/stores/plugins";
 import { toast } from "@/composables/useToast";
 import { isExternalUrl, openExternal } from "@/utils/url";
-import IconGlobe from "~icons/lucide/globe";
-import IconGamepad from "~icons/lucide/gamepad-2";
-import IconMenu from "~icons/lucide/menu";
+import IconGlobe from "~icons/material-symbols/language-rounded";
+import IconGamepad from "~icons/material-symbols/sports-esports-rounded";
+import IconMenu from "~icons/material-symbols/menu-rounded";
 
 const props = defineProps<{
   open: boolean;
@@ -87,7 +87,7 @@ const setOpen = (value: boolean): void => emit("update:open", value);
             :title="info.manifest.homepage"
             @click="openExternal(info.manifest.homepage)"
           >
-            <template #icon><IconLucideExternalLink /></template>
+            <template #icon><IconMaterialSymbolsOpenInNewRounded /></template>
           </SButton>
         </div>
       </div>
@@ -159,7 +159,7 @@ const setOpen = (value: boolean): void => emit("update:open", value);
               type="primary"
               class="gap-1"
             >
-              <IconLucideDatabase class="size-3" />
+              <IconMaterialSymbolsDatabaseRounded class="size-3" />
               {{ src }}
             </STag>
           </div>

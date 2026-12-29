@@ -42,7 +42,7 @@ const isArtistLinkable = (artist: Artist): boolean => {
         data-player-cover-overlay
         class="absolute inset-0 z-10 flex items-center justify-center bg-black/0 group-hover:bg-black/40 transition-colors duration-200"
       >
-        <IconLucideChevronUp
+        <IconMaterialSymbolsKeyboardArrowUpRounded
           class="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200"
           :class="compact ? 'size-4.5' : 'size-6'"
         />

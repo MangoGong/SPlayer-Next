@@ -90,7 +90,7 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
                     :size="24"
                     :icon-size="16"
                   >
-                    <template #icon><IconLucideMoreHorizontal /></template>
+                    <template #icon><IconMaterialSymbolsMoreHorizRounded /></template>
                   </SButton>
                 </template>
               </SDropdownMenu>
@@ -107,8 +107,8 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
         :min="0"
         :max="duration"
         :step="100"
-        :track-height="3"
-        :thumb-size="10"
+        :track-height="4"
+        :thumb-size="12"
         :always-show-thumb="false"
         :show-popover="showTooltip"
         @drag-end="onSeekDragEnd"
@@ -176,7 +176,7 @@ const { items: menuItems, handleSelect: onMenuSelect } = useTrackMenu(toRef(medi
                   :size="28"
                   :icon-size="18"
                 >
-                  <template #icon><IconLucideMoreHorizontal /></template>
+                  <template #icon><IconMaterialSymbolsMoreHorizRounded /></template>
                 </SButton>
               </template>
             </SDropdownMenu>

@@ -3,10 +3,10 @@ import type { LyricLine } from "lyric-kit";
 
 import type { TaskbarLyricSettings } from "@shared/types/settings";
 import DEFAULT_COVER from "@/assets/images/song.jpg";
-import IconSkipBack from "~icons/lucide/skip-back";
-import IconSkipForward from "~icons/lucide/skip-forward";
-import IconPlay from "~icons/lucide/play";
-import IconPause from "~icons/lucide/pause";
+import IconSkipBack from "~icons/material-symbols/skip-previous-rounded";
+import IconSkipForward from "~icons/material-symbols/skip-next-rounded";
+import IconPlay from "~icons/material-symbols/play-arrow-rounded";
+import IconPause from "~icons/material-symbols/pause-rounded";
 import TaskbarLyricLine from "./components/TaskbarLyricLine.vue";
 import { pickPrimaryIndex } from "lyric-kit";
 import { useNowPlayingSync } from "@windows/shared/composables/useNowPlayingSync";

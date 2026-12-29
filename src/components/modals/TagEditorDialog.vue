@@ -10,7 +10,7 @@ import { toast } from "@/composables/useToast";
 import { handleError } from "@/utils/errors";
 import { formatFileSize } from "@/utils/format";
 import { formatTime } from "@/utils/time";
-import IconWandSparkles from "~icons/lucide/wand-sparkles";
+import IconWandSparkles from "~icons/material-symbols/auto-fix-normal-rounded";
 
 const props = defineProps<{ open: boolean; track: Track | null }>();
 const emit = defineEmits<{ "update:open": [value: boolean] }>();

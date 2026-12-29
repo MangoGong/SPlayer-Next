@@ -3,9 +3,9 @@ import { useUserStore } from "@/stores/user";
 import { dialog } from "@/composables/useDialog";
 import { toast } from "@/composables/useToast";
 import vipImg from "@/assets/images/vip.png";
-import IconLucideListMusic from "~icons/lucide/list-music";
-import IconLucideDisc3 from "~icons/lucide/disc-3";
-import IconLucideUserRound from "~icons/lucide/user-round";
+import IconMaterialSymbolsQueueMusicRounded from "~icons/material-symbols/queue-music-rounded";
+import IconMaterialSymbolsAlbumRounded from "~icons/material-symbols/album-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
 
 const { t } = useI18n();
 const router = useRouter();
@@ -37,7 +37,7 @@ const stats = computed(() => [
   {
     key: "playlist" as const,
     label: t("collection.playlist"),
-    icon: markRaw(IconLucideListMusic),
+    icon: markRaw(IconMaterialSymbolsQueueMusicRounded),
     value:
       (user.subcount.createdPlaylistCount || 0) + (user.subcount.subPlaylistCount || 0) ||
       user.playlists.length,
@@ -45,13 +45,13 @@ const stats = computed(() => [
   {
     key: "album" as const,
     label: t("collection.album"),
-    icon: markRaw(IconLucideDisc3),
+    icon: markRaw(IconMaterialSymbolsAlbumRounded),
     value: user.albums.length,
   },
   {
     key: "artist" as const,
     label: t("artist.label"),
-    icon: markRaw(IconLucideUserRound),
+    icon: markRaw(IconMaterialSymbolsPersonRounded),
     value: user.subcount.artistCount ?? user.artists.length,
   },
 ]);
@@ -84,11 +84,11 @@ const handleLogout = async (): Promise<void> => {
     v-model:open="popoverOpen"
     trigger="click"
     align="end"
-    content-class="w-40"
+    content-class="w-56"
   >
     <template #trigger>
       <div
-        class="app-no-drag inline-flex items-center gap-2 h-10 pl-1 pr-3 lt-sidebar:pr-1 rounded-full bg-on-surface/6 hover:bg-on-surface/10 transition-colors cursor-pointer select-none"
+        class="app-no-drag inline-flex items-center gap-2 h-10 pl-1 pr-3 lt-sidebar:pr-1 rounded-full bg-surface-container-high/80 hover:bg-surface-container-highest transition-colors duration-200 ease-md-effects cursor-pointer select-none"
       >
         <span
           class="size-8 rounded-full overflow-hidden bg-on-surface/10 flex items-center justify-center"
@@ -100,13 +100,13 @@ const handleLogout = async (): Promise<void> => {
             class="size-full object-cover"
             referrerpolicy="no-referrer"
           />
-          <IconLucideUserRound v-else class="size-4 text-on-surface-variant" />
+          <IconMaterialSymbolsPersonRounded v-else class="size-4 text-on-surface-variant" />
         </span>
         <span class="text-sm text-on-surface max-w-[7rem] truncate lt-sidebar:hidden">
           {{ user.profile?.nickname || t("login.unknownUser") }}
         </span>
         <img v-if="isVip" :src="vipImg" alt="VIP" class="h-4 shrink-0 lt-sidebar:hidden" />
-        <IconLucideChevronDown
+        <IconMaterialSymbolsKeyboardArrowDownRounded
           :class="[
             'size-3 text-on-surface-variant transition-transform duration-200 lt-sidebar:hidden',
             popoverOpen && 'rotate-180',
@@ -126,7 +126,7 @@ const handleLogout = async (): Promise<void> => {
           class="size-full object-cover"
           referrerpolicy="no-referrer"
         />
-        <IconLucideUserRound v-else class="size-5 text-on-surface-variant" />
+        <IconMaterialSymbolsPersonRounded v-else class="size-5 text-on-surface-variant" />
       </span>
       <span class="w-full text-sm font-semibold text-on-surface text-center truncate">
         {{ user.profile?.nickname || t("login.unknownUser") }}
@@ -153,7 +153,7 @@ const handleLogout = async (): Promise<void> => {
           v-for="item in stats"
           :key="item.key"
           :title="item.label"
-          class="group flex flex-1 flex-col items-center gap-2 px-2 py-1.5 rounded-lg cursor-pointer transition-colors duration-200 hover:bg-on-surface/8 active:bg-on-surface/12"
+          class="group flex flex-1 flex-col items-center gap-2 px-2 py-2 rounded-2xl cursor-pointer transition-colors duration-200 ease-md-effects hover:bg-secondary-container/75 active:bg-secondary-container"
           @click="handleStatClick(item.key)"
         >
           <component
@@ -169,14 +169,14 @@ const handleLogout = async (): Promise<void> => {
       </div>
       <SDivider class="w-full" />
       <SButton variant="secondary" size="small" block @click="handleLogout">
-        <template #icon><IconLucideLogOut /></template>
+        <template #icon><IconMaterialSymbolsLogoutRounded /></template>
         {{ t("login.logout") }}
       </SButton>
     </div>
   </SPopover>
 
   <SButton v-else class="app-no-drag" variant="tertiary" :size="40" circle @click="onTriggerClick">
-    <template #icon><IconLucideUserRound /></template>
+    <template #icon><IconMaterialSymbolsPersonRounded /></template>
   </SButton>
 
   <LoginDialog v-model:open="loginOpen" />

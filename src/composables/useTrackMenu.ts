@@ -13,20 +13,20 @@ import { toast } from "@/composables/useToast";
 import { buildDownloadQualityItems } from "@/composables/useDownload";
 import { getTrackShareUrl } from "@/utils/format/shareUrl";
 import { openExternal } from "@/utils/url";
-import IconPlay from "~icons/lucide/play";
-import IconListEnd from "~icons/lucide/list-end";
-import IconListPlus from "~icons/lucide/list-plus";
-import IconFolderOpen from "~icons/lucide/folder-open";
-import IconSquarePen from "~icons/lucide/square-pen";
-import IconDownload from "~icons/lucide/download";
-import IconCopy from "~icons/lucide/copy";
-import IconTrash2 from "~icons/lucide/trash-2";
-import IconListMinus from "~icons/lucide/list-minus";
-import IconCloudOff from "~icons/lucide/cloud-off";
-import IconSearch from "~icons/lucide/search";
-import IconMessageCircle from "~icons/lucide/message-circle";
-import IconMoreHorizontal from "~icons/lucide/more-horizontal";
-import IconPuzzle from "~icons/lucide/puzzle";
+import IconPlay from "~icons/material-symbols/play-arrow-rounded";
+import IconListEnd from "~icons/material-symbols/playlist-play-rounded";
+import IconListPlus from "~icons/material-symbols/playlist-add-rounded";
+import IconFolderOpen from "~icons/material-symbols/folder-open-rounded";
+import IconSquarePen from "~icons/material-symbols/edit-square-rounded";
+import IconDownload from "~icons/material-symbols/download-rounded";
+import IconCopy from "~icons/material-symbols/content-copy-rounded";
+import IconTrash2 from "~icons/material-symbols/delete-rounded";
+import IconListMinus from "~icons/material-symbols/playlist-remove-rounded";
+import IconCloudOff from "~icons/material-symbols/cloud-off-rounded";
+import IconSearch from "~icons/material-symbols/search-rounded";
+import IconMessageCircle from "~icons/material-symbols/chat-bubble-rounded";
+import IconMoreHorizontal from "~icons/material-symbols/more-horiz-rounded";
+import IconPuzzle from "~icons/material-symbols/extension-rounded";
 
 export interface TrackMenuOptions {
   /** 集合类型 */

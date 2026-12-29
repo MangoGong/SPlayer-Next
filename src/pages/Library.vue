@@ -6,9 +6,9 @@ import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
 import { useLibraryStore } from "@/stores/library";
 import SongList from "@/components/list/SongList.vue";
 import { formatFileSize } from "@/utils/format";
-import IconFolderOpen from "~icons/lucide/folder-open";
-import IconRefreshCw from "~icons/lucide/refresh-cw";
-import IconLucideListChecks from "~icons/lucide/list-checks";
+import IconFolderOpen from "~icons/material-symbols/folder-open-rounded";
+import IconRefreshCw from "~icons/material-symbols/refresh-rounded";
+import IconMaterialSymbolsChecklistRounded from "~icons/material-symbols/checklist-rounded";
 import * as player from "@/core/player";
 
 const { t } = useI18n();
@@ -54,7 +54,11 @@ const scanPercent = computed(() => {
 const folderDialogOpen = ref(false);
 
 const moreMenuItems = computed<DropdownMenuItem[]>(() => [
-  { key: "batchManage", label: t("songList.batch.manage"), icon: IconLucideListChecks },
+  {
+    key: "batchManage",
+    label: t("songList.batch.manage"),
+    icon: IconMaterialSymbolsChecklistRounded,
+  },
   { key: "folders", label: t("library.folders"), icon: IconFolderOpen, separator: true },
   {
     key: "scan",
@@ -116,11 +120,11 @@ onActivated(libraryStore.loadAndScan);
               class="flex items-center gap-3 text-sm text-on-surface-variant/50"
             >
               <span class="flex items-center gap-1">
-                <IconLucideMusic class="size-3.5" />
+                <IconMaterialSymbolsMusicNoteRounded class="size-3.5" />
                 {{ t("common.totalSongs", { count: tracks.length }) }}
               </span>
               <span v-if="totalSize" class="flex items-center gap-1">
-                <IconLucideHardDrive class="size-3.5" />
+                <IconMaterialSymbolsHardDriveRounded class="size-3.5" />
                 {{ totalSize }}
               </span>
             </div>
@@ -137,7 +141,7 @@ onActivated(libraryStore.loadAndScan);
             @click="handlePlayAll"
           >
             <template #icon>
-              <IconLucidePlay />
+              <IconMaterialSymbolsPlayArrowRounded />
             </template>
             {{ t("common.playAll") }}
           </SButton>
@@ -148,14 +152,14 @@ onActivated(libraryStore.loadAndScan);
             @click="libraryStore.startScan(true)"
           >
             <template #icon>
-              <IconLucideRefreshCw :class="{ 'animate-spin': scanning }" />
+              <IconMaterialSymbolsRefreshRounded :class="{ 'animate-spin': scanning }" />
             </template>
           </SButton>
           <SDropdownMenu :items="moreMenuItems" align="start" @select="handleMoreMenu">
             <template #trigger>
               <SButton variant="secondary" circle>
                 <template #icon>
-                  <IconLucideEllipsis />
+                  <IconMaterialSymbolsMoreHorizRounded />
                 </template>
               </SButton>
             </template>
@@ -170,7 +174,7 @@ onActivated(libraryStore.loadAndScan);
           data-search-input
         >
           <template #prefix>
-            <IconLucideSearch class="size-4 text-on-surface-variant/40 shrink-0" />
+            <IconMaterialSymbolsSearchRounded class="size-4 text-on-surface-variant/40 shrink-0" />
           </template>
         </SInput>
       </div>
@@ -190,11 +194,11 @@ onActivated(libraryStore.loadAndScan);
     <!-- 空状态：无目录或无歌曲 -->
     <div v-else class="flex-1 flex items-center justify-center">
       <div class="text-center text-on-surface-variant/50">
-        <IconLucideMusic class="size-12 mx-auto mb-3 opacity-30" />
+        <IconMaterialSymbolsMusicNoteRounded class="size-12 mx-auto mb-3 opacity-30" />
         <div class="text-sm mb-1">{{ t("library.empty") }}</div>
         <div class="text-xs mb-4 opacity-70">{{ t("library.emptyHint") }}</div>
         <SButton type="primary" variant="secondary" @click="handleQuickAddFolder">
-          <template #icon><IconLucideFolderPlus /></template>
+          <template #icon><IconMaterialSymbolsCreateNewFolderRounded /></template>
           {{ t("library.addFolder") }}
         </SButton>
       </div>

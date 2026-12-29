@@ -52,7 +52,7 @@ const handlePlayAll = (): void => {
         @click="handlePlayAll"
       >
         <template #icon>
-          <IconLucidePlay />
+          <IconMaterialSymbolsPlayArrowRounded />
         </template>
         {{ t("common.playAll") }}
       </SButton>
@@ -65,7 +65,7 @@ const handlePlayAll = (): void => {
           :aria-pressed="favoritesOnly"
           @click="favoritesOnly = !favoritesOnly"
         >
-          <template #icon><IconLucideHeart /></template>
+          <template #icon><IconMaterialSymbolsFavoriteRounded /></template>
           {{ t("streaming.favoritesOnly") }}
         </SButton>
         <SInput
@@ -77,7 +77,7 @@ const handlePlayAll = (): void => {
           data-search-input
         >
           <template #prefix>
-            <IconLucideSearch class="size-4 text-on-surface-variant/40 shrink-0" />
+            <IconMaterialSymbolsSearchRounded class="size-4 text-on-surface-variant/40 shrink-0" />
           </template>
         </SInput>
       </div>
@@ -87,7 +87,7 @@ const handlePlayAll = (): void => {
     </div>
     <div v-else class="flex-1 flex items-center justify-center">
       <div class="text-center text-on-surface-variant/60">
-        <IconLucideMusic class="size-12 mx-auto mb-3 opacity-30" />
+        <IconMaterialSymbolsMusicNoteRounded class="size-12 mx-auto mb-3 opacity-30" />
         <div class="text-sm">
           {{
             loading

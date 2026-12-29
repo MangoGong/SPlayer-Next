@@ -13,6 +13,7 @@ import { initPlayer, playFiles, restoreLastTrack } from "./core/player";
 import { handleOrpheus } from "./services/orpheus";
 import { installHotkeyManager } from "./core/hotkey/manager";
 import { vRipple } from "./directives/ripple";
+import { loadLocalVariableFonts } from "./utils/loadVariableFonts";
 
 const pinia = createPinia();
 pinia.use(piniaPersistedstate);
@@ -54,6 +55,7 @@ const bootstrapPlayback = async (): Promise<void> => {
 
 /** 挂载首屏并准备播放操作 */
 export const mountApplication = async (): Promise<void> => {
+  void loadLocalVariableFonts();
   await router.isReady();
   app.mount("#app");
   await nextTick();

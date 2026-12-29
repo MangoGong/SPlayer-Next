@@ -55,7 +55,7 @@ const save = async () => {
           @keydown.enter="add"
         />
         <SButton type="primary" variant="secondary" :size="34" @click="add">
-          <template #icon><IconLucidePlus /></template>
+          <template #icon><IconMaterialSymbolsAddRounded /></template>
           {{ t("common.add") }}
         </SButton>
       </div>
@@ -76,7 +76,7 @@ const save = async () => {
     </div>
     <template #footer="{ close }">
       <SButton variant="secondary" @click="separators = []">
-        <template #icon><IconLucideTrash2 /></template>
+        <template #icon><IconMaterialSymbolsDeleteRounded /></template>
         {{ t("common.clearList") }}
       </SButton>
       <SButton

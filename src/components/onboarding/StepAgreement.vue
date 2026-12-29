@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { marked } from "marked";
 import agreementRaw from "@root/docs/agreement.md?raw";
-import IconFileText from "~icons/lucide/file-text";
-import IconChevronLeft from "~icons/lucide/chevron-left";
-import IconArrowRight from "~icons/lucide/arrow-right";
-import IconLogOut from "~icons/lucide/log-out";
+import IconFileText from "~icons/material-symbols/description-rounded";
+import IconChevronLeft from "~icons/material-symbols/chevron-left-rounded";
+import IconArrowRight from "~icons/material-symbols/arrow-forward-rounded";
+import IconLogOut from "~icons/material-symbols/logout-rounded";
 
 const { t } = useI18n();
 const emit = defineEmits<{ (e: "next"): void; (e: "back"): void; (e: "reject"): void }>();

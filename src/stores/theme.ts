@@ -1,4 +1,10 @@
-import type { ThemeMode, ThemeSource, AppearanceStyle, ImageBackgroundConfig } from "@/types/theme";
+import type {
+  ThemeMode,
+  ThemeSource,
+  ThemeColorScheme,
+  AppearanceStyle,
+  ImageBackgroundConfig,
+} from "@/types/theme";
 import {
   generatePalette,
   applyThemeToDOM,
@@ -20,6 +26,8 @@ export const useThemeStore = defineStore(
     const mode = ref<ThemeMode>("system");
     /** 颜色来源 */
     const source = ref<ThemeSource>("default");
+    /** 动态配色方案算法 */
+    const colorScheme = ref<ThemeColorScheme>("tonalSpot");
     /** 自定义主色 HEX */
     const customColor = ref(DEFAULT_PRIMARY);
     /** 全局着色 */
@@ -79,7 +87,12 @@ export const useThemeStore = defineStore(
         ? isDark.value
           ? SOLID_PALETTE_DARK
           : SOLID_PALETTE_LIGHT
-        : generatePalette(effectiveColor.value, isDark.value, effectiveGlobalTint.value);
+        : generatePalette(
+            effectiveColor.value,
+            isDark.value,
+            effectiveGlobalTint.value,
+            colorScheme.value,
+          );
       applyThemeToDOM(palette, coverColor.value, isDark.value);
       document.documentElement.dataset.appearanceStyle = effectiveStyle.value;
     };
@@ -105,6 +118,7 @@ export const useThemeStore = defineStore(
     const $reset = (): void => {
       mode.value = "system";
       source.value = "default";
+      colorScheme.value = "tonalSpot";
       customColor.value = DEFAULT_PRIMARY;
       globalTint.value = false;
       appearanceStyle.value = "solid";
@@ -137,14 +151,24 @@ export const useThemeStore = defineStore(
         },
       );
       // 影响渲染的值变化
-      watch([isDark, effectiveColor, source, effectiveGlobalTint, coverColor, effectiveStyle], () =>
-        apply(),
+      watch(
+        [
+          isDark,
+          effectiveColor,
+          source,
+          colorScheme,
+          effectiveGlobalTint,
+          coverColor,
+          effectiveStyle,
+        ],
+        () => apply(),
       );
     };
 
     return {
       mode,
       source,
+      colorScheme,
       customColor,
       globalTint,
       coverColor,
@@ -167,6 +191,7 @@ export const useThemeStore = defineStore(
       pick: [
         "mode",
         "source",
+        "colorScheme",
         "customColor",
         "globalTint",
         "appearanceStyle",

@@ -107,13 +107,13 @@ export const useSettingsStore = defineStore(
 
     /** 外观 */
     const appearance = reactive<AppearanceSettings>({
-      layoutMode: "default",
+      layoutMode: "floating",
       songListStyle: "comfortable",
       routeTransition: "fade",
       seamlessTransition: false,
       reduceMotion: false,
       sidebarCollapsed: false,
-      sidebarPlaylistCover: false,
+      sidebarPlaylistCover: true,
       sidebarNavGroups: DEFAULT_SIDEBAR_NAV_GROUPS.map((group) => ({
         ...group,
         keys: [...group.keys],
@@ -199,11 +199,12 @@ export const useSettingsStore = defineStore(
       detectBackgroundLyrics: true,
       autoGenerateWordByWord: false,
       cjkTransform: "none",
+      repairJapaneseKanji: true,
       adaptiveFontSize: true,
       fontSize: 48,
       translationFontSizeFollowMain: true,
       translationFontSize: 24,
-      fontWeight: 700,
+      fontWeight: 750,
       lyricBlendMode: "normal",
       fontFamily: "",
       fontFamilyLatin: "",

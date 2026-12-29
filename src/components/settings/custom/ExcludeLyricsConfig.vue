@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useSettingsStore } from "@/stores/settings";
 import { toast } from "@/composables/useToast";
-import IconLucidePlus from "~icons/lucide/plus";
-import IconLucideTrash2 from "~icons/lucide/trash-2";
+import IconMaterialSymbolsAddRounded from "~icons/material-symbols/add-rounded";
+import IconMaterialSymbolsDeleteRounded from "~icons/material-symbols/delete-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -104,7 +104,7 @@ const tabs = computed(() => [
               @keydown.enter="addKeyword"
             />
             <SButton type="primary" variant="secondary" :size="34" @click="addKeyword">
-              <template #icon><IconLucidePlus /></template>
+              <template #icon><IconMaterialSymbolsAddRounded /></template>
               {{ t("common.add") }}
             </SButton>
           </div>
@@ -139,7 +139,7 @@ const tabs = computed(() => [
               @keydown.enter="addRegex"
             />
             <SButton type="primary" variant="secondary" :size="34" @click="addRegex">
-              <template #icon><IconLucidePlus /></template>
+              <template #icon><IconMaterialSymbolsAddRounded /></template>
               {{ t("common.add") }}
             </SButton>
           </div>
@@ -163,7 +163,7 @@ const tabs = computed(() => [
 
     <template #footer="{ close }">
       <SButton variant="secondary" @click="clearActive">
-        <template #icon><IconLucideTrash2 /></template>
+        <template #icon><IconMaterialSymbolsDeleteRounded /></template>
         {{ t("common.clearList") }}
       </SButton>
       <div class="flex-1" />

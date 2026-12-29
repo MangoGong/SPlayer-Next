@@ -40,7 +40,7 @@ const {
           :disabled="queueLength === 0"
           @click="scrollToCurrent"
         >
-          <template #icon><IconLucideLocate /></template>
+          <template #icon><IconMaterialSymbolsMyLocationRounded /></template>
         </SButton>
         <SButton
           type="cover"
@@ -50,10 +50,10 @@ const {
           :disabled="queueLength === 0"
           @click="clearConfirmOpen = true"
         >
-          <template #icon><IconLucideTrash2 /></template>
+          <template #icon><IconMaterialSymbolsDeleteRounded /></template>
         </SButton>
         <SButton type="cover" variant="secondary" round :size="40" @click="$emit('close')">
-          <template #icon><IconLucideX /></template>
+          <template #icon><IconMaterialSymbolsCloseRounded /></template>
         </SButton>
       </div>
     </div>
@@ -112,7 +112,7 @@ const {
                 class="opacity-0 group-hover:opacity-100"
                 @click.stop="removeAt(index)"
               >
-                <template #icon><IconLucideX /></template>
+                <template #icon><IconMaterialSymbolsCloseRounded /></template>
               </SButton>
             </div>
           </div>
@@ -122,7 +122,7 @@ const {
     <!-- 空 -->
     <div v-else class="flex-1 flex items-center justify-center text-cover/35">
       <div class="text-center">
-        <IconLucideListMusic class="size-10 mx-auto mb-2 opacity-40" />
+        <IconMaterialSymbolsQueueMusicRounded class="size-10 mx-auto mb-2 opacity-40" />
         <div class="text-sm">{{ t("playlist.empty") }}</div>
       </div>
     </div>

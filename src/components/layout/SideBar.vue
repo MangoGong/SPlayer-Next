@@ -14,11 +14,11 @@ import { useHeartMode } from "@/composables/useHeartMode";
 import { useResponsiveLayout } from "@/composables/useResponsiveLayout";
 import { useSettingsDialog } from "@/settings/useSettingsDialog";
 import * as player from "@/core/player";
-import IconLucideListMusic from "~icons/lucide/list-music";
-import IconLucidePlus from "~icons/lucide/plus";
-import IconLucideChevronDown from "~icons/lucide/chevron-down";
-import IconLucideEyeOff from "~icons/lucide/eye-off";
-import IconLucideSettings2 from "~icons/lucide/settings-2";
+import IconMaterialSymbolsQueueMusicRounded from "~icons/material-symbols/queue-music-rounded";
+import IconMaterialSymbolsAddRounded from "~icons/material-symbols/add-rounded";
+import IconMaterialSymbolsKeyboardArrowDownRounded from "~icons/material-symbols/keyboard-arrow-down-rounded";
+import IconMaterialSymbolsVisibilityOffRounded from "~icons/material-symbols/visibility-off-rounded";
+import IconMaterialSymbolsTuneRounded from "~icons/material-symbols/tune-rounded";
 import IconSpHeartMode from "~icons/sp/heart-mode";
 import SButton from "@/components/ui/SButton.vue";
 import SPopselect from "@/components/ui/SPopselect.vue";
@@ -82,7 +82,7 @@ const renderMyHeader = () =>
             },
             [
               t("collection.my", { type: t("collection.playlist") }),
-              h(IconLucideChevronDown, { class: "size-3.5" }),
+              h(IconMaterialSymbolsKeyboardArrowDownRounded, { class: "size-3.5" }),
             ],
           ),
       },
@@ -90,7 +90,7 @@ const renderMyHeader = () =>
     h(
       SButton,
       { variant: "tertiary", size: 26, round: true, onClick: handleCreate },
-      { icon: () => h(IconLucidePlus, { class: "size-3.5" }) },
+      { icon: () => h(IconMaterialSymbolsAddRounded, { class: "size-3.5" }) },
     ),
   ]);
 
@@ -115,14 +115,14 @@ const myPlaylistItems = computed<SMenuItem[]>(() => {
     ? playlistStore.playlists.map((pl) => ({
         key: `/collection/local/playlist/${pl.id}`,
         label: pl.title,
-        icon: markRaw(IconLucideListMusic),
+        icon: markRaw(IconMaterialSymbolsQueueMusicRounded),
         cover: pl.cover ?? "",
         showCover,
       }))
     : userStore.createdPlaylists.slice(1).map((pl) => ({
         key: `/collection/netease/playlist/${pl.id}`,
         label: pl.name,
-        icon: markRaw(IconLucideListMusic),
+        icon: markRaw(IconMaterialSymbolsQueueMusicRounded),
         cover: pl.cover ?? "",
         showCover,
       }));
@@ -139,7 +139,7 @@ const subscribedItems = computed<SMenuItem[]>(() => {
   const items: SMenuItem[] = userStore.subscribedPlaylists.map((pl) => ({
     key: `/collection/netease/playlist/${pl.id}`,
     label: pl.name,
-    icon: markRaw(IconLucideListMusic),
+    icon: markRaw(IconMaterialSymbolsQueueMusicRounded),
     cover: pl.cover ?? "",
     showCover,
   }));
@@ -253,13 +253,13 @@ const contextMenuItems = computed<DropdownMenuItem[]>(() => {
     {
       key: "hide",
       label: t("nav.menu.hideFromSidebar"),
-      icon: markRaw(IconLucideEyeOff),
+      icon: markRaw(IconMaterialSymbolsVisibilityOffRounded),
       show: hideable,
     },
     {
       key: "customize",
       label: t("nav.menu.customizeSidebar"),
-      icon: markRaw(IconLucideSettings2),
+      icon: markRaw(IconMaterialSymbolsTuneRounded),
     },
   ];
 });

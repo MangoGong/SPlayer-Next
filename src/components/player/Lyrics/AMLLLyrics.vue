@@ -192,9 +192,41 @@ const handleVisibility = () => {
   }
 };
 
+/** AMLL 内部间奏圆点控制器的最小结构定义（用于修补上游退场状态机缺陷） */
+interface AmllInterludeDotsInternal {
+  phase?: string;
+  element?: HTMLElement;
+  lastStyle?: string;
+  hidePerformance?: () => void;
+}
+
+/** 读取 AMLL 实例内部的 interludeDots 控制器 */
+const getInterludeDots = (player?: CoreLyricPlayer): AmllInterludeDotsInternal | undefined =>
+  (player as unknown as { interludeDots?: AmllInterludeDotsInternal } | undefined)?.interludeDots;
+
+/**
+ * 修复 @applemusic-like-lyrics/core 间奏圆点退场状态机缺陷
+ * 上游在 dismiss(true)/setInterlude 短间奏分支先调用 cancelFadeOut() 将 phase 置为 idle，
+ * 随后 hidePerformance() 因 wasActive 为 false 跳过隐藏渲染，导致快速跳转时三颗圆点永久残留
+ * @param player - AMLL 核心歌词播放器实例
+ */
+const patchInterludeDotsHide = (player: CoreLyricPlayer): void => {
+  const dots = getInterludeDots(player);
+  if (!dots || typeof dots.hidePerformance !== "function") return;
+  const origHide = dots.hidePerformance.bind(dots);
+  dots.hidePerformance = () => {
+    origHide();
+    if (dots.phase === "idle" && dots.element && dots.element.style.opacity !== "0") {
+      dots.element.style.opacity = "0";
+      dots.lastStyle = "";
+    }
+  };
+};
+
 onMounted(async () => {
   if (!wrapperRef.value) return;
   const player = new CoreLyricPlayer();
+  patchInterludeDotsHide(player);
   playerRef.value = player;
 
   const el = player.getElement();
@@ -327,9 +359,29 @@ watch(
   { deep: true },
 );
 
-// 主播放器事件驱动的时间同步接口
+// 记录上一次强制跳转的时间戳，避免 seek 期间每帧重复以相同时间重置间奏动画
+let lastSeekTimeMs = Number.NaN;
+
+/**
+ * 主播放器事件驱动的时间同步接口
+ * @param time - 当前播放时间（毫秒）
+ * @param isSeek - 是否为跳转操作
+ */
 const setCurrentTime = (time: number, isSeek?: boolean) => {
+  if (isSeek) {
+    if (time === lastSeekTimeMs) return;
+    lastSeekTimeMs = time;
+  } else {
+    lastSeekTimeMs = Number.NaN;
+  }
   playerRef.value?.setCurrentTime(time, isSeek);
+  // 跳转离开间奏段时立即隐藏残留圆点，避免 150ms 淡出期间叠在新歌词行上
+  if (isSeek) {
+    const dots = getInterludeDots(playerRef.value);
+    if (dots?.phase === "fading") {
+      dots.hidePerformance?.();
+    }
+  }
 };
 
 // 隐藏界面或休眠时调用
@@ -394,6 +446,98 @@ defineExpose({
 /* AMLL core 将副行字号硬编码为 max(.5em, 10px)，此处改用应用侧配置 */
 :deep([class*="lyricSubLine"]) {
   font-size: var(--lp-sub-font-size, max(0.5em, 10px));
+}
+
+/* 左对齐行首字含假名注音时，汉字贴齐左基准线，同时假名注音在词宽内居中（避免「過/す」这类短注音贴死左侧） */
+:deep(
+  [class*="lyricLine"]:not([class*="lyricDuetLine"])
+    [class*="lyricMainLine"]
+    > :first-child
+    > [class*="wordWithRuby"]:first-child
+),
+:deep(
+  [class*="lyricLine"]:not([class*="lyricDuetLine"])
+    [class*="lyricMainLine"]
+    > [class*="wordWithRuby"]:first-child
+) {
+  align-items: flex-start;
+}
+
+:deep(
+  [class*="lyricLine"]:not([class*="lyricDuetLine"])
+    [class*="lyricMainLine"]
+    > :first-child
+    > [class*="wordWithRuby"]:first-child
+    [class*="rubyWord"]
+),
+:deep(
+  [class*="lyricLine"]:not([class*="lyricDuetLine"])
+    [class*="lyricMainLine"]
+    > [class*="wordWithRuby"]:first-child
+    [class*="rubyWord"]
+) {
+  align-self: stretch;
+  justify-content: center;
+}
+
+:deep(
+  [class*="lyricLine"]:not([class*="lyricDuetLine"])
+    [class*="lyricMainLine"]
+    > :first-child
+    > [class*="wordWithRuby"]:first-child
+    [class*="rubyBaseWord"]
+),
+:deep(
+  [class*="lyricLine"]:not([class*="lyricDuetLine"])
+    [class*="lyricMainLine"]
+    > [class*="wordWithRuby"]:first-child
+    [class*="rubyBaseWord"]
+) {
+  justify-content: flex-start;
+}
+
+/* 对唱右对齐行则将尾字汉字贴齐右缘，假名注音同样居中 */
+:deep(
+  [class*="lyricDuetLine"]
+    [class*="lyricMainLine"]
+    > :last-child
+    > [class*="wordWithRuby"]:last-child
+),
+:deep([class*="lyricDuetLine"] [class*="lyricMainLine"] > [class*="wordWithRuby"]:last-child) {
+  align-items: flex-end;
+}
+
+:deep(
+  [class*="lyricDuetLine"]
+    [class*="lyricMainLine"]
+    > :last-child
+    > [class*="wordWithRuby"]:last-child
+    [class*="rubyWord"]
+),
+:deep(
+  [class*="lyricDuetLine"]
+    [class*="lyricMainLine"]
+    > [class*="wordWithRuby"]:last-child
+    [class*="rubyWord"]
+) {
+  align-self: stretch;
+  justify-content: center;
+}
+
+:deep(
+  [class*="lyricDuetLine"]
+    [class*="lyricMainLine"]
+    > :last-child
+    > [class*="wordWithRuby"]:last-child
+    [class*="rubyBaseWord"]
+),
+:deep(
+  [class*="lyricDuetLine"]
+    [class*="lyricMainLine"]
+    > [class*="wordWithRuby"]:last-child
+    [class*="rubyBaseWord"]
+) {
+  justify-content: flex-end;
 }
 
 :deep(:lang(zh)) {

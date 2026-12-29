@@ -8,8 +8,8 @@ import { useDataStore } from "@/stores/data";
 import { useUserStore } from "@/stores/user";
 import SongList from "@/components/list/SongList.vue";
 import * as player from "@/core/player";
-import IconLucideRefreshCw from "~icons/lucide/refresh-cw";
-import IconLucideListChecks from "~icons/lucide/list-checks";
+import IconMaterialSymbolsRefreshRounded from "~icons/material-symbols/refresh-rounded";
+import IconMaterialSymbolsChecklistRounded from "~icons/material-symbols/checklist-rounded";
 
 const { t, locale } = useI18n();
 const data = useDataStore();
@@ -85,8 +85,12 @@ const songListRef = shallowRef<InstanceType<typeof SongList> | null>(null);
 
 /** 更多操作菜单 */
 const moreMenuItems = computed<DropdownMenuItem[]>(() => [
-  { key: "refresh", label: t("daily.refresh"), icon: markRaw(IconLucideRefreshCw) },
-  { key: "batch", label: t("songList.batch.manage"), icon: markRaw(IconLucideListChecks) },
+  { key: "refresh", label: t("daily.refresh"), icon: markRaw(IconMaterialSymbolsRefreshRounded) },
+  {
+    key: "batch",
+    label: t("songList.batch.manage"),
+    icon: markRaw(IconMaterialSymbolsChecklistRounded),
+  },
 ]);
 
 /** 处理更多操作 */
@@ -135,7 +139,7 @@ watch(
               {{ formatDate(selectedDay.date, { weekday: "short" }) }}
             </span>
           </template>
-          <IconLucideCalendarDays v-else class="size-8 text-primary/40" />
+          <IconMaterialSymbolsCalendarMonthRounded v-else class="size-8 text-primary/40" />
         </div>
         <!-- 信息 -->
         <div class="flex min-w-0 flex-1 flex-col gap-2">
@@ -146,7 +150,7 @@ watch(
               v-if="selectedDay && selectedDay.tracks.length > 0"
               class="flex items-center gap-1 text-sm text-on-surface-variant/50"
             >
-              <IconLucideMusic class="size-3.5" />
+              <IconMaterialSymbolsMusicNoteRounded class="size-3.5" />
               {{ t("common.totalSongs", { count: selectedDay.tracks.length }) }}
             </span>
           </div>
@@ -169,7 +173,7 @@ watch(
                 @click="handlePlayAll"
               >
                 <template #icon>
-                  <IconLucidePlay />
+                  <IconMaterialSymbolsPlayArrowRounded />
                 </template>
                 {{ t("common.playAll") }}
               </SButton>
@@ -177,7 +181,7 @@ watch(
                 <template #trigger>
                   <SButton variant="secondary" circle :disabled="!user.isLoggedIn">
                     <template #icon>
-                      <IconLucideEllipsis />
+                      <IconMaterialSymbolsMoreHorizRounded />
                     </template>
                   </SButton>
                 </template>
@@ -192,9 +196,11 @@ watch(
             >
               <template #trigger="{ selected }">
                 <SButton variant="secondary" round>
-                  <IconLucideCalendarDays class="size-4 shrink-0 opacity-60" />
+                  <IconMaterialSymbolsCalendarMonthRounded class="size-4 shrink-0 opacity-60" />
                   {{ selected?.label ?? t("daily.today") }}
-                  <IconLucideChevronDown class="size-3.5 shrink-0 opacity-50" />
+                  <IconMaterialSymbolsKeyboardArrowDownRounded
+                    class="size-3.5 shrink-0 opacity-50"
+                  />
                 </SButton>
               </template>
             </SPopselect>
@@ -207,7 +213,7 @@ watch(
       <!-- 未登录 -->
       <div v-if="!user.isLoggedIn" key="login" class="flex flex-1 items-center justify-center">
         <div class="text-center text-on-surface-variant/50">
-          <IconLucideCalendarDays class="mx-auto mb-3 size-12 opacity-30" />
+          <IconMaterialSymbolsCalendarMonthRounded class="mx-auto mb-3 size-12 opacity-30" />
           <div class="text-sm">{{ t("daily.needLogin") }}</div>
         </div>
       </div>
@@ -229,7 +235,7 @@ watch(
       <!-- 空 -->
       <div v-else key="empty" class="flex flex-1 items-center justify-center">
         <div class="text-center text-on-surface-variant/50">
-          <IconLucideCalendarDays class="mx-auto mb-3 size-12 opacity-30" />
+          <IconMaterialSymbolsCalendarMonthRounded class="mx-auto mb-3 size-12 opacity-30" />
           <div class="text-sm">{{ t("daily.empty") }}</div>
         </div>
       </div>

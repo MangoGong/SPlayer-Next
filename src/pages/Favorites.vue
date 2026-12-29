@@ -9,9 +9,9 @@ import {
   playlistToCoverItem,
 } from "@/utils/format/coverItem";
 import CoverList from "@/components/list/CoverList.vue";
-import IconLucideListMusic from "~icons/lucide/list-music";
-import IconLucideDisc3 from "~icons/lucide/disc-3";
-import IconLucideUser from "~icons/lucide/user";
+import IconMaterialSymbolsQueueMusicRounded from "~icons/material-symbols/queue-music-rounded";
+import IconMaterialSymbolsAlbumRounded from "~icons/material-symbols/album-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
 import IconMaterialSymbolsFavoriteOutline from "~icons/material-symbols/favorite-outline-rounded";
 
 const { t } = useI18n();
@@ -65,18 +65,18 @@ const countMeta = computed(() => {
   switch (activeTab.value) {
     case "album":
       return {
-        icon: IconLucideDisc3,
+        icon: IconMaterialSymbolsAlbumRounded,
         text: t("common.totalAlbums", { count: albumItems.value.length }),
       };
     case "artist":
       return {
-        icon: IconLucideUser,
+        icon: IconMaterialSymbolsPersonRounded,
         text: t("common.totalArtists", { count: artistItems.value.length }),
       };
     case "playlist":
     default:
       return {
-        icon: IconLucideListMusic,
+        icon: IconMaterialSymbolsQueueMusicRounded,
         text: t("common.totalPlaylists", { count: playlistItems.value.length }),
       };
   }

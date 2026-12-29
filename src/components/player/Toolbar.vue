@@ -4,14 +4,14 @@ import { useStatusStore } from "@/stores/status";
 import { useSettingsStore } from "@/stores/settings";
 import * as player from "@/core/player";
 import { VOLUME_STEP, volumeGainToPosition, volumePositionToGain } from "@/utils/volume";
-import IconLucideSliders from "~icons/lucide/sliders-horizontal";
-import IconLucideMic from "~icons/lucide/mic";
-import IconLucideGauge from "~icons/lucide/gauge";
-import IconLucideMoreVertical from "~icons/lucide/more-vertical";
-import IconLucideClock from "~icons/lucide/clock";
-import IconLucideRepeat2 from "~icons/lucide/repeat-2";
-import IconLucideRadio from "~icons/lucide/radio";
-import IconLucideAudioWaveform from "~icons/lucide/audio-waveform";
+import IconMaterialSymbolsTuneRounded from "~icons/material-symbols/tune-rounded";
+import IconMaterialSymbolsMicRounded from "~icons/material-symbols/mic-rounded";
+import IconMaterialSymbolsSpeedRounded from "~icons/material-symbols/speed-rounded";
+import IconMaterialSymbolsMoreVertRounded from "~icons/material-symbols/more-vert-rounded";
+import IconMaterialSymbolsScheduleRounded from "~icons/material-symbols/schedule-rounded";
+import IconMaterialSymbolsRepeatRounded from "~icons/material-symbols/repeat-rounded";
+import IconMaterialSymbolsRadioRounded from "~icons/material-symbols/radio-rounded";
+import IconMaterialSymbolsGraphicEqRounded from "~icons/material-symbols/graphic-eq-rounded";
 
 const props = withDefaults(
   defineProps<{
@@ -64,17 +64,17 @@ const abLoopOpen = ref(false);
 const fmModeOpen = ref(false);
 
 const moreMenuItems = computed<DropdownMenuItem[]>(() => [
-  { key: "audioInfo", label: t("quality.outputInfo"), icon: IconLucideAudioWaveform },
-  { key: "equalizer", label: t("equalizer.title"), icon: IconLucideSliders },
+  { key: "audioInfo", label: t("quality.outputInfo"), icon: IconMaterialSymbolsGraphicEqRounded },
+  { key: "equalizer", label: t("equalizer.title"), icon: IconMaterialSymbolsTuneRounded },
   {
     key: "vocalBalance",
     label: t("settings.section.vocalBalance"),
-    icon: IconLucideMic,
+    icon: IconMaterialSymbolsMicRounded,
     show: settings.system.system.vocalSeparationEnabled,
   },
-  { key: "speed", label: t("speed.title"), icon: IconLucideGauge },
-  { key: "abLoop", label: t("abLoop.title"), icon: IconLucideRepeat2 },
-  { key: "autoClose", label: t("autoClose.title"), icon: IconLucideClock },
+  { key: "speed", label: t("speed.title"), icon: IconMaterialSymbolsSpeedRounded },
+  { key: "abLoop", label: t("abLoop.title"), icon: IconMaterialSymbolsRepeatRounded },
+  { key: "autoClose", label: t("autoClose.title"), icon: IconMaterialSymbolsScheduleRounded },
 ]);
 
 /**
@@ -110,9 +110,9 @@ const onMoreMenuSelect = (key: string): void => {
             @wheel.prevent="onVolumeWheel"
           >
             <template #icon>
-              <IconLucideVolumeX v-if="volumePercent === 0" />
-              <IconLucideVolume1 v-else-if="volumePercent < 50" />
-              <IconLucideVolume2 v-else />
+              <IconMaterialSymbolsVolumeOffRounded v-if="volumePercent === 0" />
+              <IconMaterialSymbolsVolumeDownRounded v-else-if="volumePercent < 50" />
+              <IconMaterialSymbolsVolumeUpRounded v-else />
             </template>
           </SButton>
         </template>
@@ -142,7 +142,7 @@ const onMoreMenuSelect = (key: string): void => {
       :class="isDesktopLyricOpen ? undefined : mutedClass"
       @click="toggleDesktopLyric"
     >
-      <template #icon><IconLucideCaptions /></template>
+      <template #icon><IconMaterialSymbolsSubtitlesRounded /></template>
     </SButton>
     <!-- 私人 FM 模式调整 -->
     <SButton
@@ -155,7 +155,7 @@ const onMoreMenuSelect = (key: string): void => {
       :title="t('player.fm.modeTooltip')"
       @click="fmModeOpen = true"
     >
-      <template #icon><IconLucideRadio /></template>
+      <template #icon><IconMaterialSymbolsRadioRounded /></template>
     </SButton>
     <!-- 全屏播放器内播放列表 -->
     <SButton
@@ -167,7 +167,7 @@ const onMoreMenuSelect = (key: string): void => {
       :class="status.fullQueueOpen ? undefined : mutedClass"
       @click="status.fullQueueOpen = !status.fullQueueOpen"
     >
-      <template #icon><IconLucideListMusic /></template>
+      <template #icon><IconMaterialSymbolsQueueMusicRounded /></template>
     </SButton>
     <!-- 常规播放列表气泡 -->
     <div v-else class="contents lt-xs:hidden">
@@ -186,7 +186,7 @@ const onMoreMenuSelect = (key: string): void => {
             size="large"
             :class="status.outerQueueOpen ? undefined : mutedClass"
           >
-            <template #icon><IconLucideListMusic /></template>
+            <template #icon><IconMaterialSymbolsQueueMusicRounded /></template>
           </SButton>
         </template>
         <QueuePopover @close="status.outerQueueOpen = false" />
@@ -201,7 +201,7 @@ const onMoreMenuSelect = (key: string): void => {
     >
       <template #trigger>
         <SButton :type="buttonType" variant="ghost" circle size="large" :class="mutedClass">
-          <template #icon><IconLucideMoreVertical /></template>
+          <template #icon><IconMaterialSymbolsMoreVertRounded /></template>
         </SButton>
       </template>
     </SDropdownMenu>

@@ -1,10 +1,10 @@
 import type { SettingCategory } from "@/types/settings-schema";
 import HotkeyConfig from "@/components/settings/custom/HotkeyConfig.vue";
-import IconLucideKeyboard from "~icons/lucide/keyboard";
+import IconMaterialSymbolsKeyboardRounded from "~icons/material-symbols/keyboard-rounded";
 
 const hotkeysCategory: SettingCategory = {
   id: "hotkeys",
-  icon: IconLucideKeyboard,
+  icon: IconMaterialSymbolsKeyboardRounded,
   sections: [
     {
       id: "hotkeys",

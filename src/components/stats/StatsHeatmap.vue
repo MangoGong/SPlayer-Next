@@ -2,7 +2,7 @@
 import type { DailyPlayStats, HourlyPlayStats, LibraryStats } from "@shared/types/stats";
 import { isLosslessCodec } from "@/utils/quality";
 import StatsDonutChart from "./StatsDonutChart.vue";
-import IconLucideMusic from "~icons/lucide/music";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
 
 const props = defineProps<{
   /** 每日播放统计（近 90 天） */
@@ -403,7 +403,7 @@ const codecLabel = (codec: string): string => {
         v-else
         class="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 text-on-surface-variant/40"
       >
-        <IconLucideMusic class="size-7" />
+        <IconMaterialSymbolsMusicNoteRounded class="size-7" />
         <span class="text-sm">{{ t("stats.noDataHint") }}</span>
       </div>
     </SCard>

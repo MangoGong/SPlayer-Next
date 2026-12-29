@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { LastfmStatus } from "@shared/types/lastfm";
 import { toast } from "@/composables/useToast";
-import IconLucideRadio from "~icons/lucide/radio";
-import IconLucideUnplug from "~icons/lucide/unplug";
+import IconMaterialSymbolsRadioRounded from "~icons/material-symbols/radio-rounded";
+import IconMaterialSymbolsPowerOffRounded from "~icons/material-symbols/power-off-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -64,7 +64,7 @@ const handleDisconnect = async (): Promise<void> => {
         <div
           class="size-10 rounded-xl bg-on-surface/6 flex items-center justify-center text-on-surface-variant shrink-0"
         >
-          <IconLucideRadio class="size-5" />
+          <IconMaterialSymbolsRadioRounded class="size-5" />
         </div>
         <div class="min-w-0">
           <div class="text-sm font-medium text-on-surface truncate">
@@ -89,7 +89,7 @@ const handleDisconnect = async (): Promise<void> => {
           @click="confirmOpen = true"
         >
           <template #icon>
-            <IconLucideUnplug class="size-4" />
+            <IconMaterialSymbolsPowerOffRounded class="size-4" />
           </template>
           {{ t("settings.lastfm.disconnect") }}
         </SButton>

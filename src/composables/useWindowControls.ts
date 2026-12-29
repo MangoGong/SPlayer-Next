@@ -1,7 +1,31 @@
+import type { WindowDecorationStyle } from "@shared/types/window";
 import { dialog } from "@/composables/useDialog";
 import { useSettingsStore } from "@/stores/settings";
 import SRadio from "@/components/ui/SRadio.vue";
 import SCheckbox from "@/components/ui/SCheckbox.vue";
+
+/** 应用级缓存的系统窗口装饰样式，避免多处调用重复触发主进程探测 */
+const decorationStyle = ref<WindowDecorationStyle>({
+  style: "material-you",
+  buttonShape: "small-circle",
+  boldIcons: true,
+  enableBlur: true,
+});
+let decorationLoaded = false;
+
+/** 懒加载系统窗口装饰风格 */
+const loadDecorationStyle = (): void => {
+  if (decorationLoaded || !window.api?.window?.getDecorationStyle) return;
+  decorationLoaded = true;
+  void window.api.window
+    .getDecorationStyle()
+    .then((style) => {
+      if (style) decorationStyle.value = style;
+    })
+    .catch(() => {
+      // 探测失败沿用默认配置
+    });
+};
 
 /** 主窗口控制 */
 export const useWindowControls = () => {
@@ -63,6 +87,7 @@ export const useWindowControls = () => {
   let offFs: (() => void) | null = null;
 
   onMounted(() => {
+    loadDecorationStyle();
     window.api.window.isMaximized().then((m) => (isMaximized.value = m));
     window.api.window.isFullscreen().then((f) => (isFullscreen.value = f));
     offMax = window.api.window.onMaximizeChange((m) => (isMaximized.value = m));
@@ -80,6 +105,7 @@ export const useWindowControls = () => {
     isMaximized,
     isFullscreen,
     isBorderless,
+    decorationStyle,
     minimize,
     toggleMaximize,
     toggleFullscreen,

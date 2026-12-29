@@ -38,18 +38,18 @@ const releaseDateText = computed(() => {
       <!-- 版本 + 元信息 -->
       <div v-if="update.meta" class="flex items-center gap-2 text-sm">
         <STag type="default" size="small">v{{ APP_VERSION }}</STag>
-        <IconLucideArrowRight class="size-4 text-on-surface-variant/50" />
+        <IconMaterialSymbolsArrowForwardRounded class="size-4 text-on-surface-variant/50" />
         <STag type="primary" size="small">v{{ update.meta.version }}</STag>
         <div
           v-if="releaseDateText || update.meta.size > 0"
           class="ml-auto flex items-center gap-3 text-xs text-on-surface-variant/60"
         >
           <span v-if="releaseDateText" class="flex items-center gap-1">
-            <IconLucideCalendar class="size-3.5" />
+            <IconMaterialSymbolsCalendarTodayRounded class="size-3.5" />
             {{ releaseDateText }}
           </span>
           <span v-if="update.meta.size > 0" class="flex items-center gap-1">
-            <IconLucideHardDrive class="size-3.5" />
+            <IconMaterialSymbolsHardDriveRounded class="size-3.5" />
             {{ formatFileSize(update.meta.size) }}
           </span>
         </div>

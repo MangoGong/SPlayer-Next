@@ -8,11 +8,11 @@ import type { Track, TrackSource } from "@shared/types/player";
 import type { LibraryQuickSearchResult } from "@shared/types/library";
 import * as player from "@/core/player";
 import type { SearchCommandItem, SearchCommandSection } from "@/composables/useSearchCommands";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideUser from "~icons/lucide/user";
-import IconLucideDisc from "~icons/lucide/disc";
-import IconLucideListMusic from "~icons/lucide/list-music";
-import IconLucideRepeat from "~icons/lucide/repeat";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
+import IconMaterialSymbolsAlbumRounded from "~icons/material-symbols/album-rounded";
+import IconMaterialSymbolsQueueMusicRounded from "~icons/material-symbols/queue-music-rounded";
+import IconMaterialSymbolsRepeatRounded from "~icons/material-symbols/repeat-rounded";
 
 type SuggestKind = "song" | "artist" | "album" | "playlist";
 
@@ -173,7 +173,7 @@ export const useSearchResults = (keyword: Ref<string>, close: () => void) => {
     return [
       {
         kind: "song",
-        icon: IconLucideMusic,
+        icon: IconMaterialSymbolsMusicNoteRounded,
         label: t("search.tabs.songs"),
         items: [
           ...tracks.map((track) => toTrackItem(track, "local-song", true)),
@@ -188,7 +188,7 @@ export const useSearchResults = (keyword: Ref<string>, close: () => void) => {
       },
       {
         kind: "artist",
-        icon: IconLucideUser,
+        icon: IconMaterialSymbolsPersonRounded,
         label: t("search.tabs.artists"),
         items: [
           ...artists.map<SearchCommandItem>((artist) => ({
@@ -202,7 +202,7 @@ export const useSearchResults = (keyword: Ref<string>, close: () => void) => {
       },
       {
         kind: "album",
-        icon: IconLucideDisc,
+        icon: IconMaterialSymbolsAlbumRounded,
         label: t("search.tabs.albums"),
         items: [
           ...albums.map<SearchCommandItem>((album) => ({
@@ -217,7 +217,7 @@ export const useSearchResults = (keyword: Ref<string>, close: () => void) => {
       },
       {
         kind: "playlist",
-        icon: IconLucideListMusic,
+        icon: IconMaterialSymbolsQueueMusicRounded,
         label: t("search.tabs.playlists"),
         items: online.playlists.map((entry) => toOnlineItem("playlist", entry)),
       },
@@ -229,13 +229,13 @@ export const useSearchResults = (keyword: Ref<string>, close: () => void) => {
     [
       {
         kind: "recent",
-        icon: IconLucideMusic,
+        icon: IconMaterialSymbolsMusicNoteRounded,
         label: t("home.continue.continueTitle"),
         items: recentTracks.value.map((track) => toTrackItem(track, "recent", false)),
       },
       {
         kind: "repeat",
-        icon: IconLucideRepeat,
+        icon: IconMaterialSymbolsRepeatRounded,
         label: t("home.continue.repeatTitle"),
         items: repeatTracks.value.map((track) => toTrackItem(track, "repeat", false)),
       },

@@ -5,16 +5,16 @@ import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
 import type { SSelectOption } from "@/components/ui/SSelect.vue";
 import { useStreamingStore } from "@/stores/streaming";
 import { useSettingsDialog } from "@/settings/useSettingsDialog";
-import IconLucideServer from "~icons/lucide/server";
-import IconLucideRefreshCw from "~icons/lucide/refresh-cw";
-import IconLucideMoreHorizontal from "~icons/lucide/more-horizontal";
-import IconLucideSettings from "~icons/lucide/settings";
-import IconLucidePlugZap from "~icons/lucide/plug-zap";
-import IconLucideUnplug from "~icons/lucide/unplug";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideDisc3 from "~icons/lucide/disc-3";
-import IconLucideUser from "~icons/lucide/user";
-import IconLucideListMusic from "~icons/lucide/list-music";
+import IconMaterialSymbolsDnsRounded from "~icons/material-symbols/dns-rounded";
+import IconMaterialSymbolsRefreshRounded from "~icons/material-symbols/refresh-rounded";
+import IconMaterialSymbolsMoreHorizRounded from "~icons/material-symbols/more-horiz-rounded";
+import IconMaterialSymbolsSettingsRounded from "~icons/material-symbols/settings-rounded";
+import IconMaterialSymbolsElectricalServicesRounded from "~icons/material-symbols/electrical-services-rounded";
+import IconMaterialSymbolsPowerOffRounded from "~icons/material-symbols/power-off-rounded";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsAlbumRounded from "~icons/material-symbols/album-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
+import IconMaterialSymbolsQueueMusicRounded from "~icons/material-symbols/queue-music-rounded";
 
 const { t } = useI18n();
 const router = useRouter();
@@ -60,23 +60,23 @@ const countMeta = computed(() => {
   switch (activeTab.value) {
     case "/streaming/albums":
       return {
-        icon: IconLucideDisc3,
+        icon: IconMaterialSymbolsAlbumRounded,
         text: t("common.totalAlbums", { count: albums.value.length }),
       };
     case "/streaming/artists":
       return {
-        icon: IconLucideUser,
+        icon: IconMaterialSymbolsPersonRounded,
         text: t("common.totalArtists", { count: artists.value.length }),
       };
     case "/streaming/playlists":
       return {
-        icon: IconLucideListMusic,
+        icon: IconMaterialSymbolsQueueMusicRounded,
         text: t("common.totalPlaylists", { count: playlists.value.length }),
       };
     case "/streaming/songs":
     default:
       return {
-        icon: IconLucideMusic,
+        icon: IconMaterialSymbolsMusicNoteRounded,
         text: t("common.totalSongs", { count: songs.value.length }),
       };
   }
@@ -120,7 +120,7 @@ const moreMenuItems = computed<DropdownMenuItem[]>(() => [
   {
     key: "settings",
     label: t("streaming.actions.settings"),
-    icon: IconLucideSettings,
+    icon: IconMaterialSymbolsSettingsRounded,
   },
 ]);
 
@@ -167,14 +167,14 @@ const handleMoreMenu = (key: string): void => {
             @click="handleRefresh"
           >
             <template #icon>
-              <IconLucideRefreshCw :class="{ 'animate-spin': loading }" />
+              <IconMaterialSymbolsRefreshRounded :class="{ 'animate-spin': loading }" />
             </template>
           </SButton>
           <SDropdownMenu :items="moreMenuItems" align="end" @select="handleMoreMenu">
             <template #trigger>
               <SButton variant="secondary" circle>
                 <template #icon>
-                  <IconLucideMoreHorizontal />
+                  <IconMaterialSymbolsMoreHorizRounded />
                 </template>
               </SButton>
             </template>
@@ -188,7 +188,7 @@ const handleMoreMenu = (key: string): void => {
     <!-- 空状态：未配置服务器 -->
     <div v-if="servers.length === 0" class="flex-1 flex items-center justify-center">
       <div class="text-center text-on-surface-variant/60">
-        <IconLucideServer class="size-12 mx-auto mb-3 opacity-30" />
+        <IconMaterialSymbolsDnsRounded class="size-12 mx-auto mb-3 opacity-30" />
         <div class="text-sm mb-1">{{ t("streaming.empty.noServer") }}</div>
         <div class="text-xs mb-4 opacity-70">{{ t("streaming.empty.addHint") }}</div>
         <SButton type="primary" variant="secondary" @click="goToSettings">
@@ -199,7 +199,7 @@ const handleMoreMenu = (key: string): void => {
     <!-- 已配置服务器但未连接 -->
     <div v-else-if="!isConnected" class="flex-1 flex items-center justify-center">
       <div class="text-center text-on-surface-variant/60 max-w-md px-6">
-        <IconLucideUnplug class="size-12 mx-auto mb-3 opacity-30" />
+        <IconMaterialSymbolsPowerOffRounded class="size-12 mx-auto mb-3 opacity-30" />
         <div class="text-sm mb-1">{{ t("streaming.empty.notConnected") }}</div>
         <div
           v-if="connectionStatus.error"
@@ -220,7 +220,7 @@ const handleMoreMenu = (key: string): void => {
           @click="handleReconnect"
         >
           <template #icon>
-            <IconLucidePlugZap />
+            <IconMaterialSymbolsElectricalServicesRounded />
           </template>
           {{ t("streaming.server.connect") }}
         </SButton>

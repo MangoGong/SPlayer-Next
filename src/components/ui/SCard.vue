@@ -28,21 +28,21 @@ withDefaults(defineProps<SCardProps>(), {
 
 /** 变体到背景 / 边框样式的映射 */
 const variantClass: Record<NonNullable<SCardProps["variant"]>, { bg: string; border: string }> = {
-  default: { bg: "bg-surface-panel", border: "border-primary/20" },
-  primary: { bg: "bg-primary/5", border: "border-primary/25" },
-  settings: { bg: "bg-surface-panel dark:bg-on-surface/5", border: "border-primary/20" },
+  default: { bg: "bg-surface-container-low", border: "border-outline-variant/20" },
+  primary: { bg: "bg-primary-container/35", border: "border-primary/20" },
+  settings: { bg: "bg-surface-container-low", border: "border-outline-variant/15" },
 };
 
 const sizePadding: Record<NonNullable<SCardProps["size"]>, string> = {
-  small: "px-3 py-2",
-  medium: "px-4 py-3",
-  large: "px-5 py-4",
+  small: "px-3.5 py-2.5",
+  medium: "px-4.5 py-3.5",
+  large: "px-5.5 py-4.5",
 };
 
 const radiusClass: Record<NonNullable<SCardProps["radius"]>, string> = {
-  md: "rounded-md",
-  lg: "rounded-lg",
-  xl: "rounded-xl",
+  md: "rounded-2xl",
+  lg: "rounded-[22px]",
+  xl: "rounded-[28px]",
 };
 
 const slots = useSlots();
@@ -52,15 +52,16 @@ const structured = computed(() => !!slots.header || !!slots["header-extra"] || !
 
 <template>
   <div
-    class="transition-[background-color,border-color,box-shadow] duration-200"
+    class="transition-[background-color,border-color,box-shadow,transform] duration-260 ease-md-spatial"
     :class="[
       variantClass[variant].bg,
       radiusClass[radius],
       bordered && [
         'border border-solid',
-        selected ? 'border-primary' : variantClass[variant].border,
+        selected ? 'border-primary ring-1 ring-primary/30' : variantClass[variant].border,
       ],
-      hoverable && 'cursor-pointer hover:shadow-md',
+      hoverable &&
+        'cursor-pointer hover:bg-surface-container hover:-translate-y-0.5 hover:shadow-md3-1',
       !structured && !title && !flush && sizePadding[size],
     ]"
   >

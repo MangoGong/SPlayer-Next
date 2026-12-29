@@ -52,10 +52,10 @@ const { zIndex, onOpenChange } = usePopupZIndex();
           :collision-padding="12"
           :style="{ zIndex }"
           :class="[
-            'px-3 py-2 rounded-lg shadow-lg text-sm data-[state=delayed-open]:animate-popover-in data-[state=closed]:animate-popover-out',
+            'px-3.5 py-2 rounded-full shadow-md3-2 text-xs font-medium data-[state=delayed-open]:animate-popover-in data-[state=closed]:animate-popover-out',
             cover
-              ? 'bg-black/55 backdrop-blur-xl backdrop-saturate-160 border border-solid border-white/10 text-cover'
-              : 'bg-surface-bright text-on-surface',
+              ? 'bg-black/60 backdrop-blur-xl backdrop-saturate-160 border border-solid border-white/10 text-cover'
+              : 'bg-inverse-surface text-inverse-on-surface',
           ]"
         >
           {{ content }}

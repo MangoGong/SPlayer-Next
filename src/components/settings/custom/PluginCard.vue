@@ -2,9 +2,9 @@
 import type { PluginInfo } from "@shared/types/plugin";
 import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
 import { isExternalUrl, openExternal } from "@/utils/url";
-import IconSettings2 from "~icons/lucide/settings-2";
-import IconRefreshCw from "~icons/lucide/refresh-cw";
-import IconTrash2 from "~icons/lucide/trash-2";
+import IconSettings2 from "~icons/material-symbols/tune-rounded";
+import IconRefreshCw from "~icons/material-symbols/refresh-rounded";
+import IconTrash2 from "~icons/material-symbols/delete-rounded";
 
 const props = defineProps<{ info: PluginInfo; checking?: boolean }>();
 
@@ -89,7 +89,7 @@ const onMenuSelect = (key: string): void => {
         round
         @click.stop="emit('viewUpdate', info.manifest.id)"
       >
-        <template #icon><IconLucideArrowUpCircle /></template>
+        <template #icon><IconMaterialSymbolsArrowCircleUpRounded /></template>
         {{ t("settings.plugins.pendingUpdate") }}
       </SButton>
     </template>
@@ -104,7 +104,7 @@ const onMenuSelect = (key: string): void => {
         :title="info.manifest.homepage"
         @click.stop="openExternal(info.manifest.homepage)"
       >
-        <template #icon><IconLucideExternalLink /></template>
+        <template #icon><IconMaterialSymbolsOpenInNewRounded /></template>
       </SButton>
       <STag size="small" round type="default" variant="soft">v{{ info.manifest.version }}</STag>
       <STag size="small" round :type="statusTag.type" variant="soft">
@@ -130,8 +130,8 @@ const onMenuSelect = (key: string): void => {
             @click="emit('toggle', info.manifest.id, info.enabled)"
           >
             <template #icon>
-              <IconLucideCircleCheck v-if="info.enabled" class="size-4" />
-              <IconLucidePower v-else class="size-4" />
+              <IconMaterialSymbolsCheckCircleRounded v-if="info.enabled" class="size-4" />
+              <IconMaterialSymbolsPowerSettingsNewRounded v-else class="size-4" />
             </template>
             {{ info.enabled ? t("common.enabled") : t("common.enable") }}
           </SButton>
@@ -149,7 +149,7 @@ const onMenuSelect = (key: string): void => {
           <SDropdownMenu :items="menuItems" align="end" @select="onMenuSelect">
             <template #trigger>
               <SButton variant="secondary" size="small">
-                <template #icon><IconLucideMoreHorizontal class="size-4" /></template>
+                <template #icon><IconMaterialSymbolsMoreHorizRounded class="size-4" /></template>
                 {{ t("common.more") }}
               </SButton>
             </template>

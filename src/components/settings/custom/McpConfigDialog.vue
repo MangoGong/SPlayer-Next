@@ -3,7 +3,7 @@ import { toast } from "@/composables/useToast";
 import { useCopyText } from "@/composables/useCopyText";
 import { useSettingsStore } from "@/stores/settings";
 import type { McpClientConfigParams, McpAgentApp } from "@shared/types/settings";
-import IconLucideCopy from "~icons/lucide/copy";
+import IconMaterialSymbolsContentCopyRounded from "~icons/material-symbols/content-copy-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -81,7 +81,7 @@ const handleInject = async (agent: McpAgentApp) => {
           class="m-0 px-4 py-3.5 pr-14 overflow-x-auto font-sans text-sm leading-6 text-on-surface-variant tabular-nums"
           >{{ clientConfig }}</pre>
         <SButton class="absolute right-2 top-2" variant="ghost" circle @click="copy(clientConfig)">
-          <template #icon><IconLucideCopy /></template>
+          <template #icon><IconMaterialSymbolsContentCopyRounded /></template>
         </SButton>
       </div>
 

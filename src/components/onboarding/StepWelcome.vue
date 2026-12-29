@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import IconMusic from "~icons/lucide/music";
-import IconFolder from "~icons/lucide/folder";
-import IconServer from "~icons/lucide/server";
-import IconSparkles from "~icons/lucide/sparkles";
-import IconArrowRight from "~icons/lucide/arrow-right";
+import IconMusic from "~icons/material-symbols/music-note-rounded";
+import IconFolder from "~icons/material-symbols/folder-rounded";
+import IconServer from "~icons/material-symbols/dns-rounded";
+import IconSparkles from "~icons/material-symbols/auto-awesome-rounded";
+import IconArrowRight from "~icons/material-symbols/arrow-forward-rounded";
 
 const { t } = useI18n();
 const emit = defineEmits<{ (e: "next"): void }>();

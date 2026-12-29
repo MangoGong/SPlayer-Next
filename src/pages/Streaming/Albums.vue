@@ -49,7 +49,7 @@ const handleClick = (item: CoverItem): void => {
     />
     <div v-else class="h-full flex items-center justify-center">
       <div class="text-center text-on-surface-variant/60">
-        <IconLucideDisc3 class="size-12 mx-auto mb-3 opacity-30" />
+        <IconMaterialSymbolsAlbumRounded class="size-12 mx-auto mb-3 opacity-30" />
         <div class="text-sm">
           {{ loading ? t("common.loading") : t("streaming.empty.noResults") }}
         </div>

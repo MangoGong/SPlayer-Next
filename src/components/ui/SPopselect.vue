@@ -72,34 +72,39 @@ const handleChange = (val: string): void => {
         :collision-padding="12"
         :style="{ minWidth: `${minWidth}px`, zIndex }"
         :class="[
-          'rounded-lg shadow-lg text-sm data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out',
+          'rounded-[20px] shadow-md3-2 text-sm data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out',
           cover
             ? 'bg-black/55 backdrop-blur-xl backdrop-saturate-160 border border-solid border-white/10'
-            : 'bg-surface-bright',
+            : 'bg-surface-container-highest border border-solid border-outline-variant/25',
         ]"
       >
         <slot name="header" />
-        <SelectViewport class="p-1 max-h-60">
+        <SelectViewport class="p-1.5 max-h-60">
           <SelectItem
             v-for="opt in options"
             :key="String(opt.value)"
             :value="String(opt.value)"
             :title="opt.label"
             :class="[
-              'relative flex items-center h-8 px-2.5 pr-7 rounded-md cursor-pointer outline-none focus-visible:outline-none transition-colors duration-200',
-              cover ? 'data-[highlighted]:bg-white/10' : 'data-[highlighted]:bg-on-surface/8',
+              'relative flex items-center h-8.5 px-3 pr-8 rounded-xl cursor-pointer outline-none focus-visible:outline-none transition-colors duration-180 ease-md-effects',
+              cover
+                ? 'data-[highlighted]:bg-white/12'
+                : 'data-[highlighted]:bg-secondary-container/75 data-[highlighted]:text-on-secondary-container',
               opt.value === modelValue
                 ? cover
-                  ? 'text-cover'
-                  : 'text-primary'
+                  ? 'text-cover font-semibold'
+                  : 'bg-secondary-container text-on-secondary-container font-semibold'
                 : cover
                   ? 'text-cover/80'
                   : 'text-on-surface',
             ]"
           >
             <SelectItemText class="flex-1 truncate">{{ opt.label }}</SelectItemText>
-            <SelectItemIndicator class="absolute right-2">
-              <IconLucideCheck class="size-3.5" :class="cover ? 'text-cover' : 'text-primary'" />
+            <SelectItemIndicator class="absolute right-2.5">
+              <IconMaterialSymbolsCheckRounded
+                class="size-4"
+                :class="cover ? 'text-cover' : 'text-primary'"
+              />
             </SelectItemIndicator>
           </SelectItem>
         </SelectViewport>

@@ -10,14 +10,14 @@ import { useStatusStore } from "@/stores/status";
 import { toast } from "@/composables/useToast";
 import SongList from "@/components/list/SongList.vue";
 import * as player from "@/core/player";
-import IconLucideFolder from "~icons/lucide/folder";
-import IconLucideFolderOpen from "~icons/lucide/folder-open";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideChevronRight from "~icons/lucide/chevron-right";
-import IconLucidePlay from "~icons/lucide/play";
-import IconLucideListChecks from "~icons/lucide/list-checks";
-import IconLucideListPlus from "~icons/lucide/list-plus";
-import IconLucideEllipsis from "~icons/lucide/ellipsis";
+import IconMaterialSymbolsFolderRounded from "~icons/material-symbols/folder-rounded";
+import IconMaterialSymbolsFolderOpenRounded from "~icons/material-symbols/folder-open-rounded";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsChevronRightRounded from "~icons/material-symbols/chevron-right-rounded";
+import IconMaterialSymbolsPlayArrowRounded from "~icons/material-symbols/play-arrow-rounded";
+import IconMaterialSymbolsChecklistRounded from "~icons/material-symbols/checklist-rounded";
+import IconMaterialSymbolsPlaylistAddRounded from "~icons/material-symbols/playlist-add-rounded";
+import IconMaterialSymbolsMoreHorizRounded from "~icons/material-symbols/more-horiz-rounded";
 
 const { t } = useI18n();
 const router = useRouter();
@@ -40,9 +40,13 @@ const moreMenuItems = computed<DropdownMenuItem[]>(() => [
   {
     key: "createPlaylist",
     label: t("collection.create", { type: t("collection.playlist") }),
-    icon: IconLucideListPlus,
+    icon: IconMaterialSymbolsPlaylistAddRounded,
   },
-  { key: "batchManage", label: t("songList.batch.manage"), icon: IconLucideListChecks },
+  {
+    key: "batchManage",
+    label: t("songList.batch.manage"),
+    icon: IconMaterialSymbolsChecklistRounded,
+  },
 ]);
 
 /** 处理更多操作 */
@@ -130,11 +134,11 @@ onActivated(libraryStore.loadAndScan);
           class="flex items-center gap-3 text-sm text-on-surface-variant/50"
         >
           <span class="flex items-center gap-1">
-            <IconLucideFolder class="size-3.5" />
+            <IconMaterialSymbolsFolderRounded class="size-3.5" />
             {{ t("folder.totalFolders", { count: folderCount }) }}
           </span>
           <span class="flex items-center gap-1">
-            <IconLucideMusic class="size-3.5" />
+            <IconMaterialSymbolsMusicNoteRounded class="size-3.5" />
             {{ t("common.totalSongs", { count: trackCount }) }}
           </span>
         </div>
@@ -148,7 +152,7 @@ onActivated(libraryStore.loadAndScan);
           @click="libraryStore.startScan(true)"
         >
           <template #icon>
-            <IconLucideRefreshCw :class="{ 'animate-spin': scanning }" />
+            <IconMaterialSymbolsRefreshRounded :class="{ 'animate-spin': scanning }" />
           </template>
         </SButton>
       </div>
@@ -175,14 +179,18 @@ onActivated(libraryStore.loadAndScan);
               :indent="16"
             >
               <template #node="{ node, isExpanded, hasChildren, isSelected }">
-                <IconLucideChevronRight
+                <IconMaterialSymbolsChevronRightRounded
                   v-if="hasChildren"
                   class="size-4 shrink-0 transition-transform duration-200"
                   :class="{ 'rotate-90': isExpanded, 'text-on-surface-variant/70': !isSelected }"
                 />
                 <span v-else class="size-4 shrink-0" />
                 <component
-                  :is="isExpanded && hasChildren ? IconLucideFolderOpen : IconLucideFolder"
+                  :is="
+                    isExpanded && hasChildren
+                      ? IconMaterialSymbolsFolderOpenRounded
+                      : IconMaterialSymbolsFolderRounded
+                  "
                   class="size-4 shrink-0"
                 />
                 <span class="flex-1 min-w-0 truncate text-sm">{{ node.name }}</span>
@@ -207,7 +215,7 @@ onActivated(libraryStore.loadAndScan);
                   :disabled="selectedTracks.length === 0"
                   @click="handlePlayAll"
                 >
-                  <template #icon><IconLucidePlay /></template>
+                  <template #icon><IconMaterialSymbolsPlayArrowRounded /></template>
                   {{ t("common.playAll") }}
                 </SButton>
                 <SButton
@@ -217,7 +225,7 @@ onActivated(libraryStore.loadAndScan);
                   @click="libraryStore.startScan(true)"
                 >
                   <template #icon>
-                    <IconLucideRefreshCw :class="{ 'animate-spin': scanning }" />
+                    <IconMaterialSymbolsRefreshRounded :class="{ 'animate-spin': scanning }" />
                   </template>
                 </SButton>
                 <SDropdownMenu :items="moreMenuItems" align="start" @select="handleMore">
@@ -228,7 +236,7 @@ onActivated(libraryStore.loadAndScan);
                       :disabled="selectedTracks.length === 0"
                       :aria-label="t('common.more')"
                     >
-                      <template #icon><IconLucideEllipsis /></template>
+                      <template #icon><IconMaterialSymbolsMoreHorizRounded /></template>
                     </SButton>
                   </template>
                 </SDropdownMenu>
@@ -242,7 +250,9 @@ onActivated(libraryStore.loadAndScan);
                 data-search-input
               >
                 <template #prefix>
-                  <IconLucideSearch class="size-4 text-on-surface-variant/40 shrink-0" />
+                  <IconMaterialSymbolsSearchRounded
+                    class="size-4 text-on-surface-variant/40 shrink-0"
+                  />
                 </template>
               </SInput>
             </div>
@@ -259,7 +269,7 @@ onActivated(libraryStore.loadAndScan);
               />
               <div v-else class="h-full flex items-center justify-center">
                 <div class="text-center text-on-surface-variant/50">
-                  <IconLucideMusic class="size-10 mx-auto mb-2 opacity-30" />
+                  <IconMaterialSymbolsMusicNoteRounded class="size-10 mx-auto mb-2 opacity-30" />
                   <div class="text-sm">{{ t("common.noData") }}</div>
                 </div>
               </div>
@@ -271,11 +281,11 @@ onActivated(libraryStore.loadAndScan);
     <!-- 空状态 -->
     <div v-else class="flex-1 flex items-center justify-center">
       <div class="text-center text-on-surface-variant/50">
-        <IconLucideFolder class="size-12 mx-auto mb-3 opacity-30" />
+        <IconMaterialSymbolsFolderRounded class="size-12 mx-auto mb-3 opacity-30" />
         <div class="text-sm mb-1">{{ t("library.noLocalData") }}</div>
         <div class="text-xs mb-4 opacity-70">{{ t("library.noLocalDataHint") }}</div>
         <SButton type="primary" variant="secondary" @click="router.push('/library')">
-          <template #icon><IconLucideMusic /></template>
+          <template #icon><IconMaterialSymbolsMusicNoteRounded /></template>
           {{ t("library.goLibrary") }}
         </SButton>
       </div>

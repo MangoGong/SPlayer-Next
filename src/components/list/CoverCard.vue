@@ -59,8 +59,8 @@ const actualFallback = computed(() => (props.type === "artist" ? artistFallback 
             : 'right-2 bottom-2 bg-white/50 translate-y-1.5 group-hover:translate-y-0'
         "
       >
-        <IconLucidePlay v-if="type !== 'artist'" class="size-4.5 text-white" />
-        <IconLucideUser v-else class="size-8 text-white" />
+        <IconMaterialSymbolsPlayArrowRounded v-if="type !== 'artist'" class="size-4.5 text-white" />
+        <IconMaterialSymbolsPersonRounded v-else class="size-8 text-white" />
       </div>
     </div>
     <!-- 信息 -->

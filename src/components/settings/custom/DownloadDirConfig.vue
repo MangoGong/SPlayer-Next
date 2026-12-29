@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import IconLucideFolderOpen from "~icons/lucide/folder-open";
-import IconLucideRotateCcw from "~icons/lucide/rotate-ccw";
+import IconMaterialSymbolsFolderOpenRounded from "~icons/material-symbols/folder-open-rounded";
+import IconMaterialSymbolsUndoRounded from "~icons/material-symbols/undo-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -40,10 +40,10 @@ onMounted(load);
     </div>
     <div class="shrink-0 flex items-center gap-2">
       <SButton variant="ghost" circle :title="t('settings.cacheDir.open')" @click="openDir">
-        <template #icon><IconLucideFolderOpen /></template>
+        <template #icon><IconMaterialSymbolsFolderOpenRounded /></template>
       </SButton>
       <SButton variant="ghost" circle :title="t('common.reset')" @click="reset">
-        <template #icon><IconLucideRotateCcw /></template>
+        <template #icon><IconMaterialSymbolsUndoRounded /></template>
       </SButton>
       <SButton variant="secondary" @click="change">{{ t("settings.downloadDir.change") }}</SButton>
     </div>

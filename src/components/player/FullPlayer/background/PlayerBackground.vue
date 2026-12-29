@@ -142,7 +142,10 @@ onBeforeUnmount(() => {
   <div
     v-if="bgType === 'animation' && props.active"
     class="absolute inset-0 overflow-hidden -z-1 bg-fluid-wrap"
-    :class="{ ready: fluidReady }"
+    :class="{
+      ready: fluidReady,
+      'bg-fluid-isolation': settings.player.playerBgRenderer === 'isolation',
+    }"
     @transitionend="onFluidTransitionEnd"
   >
     <BackgroundRender
@@ -217,5 +220,15 @@ onBeforeUnmount(() => {
 
 .bg-fluid-wrap.ready {
   opacity: 1;
+}
+
+/* Isolation 渲染器无内置压暗与暗角，补充轻度暗幕提升浅色封面下歌词可读性 */
+.bg-fluid-isolation::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.34);
+  pointer-events: none;
+  z-index: 1;
 }
 </style>

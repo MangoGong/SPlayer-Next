@@ -190,7 +190,7 @@ defineExpose({ refresh });
         </header>
         <div class="flex flex-col items-center gap-3">
           <div class="relative grid size-52 place-items-center">
-            <IconLucideScanLine
+            <IconMaterialSymbolsQrCodeScannerRounded
               aria-hidden="true"
               class="pointer-events-none absolute inset-0 size-full scale-[1.3] text-on-surface-variant/60 [&>path]:[stroke-width:0.25]"
             />
@@ -208,7 +208,7 @@ defineExpose({ refresh });
                     class="grid size-11 place-items-center rounded-full bg-error/10 text-error"
                     aria-hidden="true"
                   >
-                    <IconLucideTriangleAlert class="size-9" />
+                    <IconMaterialSymbolsWarningRounded class="size-9" />
                   </span>
                   <p role="alert" class="text-xs font-medium leading-snug text-on-surface">
                     {{ t(state === "load-error" ? "login.qrLoadFailed" : "login.qrCheckFailed") }}
@@ -220,7 +220,7 @@ defineExpose({ refresh });
                     :disabled="paused"
                     @click="refresh"
                   >
-                    <template #icon><IconLucideRefreshCw /></template>
+                    <template #icon><IconMaterialSymbolsRefreshRounded /></template>
                     {{ t("login.qrRefresh") }}
                   </SButton>
                 </div>
@@ -280,7 +280,7 @@ defineExpose({ refresh });
           :disabled="paused"
           @click="autoFetch"
         >
-          <template #icon><IconLucideScanLine /></template>
+          <template #icon><IconMaterialSymbolsQrCodeScannerRounded /></template>
           {{ t("login.autoFetch") }}
         </SButton>
         <SButton
@@ -291,7 +291,7 @@ defineExpose({ refresh });
           :disabled="paused"
           @click="openCookieLogin"
         >
-          <template #icon><IconLucideKeyRound /></template>
+          <template #icon><IconMaterialSymbolsVpnKeyRounded /></template>
           {{ t("settings.platformLogin.manualCookie") }}
         </SButton>
       </div>

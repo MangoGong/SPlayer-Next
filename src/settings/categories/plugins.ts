@@ -1,11 +1,11 @@
 import type { SettingCategory } from "@/types/settings-schema";
 import PluginImport from "@/components/settings/custom/PluginImport.vue";
 import PluginList from "@/components/settings/custom/PluginList.vue";
-import IconLucidePuzzle from "~icons/lucide/puzzle";
+import IconMaterialSymbolsExtensionRounded from "~icons/material-symbols/extension-rounded";
 
 const pluginsCategory: SettingCategory = {
   id: "plugins",
-  icon: IconLucidePuzzle,
+  icon: IconMaterialSymbolsExtensionRounded,
   sections: [
     {
       id: "pluginManage",

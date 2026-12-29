@@ -14,10 +14,10 @@ import {
   COMMIT_HASH,
   COMMIT_DATE,
 } from "@/utils/config";
-import IconLucideGithub from "~icons/lucide/github";
-import IconLucideRss from "~icons/lucide/rss";
-import IconLucideArrowUpRight from "~icons/lucide/arrow-up-right";
-import IconLucideChevronDown from "~icons/lucide/chevron-down";
+import IconMaterialSymbolsCodeRounded from "~icons/material-symbols/code-rounded";
+import IconMaterialSymbolsRssFeedRounded from "~icons/material-symbols/rss-feed-rounded";
+import IconMaterialSymbolsNorthEastRounded from "~icons/material-symbols/north-east-rounded";
+import IconMaterialSymbolsKeyboardArrowDownRounded from "~icons/material-symbols/keyboard-arrow-down-rounded";
 
 const props = defineProps<{ highlightKey?: string }>();
 
@@ -100,8 +100,12 @@ const dependencies: Dependency[] = [
 
 /** 社区与资讯入口 */
 const community = computed(() => [
-  { name: REPO_NAME, url: REPO_URL, icon: IconLucideGithub },
-  { name: t("settings.about.officialSite"), url: HOMEPAGE_URL, icon: IconLucideRss },
+  { name: REPO_NAME, url: REPO_URL, icon: IconMaterialSymbolsCodeRounded },
+  {
+    name: t("settings.about.officialSite"),
+    url: HOMEPAGE_URL,
+    icon: IconMaterialSymbolsRssFeedRounded,
+  },
 ]);
 
 const developers = ref<Contributor[]>([]);
@@ -155,7 +159,7 @@ onMounted(async () => {
             :disabled="['checking', 'cancelling', 'installing'].includes(update.phase)"
             @click="update.checkManually()"
           >
-            <template #icon><IconLucideRefreshCw /></template>
+            <template #icon><IconMaterialSymbolsRefreshRounded /></template>
             {{
               IS_APPX
                 ? t("update.goStore")
@@ -199,7 +203,7 @@ onMounted(async () => {
         >
           <div class="flex items-center gap-1.5">
             <span class="text-sm font-medium text-on-surface truncate">{{ dep.name }}</span>
-            <IconLucideArrowUpRight
+            <IconMaterialSymbolsNorthEastRounded
               class="size-3.5 text-on-surface-variant/40 group-hover:text-primary transition-colors"
             />
           </div>
@@ -256,7 +260,7 @@ onMounted(async () => {
       >
         {{ showAllDevelopers ? t("settings.about.collapse") : t("settings.about.showMore") }}
         <template #icon>
-          <IconLucideChevronDown
+          <IconMaterialSymbolsKeyboardArrowDownRounded
             class="transition-transform"
             :class="showAllDevelopers && 'rotate-180'"
           />
@@ -300,7 +304,7 @@ onMounted(async () => {
           {{ t("settings.section.envInfo") }}
         </h3>
         <SButton variant="ghost" circle size="small" @click="handleCopyEnvInfo">
-          <template #icon><IconLucideCopy /></template>
+          <template #icon><IconMaterialSymbolsContentCopyRounded /></template>
         </SButton>
       </div>
       <SCard
@@ -322,7 +326,7 @@ onMounted(async () => {
             @click.prevent="openExternal(item.url!)"
           >
             {{ item.value }}
-            <IconLucideArrowUpRight class="size-3 shrink-0" />
+            <IconMaterialSymbolsNorthEastRounded class="size-3 shrink-0" />
           </a>
           <span v-else class="text-on-surface break-words">{{ item.value }}</span>
         </div>

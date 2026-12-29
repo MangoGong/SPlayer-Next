@@ -18,7 +18,7 @@ import { coverTransitionActive, getCoverPreview } from "@/services/coverTransiti
 import * as player from "@/core/player";
 import artistFallback from "@/assets/images/artist.jpg";
 import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
-import IconLucideListChecks from "~icons/lucide/list-checks";
+import IconMaterialSymbolsChecklistRounded from "~icons/material-symbols/checklist-rounded";
 
 const { t } = useI18n();
 const route = useRoute();
@@ -225,7 +225,11 @@ const songListRef = shallowRef<InstanceType<typeof SongList> | null>(null);
 
 /** 更多菜单 */
 const moreMenuItems = computed<DropdownMenuItem[]>(() => [
-  { key: "batchManage", label: t("songList.batch.manage"), icon: IconLucideListChecks },
+  {
+    key: "batchManage",
+    label: t("songList.batch.manage"),
+    icon: IconMaterialSymbolsChecklistRounded,
+  },
 ]);
 
 const handleMoreMenu = (key: string) => {
@@ -304,7 +308,7 @@ const albumItems = computed<CoverItem[]>(() => {
                 class="overflow-hidden flex items-center gap-3 text-sm leading-none text-on-surface-variant/50"
               >
                 <span class="flex items-center gap-1">
-                  <IconLucideListMusic class="shrink-0" />
+                  <IconMaterialSymbolsQueueMusicRounded class="shrink-0" />
                   {{
                     t("common.totalSongs", {
                       count: artist?.trackCount ?? preview?.trackCount ?? 0,
@@ -312,11 +316,11 @@ const albumItems = computed<CoverItem[]>(() => {
                   }}
                 </span>
                 <span v-if="artist?.albumCount" class="flex items-center gap-1">
-                  <IconLucideDisc3 class="shrink-0" />
+                  <IconMaterialSymbolsAlbumRounded class="shrink-0" />
                   {{ t("common.totalAlbums", { count: artist.albumCount }) }}
                 </span>
                 <span v-if="totalDuration" class="flex items-center gap-1">
-                  <IconLucideHourglass class="shrink-0" />
+                  <IconMaterialSymbolsHourglassEmptyRounded class="shrink-0" />
                   {{ t("collection.totalDuration", { time: totalDuration }) }}
                 </span>
               </div>
@@ -333,7 +337,7 @@ const albumItems = computed<CoverItem[]>(() => {
                 @click="handlePlayAll"
               >
                 <template #icon>
-                  <IconLucidePlay />
+                  <IconMaterialSymbolsPlayArrowRounded />
                 </template>
                 {{ t("common.playAll") }}
               </SButton>
@@ -359,7 +363,7 @@ const albumItems = computed<CoverItem[]>(() => {
                 <template #trigger>
                   <SButton variant="secondary" circle :disabled="!artist || activeTab !== 'songs'">
                     <template #icon>
-                      <IconLucideEllipsis />
+                      <IconMaterialSymbolsMoreHorizRounded />
                     </template>
                   </SButton>
                 </template>
@@ -375,7 +379,9 @@ const albumItems = computed<CoverItem[]>(() => {
               data-search-input
             >
               <template #prefix>
-                <IconLucideSearch class="size-4 text-on-surface-variant/40 shrink-0" />
+                <IconMaterialSymbolsSearchRounded
+                  class="size-4 text-on-surface-variant/40 shrink-0"
+                />
               </template>
             </SInput>
           </div>
@@ -443,11 +449,11 @@ const albumItems = computed<CoverItem[]>(() => {
       <!-- 错误态 -->
       <div v-else-if="error" key="error" class="flex-1 flex items-center justify-center px-6">
         <div class="text-center text-red-500/85">
-          <IconLucideTriangleAlert class="size-14 mx-auto mb-4 opacity-50" />
+          <IconMaterialSymbolsWarningRounded class="size-14 mx-auto mb-4 opacity-50" />
           <div class="text-sm font-medium mb-1">{{ t("search.errorTitle") }}</div>
           <div class="text-xs opacity-80 break-all max-w-xs mb-4">{{ error }}</div>
           <SButton type="primary" variant="secondary" @click="loadArtist">
-            <template #icon><IconLucideRefreshCw /></template>
+            <template #icon><IconMaterialSymbolsRefreshRounded /></template>
             {{ t("common.retry") }}
           </SButton>
         </div>
@@ -455,7 +461,7 @@ const albumItems = computed<CoverItem[]>(() => {
       <!-- 空状态 -->
       <div v-else-if="artist" key="empty" class="flex-1 flex items-center justify-center">
         <div class="text-center text-on-surface-variant/50">
-          <IconLucideMusic class="size-12 mx-auto mb-3 opacity-30" />
+          <IconMaterialSymbolsMusicNoteRounded class="size-12 mx-auto mb-3 opacity-30" />
           <div class="text-sm">{{ t("collection.empty") }}</div>
         </div>
       </div>

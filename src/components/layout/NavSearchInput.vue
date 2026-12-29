@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
 import { useCopyText } from "@/composables/useCopyText";
-import IconLucideCopy from "~icons/lucide/copy";
-import IconLucideClipboardPaste from "~icons/lucide/clipboard-paste";
-import IconLucideSearch from "~icons/lucide/search";
+import IconMaterialSymbolsContentCopyRounded from "~icons/material-symbols/content-copy-rounded";
+import IconMaterialSymbolsContentPasteRounded from "~icons/material-symbols/content-paste-rounded";
+import IconMaterialSymbolsSearchRounded from "~icons/material-symbols/search-rounded";
 
 const props = defineProps<{
   /** 输入值 */
@@ -36,18 +36,18 @@ const menuItems = computed<DropdownMenuItem[]>(() => [
   {
     key: "copy",
     label: t("nav.searchMenu.copy"),
-    icon: markRaw(IconLucideCopy),
+    icon: markRaw(IconMaterialSymbolsContentCopyRounded),
     disabled: selectedText.value.length === 0,
   },
   {
     key: "paste",
     label: t("nav.searchMenu.paste"),
-    icon: markRaw(IconLucideClipboardPaste),
+    icon: markRaw(IconMaterialSymbolsContentPasteRounded),
   },
   {
     key: "pasteSearch",
     label: t("nav.searchMenu.pasteSearch"),
-    icon: markRaw(IconLucideSearch),
+    icon: markRaw(IconMaterialSymbolsSearchRounded),
   },
 ]);
 
@@ -120,13 +120,14 @@ const onMenuSelect = async (key: string): Promise<void> => {
       :model-value="modelValue"
       :placeholder="placeholder"
       size="large"
+      round
       clearable
       @update:model-value="emit('update:modelValue', $event)"
       @contextmenu="onContextMenu"
       @keydown="emit('keydown', $event)"
     >
       <template #prefix>
-        <IconLucideSearch class="size-4 text-on-surface-variant/50 shrink-0" />
+        <IconMaterialSymbolsSearchRounded class="size-4 text-on-surface-variant/50 shrink-0" />
       </template>
     </SInput>
   </SContextMenu>

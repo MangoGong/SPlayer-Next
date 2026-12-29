@@ -341,15 +341,17 @@ const onPointerUp = (): void => {
         />
       </template>
       <div
-        class="s-slider-thumb absolute rounded-full shadow-sm transition-[transform,opacity] duration-150"
+        class="s-slider-thumb absolute rounded-full transition-[transform,opacity,width,background-color] duration-240 ease-md-spatial"
         :class="[
-          thumbVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
-          cover ? 'bg-cover/100' : 'bg-primary',
+          thumbVisible ? 'scale-y-100 opacity-100' : 'scale-y-50 opacity-0',
+          cover
+            ? 'bg-cover/100 ring-2 ring-black/35'
+            : 'bg-primary ring-3 ring-surface-container-high',
         ]"
         :style="{
-          width: `${thumbSize}px`,
-          height: `${thumbSize}px`,
-          left: 'clamp(calc(var(--s-slider-thumb-half) - 2px), var(--s-slider-progress), calc(100% - var(--s-slider-thumb-half) + 2px))',
+          width: isDragging ? '4px' : '5px',
+          height: `${Math.max(thumbSize + 5, 17)}px`,
+          left: 'clamp(4px, var(--s-slider-progress), calc(100% - 4px))',
           translate: '-50% 0',
         }"
         @mouseenter="isThumbHovering = true"
@@ -401,16 +403,17 @@ const onPointerUp = (): void => {
         />
       </div>
       <div
-        class="s-slider-thumb absolute rounded-full shadow-sm transition-[transform,opacity] duration-150"
+        class="s-slider-thumb absolute rounded-full transition-[transform,opacity,height,background-color] duration-240 ease-md-spatial"
         :class="[
-          thumbVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
-          cover ? 'bg-cover/100' : 'bg-primary',
+          thumbVisible ? 'scale-x-100 opacity-100' : 'scale-x-50 opacity-0',
+          cover
+            ? 'bg-cover/100 ring-2 ring-black/35'
+            : 'bg-primary ring-3 ring-surface-container-high',
         ]"
         :style="{
-          width: `${thumbSize}px`,
-          height: `${thumbSize}px`,
-          bottom:
-            'clamp(calc(var(--s-slider-thumb-half) - 2px), var(--s-slider-progress), calc(100% - var(--s-slider-thumb-half) + 2px))',
+          width: `${Math.max(thumbSize + 5, 17)}px`,
+          height: isDragging ? '4px' : '5px',
+          bottom: 'clamp(4px, var(--s-slider-progress), calc(100% - 4px))',
           translate: '0 50%',
         }"
         @mouseenter="isThumbHovering = true"
@@ -460,7 +463,7 @@ const onPointerUp = (): void => {
     >
       <div
         ref="popoverContentRef"
-        class="s-slider-popover-content rounded-lg px-2 py-1 text-xs font-medium shadow-lg whitespace-nowrap border border-solid bg-surface-bright text-on-surface border-outline-variant/30"
+        class="s-slider-popover-content rounded-full px-3 py-1 text-xs font-semibold shadow-md3-2 whitespace-nowrap bg-inverse-surface text-inverse-on-surface"
         :style="{
           maxWidth: 'min(360px, calc(100vw - 16px))',
           overflow: 'hidden',
@@ -486,7 +489,7 @@ const onPointerUp = (): void => {
       }"
     >
       <div
-        class="s-slider-popover-content rounded-lg px-2 py-1 text-xs font-medium shadow-lg whitespace-nowrap border border-solid bg-surface-bright text-on-surface border-outline-variant/30"
+        class="s-slider-popover-content rounded-full px-3 py-1 text-xs font-semibold shadow-md3-2 whitespace-nowrap bg-inverse-surface text-inverse-on-surface"
       >
         <slot name="popover" :value="displayValue" />
       </div>

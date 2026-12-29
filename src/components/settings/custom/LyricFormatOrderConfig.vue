@@ -4,7 +4,7 @@ import type { LyricFormat } from "lyric-kit";
 import { useSortable } from "@vueuse/integrations/useSortable";
 import { DEFAULT_LYRIC_FORMAT_ORDER } from "@/types/settings";
 import { useSettingsStore } from "@/stores/settings";
-import IconLucideGripVertical from "~icons/lucide/grip-vertical";
+import IconMaterialSymbolsDragIndicatorRounded from "~icons/material-symbols/drag-indicator-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -57,7 +57,7 @@ const handleReset = () => {
           {{ idx + 1 }}
         </span>
         <span class="text-sm flex-1 uppercase">{{ item }}</span>
-        <IconLucideGripVertical class="text-on-surface-variant/40" />
+        <IconMaterialSymbolsDragIndicatorRounded class="text-on-surface-variant/40" />
       </SCard>
     </div>
     <template #footer="{ close }">

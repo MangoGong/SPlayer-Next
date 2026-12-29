@@ -1174,6 +1174,10 @@
       "jp2t": "日本新字体 → 繁体",
       "t2jp": "繁体 → 日本新字体"
     },
+    "repairJapaneseKanji": {
+      "label": "修复日文歌词简体汉字",
+      "description": "自动将日文原文歌词中混入的简体汉字还原为日本新字体，不影响中文歌曲与翻译"
+    },
     "enableOnlineTTMLLyric": {
       "label": "启用在线 TTML 歌词",
       "description": "从 AMLL TTML DB 获取歌词，支持逐字、翻译、音译"
@@ -1781,6 +1785,14 @@
       "custom": "自定义主色",
       "cover": "跟随封面 / 背景",
       "solid": "无主题色"
+    },
+    "colorScheme": {
+      "label": "配色方案算法",
+      "description": "控制 Material 3 2025 动态取色引擎的色相与饱和度策略",
+      "tonalSpot": "柔和同色（Tonal Spot）",
+      "expressive": "撞色表现（Expressive）",
+      "fidelity": "忠实还原（Fidelity）",
+      "vibrant": "高彩鲜艳（Vibrant）"
     },
     "customColor": {
       "label": "自定义主题色",

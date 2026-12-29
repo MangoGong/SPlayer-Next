@@ -2,7 +2,7 @@ import { useSettingsStore } from "@/stores/settings";
 import type { SettingCategory } from "@/types/settings-schema";
 import DeviceSelector from "@/components/settings/custom/DeviceSelector.vue";
 import { isWin } from "@/utils/config";
-import IconLucidePlay from "~icons/lucide/play";
+import IconMaterialSymbolsPlayArrowRounded from "~icons/material-symbols/play-arrow-rounded";
 import { getActiveDeviceId } from "@/core/player";
 import { setDeviceVolume } from "@/services/deviceVolume";
 import { useStatusStore } from "@/stores/status";
@@ -11,7 +11,7 @@ import VocalSeparationModel from "@/components/settings/custom/VocalSeparationMo
 
 const playerCategory: SettingCategory = {
   id: "player",
-  icon: IconLucidePlay,
+  icon: IconMaterialSymbolsPlayArrowRounded,
   sections: [
     {
       id: "playControl",

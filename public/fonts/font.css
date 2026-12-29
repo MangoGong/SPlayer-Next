@@ -6,12 +6,14 @@
 }
 
 /**
- * 默认字体栈
+ * 默认字体栈（优先 FontFace 注册的可选可变字体，未安装时无感回退至系统字体）
  */
 :root {
   --app-font:
-    -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Roboto, Ubuntu, Cantarell,
-    "Noto Sans", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
-    "Source Han Sans CN", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif,
+    "MD3-GoogleSansRounded-VF", "Google Sans Flex Rounded", "Google Sans Flex",
+    "MD3-KittyTuneFlex-VF", "KittyTune Flex", "MD3-Inter-VF", "Inter", "MD3-NotoSansSC-VF",
+    "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Roboto,
+    Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Source Han Sans CN", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
 }

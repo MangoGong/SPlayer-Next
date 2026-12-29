@@ -3,7 +3,7 @@ import { PLATFORM_SHORT_NAME, type Platform } from "@shared/types/platform";
 import { useSortable } from "@vueuse/integrations/useSortable";
 import { DEFAULT_LYRIC_SOURCE_ORDER } from "@/types/settings";
 import { useSettingsStore } from "@/stores/settings";
-import IconLucideGripVertical from "~icons/lucide/grip-vertical";
+import IconMaterialSymbolsDragIndicatorRounded from "~icons/material-symbols/drag-indicator-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -58,7 +58,7 @@ const handleReset = () => {
           {{ idx + 1 }}
         </span>
         <span class="text-sm flex-1">{{ labelOf(item) }}</span>
-        <IconLucideGripVertical class="text-on-surface-variant/40" />
+        <IconMaterialSymbolsDragIndicatorRounded class="text-on-surface-variant/40" />
       </SCard>
     </div>
     <template #footer="{ close }">

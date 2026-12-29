@@ -230,7 +230,7 @@ const alignItems = computed(() => {
     </div>
     <!-- 歌手 -->
     <div class="max-w-full flex items-center gap-1.5 text-[1.2em] text-cover/60">
-      <IconLucideMic class="shrink-0 translate-y-px text-cover/40" />
+      <IconMaterialSymbolsMicRounded class="shrink-0 translate-y-px text-cover/40" />
       <span class="truncate">
         <template v-if="artists.length">
           <template v-for="(artist, index) in artists" :key="`${artist.id ?? ''}-${index}`">
@@ -250,7 +250,7 @@ const alignItems = computed(() => {
     </div>
     <!-- 专辑 -->
     <div v-if="albumText" class="max-w-full flex items-center gap-1.5 text-[1.2em] text-cover/60">
-      <IconLucideDisc3 class="shrink-0 translate-y-px text-cover/40" />
+      <IconMaterialSymbolsAlbumRounded class="shrink-0 translate-y-px text-cover/40" />
       <span
         class="truncate"
         :class="isAlbumLinkable ? 'cursor-pointer transition-colors hover:text-cover' : ''"
@@ -264,7 +264,7 @@ const alignItems = computed(() => {
       v-if="!simple && settings.player.showPlaybackSource && playbackSourceText"
       class="max-w-full flex items-center gap-1.5 text-[1.2em] text-cover/60"
     >
-      <IconLucideLink2 class="shrink-0 translate-y-px text-cover/40" />
+      <IconMaterialSymbolsLinkRounded class="shrink-0 translate-y-px text-cover/40" />
       <span
         class="truncate"
         :class="isPlaybackSourceLinkable ? 'cursor-pointer transition-colors hover:text-cover' : ''"

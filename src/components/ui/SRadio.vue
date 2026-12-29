@@ -95,21 +95,21 @@ const onKeydown = (event: KeyboardEvent): void => {
       :name="radioName"
       :aria-checked="selected ? 'true' : 'false'"
       :disabled="mergedDisabled"
-      class="shrink-0 inline-flex items-center justify-center rounded-full border border-solid outline-none transition-[background-color,border-color,box-shadow] duration-200"
+      class="shrink-0 inline-flex items-center justify-center rounded-full border-2 border-solid outline-none transition-[background-color,border-color,transform] duration-220 ease-md-spatial active:scale-90"
       :class="[
         sizeClassMap[mergedSize],
         selected
-          ? 'border-primary bg-primary/10'
-          : 'border-on-surface/35 bg-transparent hover:border-on-surface/55',
+          ? 'border-primary bg-primary/12'
+          : 'border-outline bg-transparent hover:border-on-surface',
       ]"
       @click="handleSelect"
       @keydown="onKeydown"
     >
       <span
-        class="rounded-full transition-[opacity,transform,background-color] duration-200"
+        class="rounded-full transition-[opacity,transform,background-color] duration-260 ease-md-spatial"
         :class="[
           dotSizeClassMap[mergedSize],
-          selected ? 'opacity-100 scale-100 bg-primary' : 'opacity-0 scale-60 bg-primary',
+          selected ? 'opacity-100 scale-100 bg-primary' : 'opacity-0 scale-50 bg-primary',
         ]"
       />
     </button>

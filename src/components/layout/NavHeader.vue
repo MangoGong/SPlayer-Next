@@ -4,13 +4,13 @@ import { useWindowControls } from "@/composables/useWindowControls";
 import { useThemeStore } from "@/stores/theme";
 import { useUpdateStore } from "@/stores/update";
 import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
-import IconSun from "~icons/lucide/sun";
-import IconMoon from "~icons/lucide/moon";
-import IconMonitor from "~icons/lucide/monitor";
-import IconRefreshCw from "~icons/lucide/refresh-cw";
-import IconTerminal from "~icons/lucide/terminal";
-import IconSettings from "~icons/lucide/settings";
-import IconScaling from "~icons/lucide/scaling";
+import IconMaterialSymbolsLightModeRounded from "~icons/material-symbols/light-mode-rounded";
+import IconMaterialSymbolsDarkModeRounded from "~icons/material-symbols/dark-mode-rounded";
+import IconMaterialSymbolsContrastRounded from "~icons/material-symbols/contrast-rounded";
+import IconMaterialSymbolsRefreshRounded from "~icons/material-symbols/refresh-rounded";
+import IconMaterialSymbolsTerminalRounded from "~icons/material-symbols/terminal-rounded";
+import IconMaterialSymbolsSettingsRounded from "~icons/material-symbols/settings-rounded";
+import IconMaterialSymbolsZoomOutMapRounded from "~icons/material-symbols/zoom-out-map-rounded";
 
 const router = useRouter();
 const { t } = useI18n();
@@ -23,9 +23,9 @@ const { isBorderless } = useWindowControls();
 const uiZoomOpen = ref(false);
 
 const themeIcon = computed(() => {
-  if (theme.mode === "light") return IconMoon;
-  if (theme.mode === "dark") return IconMonitor;
-  return IconSun;
+  if (theme.mode === "light") return IconMaterialSymbolsDarkModeRounded;
+  if (theme.mode === "dark") return IconMaterialSymbolsContrastRounded;
+  return IconMaterialSymbolsLightModeRounded;
 });
 
 const themeLabel = computed(() => {
@@ -41,10 +41,15 @@ const menuItems = computed<DropdownMenuItem[]>(() => [
     icon: themeIcon.value,
     disabled: theme.appearanceStyle === "image",
   },
-  { key: "uiZoom", label: t("uiZoom.title"), icon: IconScaling },
-  { key: "reload", label: t("nav.reload"), icon: IconRefreshCw, separator: true },
-  { key: "devtools", label: t("nav.devtools"), icon: IconTerminal },
-  { key: "settings", label: t("nav.globalSettings"), icon: IconSettings },
+  { key: "uiZoom", label: t("uiZoom.title"), icon: IconMaterialSymbolsZoomOutMapRounded },
+  {
+    key: "reload",
+    label: t("nav.reload"),
+    icon: IconMaterialSymbolsRefreshRounded,
+    separator: true,
+  },
+  { key: "devtools", label: t("nav.devtools"), icon: IconMaterialSymbolsTerminalRounded },
+  { key: "settings", label: t("nav.globalSettings"), icon: IconMaterialSymbolsSettingsRounded },
 ]);
 
 const onMenuSelect = (key: string): void => {
@@ -59,50 +64,59 @@ const onMenuSelect = (key: string): void => {
 <template>
   <div class="flex items-center justify-between flex-1 h-full min-w-0 app-drag-region">
     <!-- 左侧 -->
-    <div class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
-      <SButton
-        class="app-no-drag shrink-0"
-        variant="tertiary"
-        circle
-        :size="40"
-        :icon-size="20"
-        @click="router.back()"
+    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0">
+      <!-- MD3E 胶囊连体导航按钮组 -->
+      <div
+        class="app-no-drag shrink-0 inline-flex items-center gap-0.5 p-0.5 rounded-full bg-surface-container-high/80"
       >
-        <template #icon><IconLucideChevronLeft /></template>
-      </SButton>
-      <SButton
-        class="app-no-drag shrink-0"
-        variant="tertiary"
-        circle
-        :size="40"
-        :icon-size="20"
-        @click="router.forward()"
-      >
-        <template #icon><IconLucideChevronRight /></template>
-      </SButton>
+        <SButton
+          class="shrink-0 !rounded-l-full !rounded-r-md"
+          variant="ghost"
+          :size="34"
+          :icon-size="22"
+          @click="router.back()"
+        >
+          <template #icon><IconMaterialSymbolsChevronLeftRounded /></template>
+        </SButton>
+        <SButton
+          class="shrink-0 !rounded-r-full !rounded-l-md"
+          variant="ghost"
+          :size="34"
+          :icon-size="22"
+          @click="router.forward()"
+        >
+          <template #icon><IconMaterialSymbolsChevronRightRounded /></template>
+        </SButton>
+      </div>
       <NavSearch />
       <SButton
         v-if="update.hasUpdate"
         class="app-no-drag shrink-0 lt-md:hidden"
         variant="tertiary"
         circle
-        :size="40"
+        :size="38"
         :icon-size="20"
         :title="t('update.dialogTitle')"
         @click="update.openDialog()"
       >
-        <template #icon><IconLucideCircleArrowUp /></template>
+        <template #icon><IconMaterialSymbolsArrowCircleUpRounded /></template>
       </SButton>
     </div>
     <!-- 中间 -->
     <div class="flex-1 h-full min-w-4" />
     <!-- 右侧 -->
-    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+    <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
       <NavUser />
       <SDropdownMenu :items="menuItems" @select="onMenuSelect">
         <template #trigger>
-          <SButton class="app-no-drag shrink-0" variant="tertiary" circle :size="40">
-            <template #icon><IconLucideSettings /></template>
+          <SButton
+            class="app-no-drag shrink-0"
+            variant="tertiary"
+            circle
+            :size="38"
+            :icon-size="20"
+          >
+            <template #icon><IconMaterialSymbolsSettingsRounded /></template>
           </SButton>
         </template>
       </SDropdownMenu>

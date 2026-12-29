@@ -112,7 +112,7 @@ const toggleLyric = (): void => {
       :title="t('settings.section.vocalBalance')"
       @click="status.vocalBalanceOpen = true"
     >
-      <IconLucideMic class="size-6" />
+      <IconMaterialSymbolsMicRounded class="size-6" />
     </SButton>
     <SButton
       type="cover"

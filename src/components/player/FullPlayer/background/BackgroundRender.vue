@@ -3,17 +3,17 @@ import {
   type BaseRenderer,
   type TitaniumRendererOptions,
   BackgroundRender as CoreBackgroundRender,
-  MeshGradientRenderer,
   IsolationRenderer,
   TitaniumRenderer,
 } from "@applemusic-like-lyrics/core";
+import { SmoothMeshGradientRenderer } from "./SmoothMeshGradientRenderer";
 import type { PlayerBgRenderer } from "@/types/settings";
 import { getFftFrame } from "@/services/playback";
 import { acquireFft, releaseFft } from "@/services/fftCapture";
 import { getBassPulse, toAmllLowFreqVolume } from "@/services/audioFeatures";
 
 const RENDERER_MAP: Record<PlayerBgRenderer, new (canvas: HTMLCanvasElement) => BaseRenderer> = {
-  mesh: MeshGradientRenderer,
+  mesh: SmoothMeshGradientRenderer,
   isolation: IsolationRenderer,
   titanium: TitaniumRenderer,
 };
@@ -190,7 +190,7 @@ const syncFftCapture = () => {
 /** 获取当前设置对应的背景渲染器类 */
 const getRendererClass = () => {
   if (props.renderer) return props.renderer;
-  return RENDERER_MAP[props.renderEngine ?? "mesh"] ?? MeshGradientRenderer;
+  return RENDERER_MAP[props.renderEngine ?? "mesh"] ?? SmoothMeshGradientRenderer;
 };
 
 /**

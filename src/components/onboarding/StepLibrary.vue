@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import IconFolder from "~icons/lucide/folder";
-import IconChevronLeft from "~icons/lucide/chevron-left";
+import IconFolder from "~icons/material-symbols/folder-rounded";
+import IconChevronLeft from "~icons/material-symbols/chevron-left-rounded";
 
 const { t } = useI18n();
 defineEmits<{ (e: "next"): void; (e: "back"): void }>();

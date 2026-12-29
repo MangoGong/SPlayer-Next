@@ -8,11 +8,11 @@ import { useLibraryStore } from "@/stores/library";
 import { useSettingsStore } from "@/stores/settings";
 import CoverList from "@/components/list/CoverList.vue";
 import { navigateToAlbum, navigateToArtist } from "@/utils/navigate";
-import IconLucideUsers from "~icons/lucide/users";
-import IconLucideUserRound from "~icons/lucide/user-round";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideDisc3 from "~icons/lucide/disc-3";
-import IconLucideArrowUpDown from "~icons/lucide/arrow-up-down";
+import IconMaterialSymbolsGroupRounded from "~icons/material-symbols/group-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsAlbumRounded from "~icons/material-symbols/album-rounded";
+import IconMaterialSymbolsSwapVertRounded from "~icons/material-symbols/swap-vert-rounded";
 
 type Mode = "artist" | "album";
 type SortMode = "default" | "name" | "trackCount";
@@ -66,18 +66,18 @@ const config = computed(() =>
   mode === "artist"
     ? {
         title: t("artist.label"),
-        countIcon: IconLucideUsers,
+        countIcon: IconMaterialSymbolsGroupRounded,
         countLabel: t("artist.totalArtists", { count: items.value.length }),
-        emptyIcon: IconLucideUserRound,
+        emptyIcon: IconMaterialSymbolsPersonRounded,
         coverType: "artist" as const,
         minSize: 120,
         selectWidth: "w-32",
       }
     : {
         title: t("album.label"),
-        countIcon: IconLucideDisc3,
+        countIcon: IconMaterialSymbolsAlbumRounded,
         countLabel: t("common.totalAlbums", { count: items.value.length }),
-        emptyIcon: IconLucideDisc3,
+        emptyIcon: IconMaterialSymbolsAlbumRounded,
         coverType: "default" as const,
         minSize: 140,
         selectWidth: "w-40",
@@ -125,7 +125,7 @@ watch(
           v-if="items.length > 0"
           class="flex items-center gap-2 text-sm text-on-surface-variant/70"
         >
-          <IconLucideArrowUpDown class="size-3.5 shrink-0" />
+          <IconMaterialSymbolsSwapVertRounded class="size-3.5 shrink-0" />
           <span class="shrink-0">{{ t("songList.sort.mode") }}</span>
           <div :class="[config.selectWidth, 'shrink-0']">
             <SSelect v-model="sortMode" :options="sortOptions" />
@@ -149,7 +149,7 @@ watch(
           <div class="text-sm mb-1">{{ t("library.noLocalData") }}</div>
           <div class="text-xs mb-4 opacity-70">{{ t("library.noLocalDataHint") }}</div>
           <SButton type="primary" variant="secondary" @click="router.push('/library')">
-            <template #icon><IconLucideMusic /></template>
+            <template #icon><IconMaterialSymbolsMusicNoteRounded /></template>
             {{ t("library.goLibrary") }}
           </SButton>
         </div>

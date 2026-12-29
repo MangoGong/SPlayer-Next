@@ -2,12 +2,12 @@
 import { dialog } from "@/composables/useDialog";
 import { formatFileSize } from "@/utils/format";
 import type { Component } from "vue";
-import IconLucideTrash2 from "~icons/lucide/trash-2";
-import IconLucideRefreshCw from "~icons/lucide/refresh-cw";
-import IconLucideMic2 from "~icons/lucide/mic-2";
-import IconLucideFileText from "~icons/lucide/file-text";
-import IconLucideSearch from "~icons/lucide/search";
-import IconLucideDatabase from "~icons/lucide/database";
+import IconMaterialSymbolsDeleteRounded from "~icons/material-symbols/delete-rounded";
+import IconMaterialSymbolsRefreshRounded from "~icons/material-symbols/refresh-rounded";
+import IconMaterialSymbolsMicExternalOnRounded from "~icons/material-symbols/mic-external-on-rounded";
+import IconMaterialSymbolsDescriptionRounded from "~icons/material-symbols/description-rounded";
+import IconMaterialSymbolsSearchRounded from "~icons/material-symbols/search-rounded";
+import IconMaterialSymbolsDatabaseRounded from "~icons/material-symbols/database-rounded";
 import { useCacheStats } from "@/composables/useCacheStats";
 
 defineOptions({ inheritAttrs: false });
@@ -16,9 +16,9 @@ const { t } = useI18n();
 const { stats, loading, clearingId, clearingKind, load, refresh } = useCacheStats();
 
 const iconMap: Record<string, Component> = {
-  lyric: IconLucideMic2,
-  lyricTTML: IconLucideFileText,
-  lyricMatch: IconLucideSearch,
+  lyric: IconMaterialSymbolsMicExternalOnRounded,
+  lyricTTML: IconMaterialSymbolsDescriptionRounded,
+  lyricMatch: IconMaterialSymbolsSearchRounded,
 };
 
 const dbStats = computed(() => stats.value.filter((stat) => stat.kind === "db"));
@@ -82,7 +82,7 @@ const requestClearAll = async (): Promise<void> => {
           :title="t('settings.cacheUsage.refresh')"
           @click="refresh"
         >
-          <template #icon><IconLucideRefreshCw /></template>
+          <template #icon><IconMaterialSymbolsRefreshRounded /></template>
         </SButton>
       </div>
       <SDivider />
@@ -90,7 +90,7 @@ const requestClearAll = async (): Promise<void> => {
         <template v-for="(stat, idx) in dbStats" :key="stat.id">
           <div class="px-4 py-2.5 flex items-center gap-3">
             <component
-              :is="iconMap[stat.id] ?? IconLucideDatabase"
+              :is="iconMap[stat.id] ?? IconMaterialSymbolsDatabaseRounded"
               class="size-4 shrink-0 text-on-surface-variant"
             />
             <div class="flex-1 min-w-0">
@@ -110,7 +110,7 @@ const requestClearAll = async (): Promise<void> => {
               :title="t('settings.cacheCategoryClear.label')"
               @click="requestClear(stat.id)"
             >
-              <template #icon><IconLucideTrash2 /></template>
+              <template #icon><IconMaterialSymbolsDeleteRounded /></template>
             </SButton>
           </div>
           <SDivider v-if="idx < dbStats.length - 1" />

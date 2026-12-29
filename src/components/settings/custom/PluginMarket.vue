@@ -84,7 +84,7 @@ const handleInstall = async (plugin: MarketPlugin): Promise<void> => {
     </div>
     <!-- 空 -->
     <div v-else-if="marketPlugins.length === 0" class="flex flex-col items-center gap-3 py-12">
-      <IconLucidePuzzle class="size-8 text-on-surface-variant/40" />
+      <IconMaterialSymbolsExtensionRounded class="size-8 text-on-surface-variant/40" />
       <span class="text-sm text-on-surface-variant">{{ t("settings.plugins.marketEmpty") }}</span>
     </div>
     <!-- 列表 -->
@@ -108,7 +108,7 @@ const handleInstall = async (plugin: MarketPlugin): Promise<void> => {
             block
             disabled
           >
-            <template #icon><IconLucideCircleCheck class="size-4" /></template>
+            <template #icon><IconMaterialSymbolsCheckCircleRounded class="size-4" /></template>
             {{ t("settings.plugins.installed") }}
           </SButton>
           <SButton
@@ -121,11 +121,11 @@ const handleInstall = async (plugin: MarketPlugin): Promise<void> => {
             @click="handleInstall(plugin)"
           >
             <template #icon>
-              <IconLucideArrowUpCircle
+              <IconMaterialSymbolsArrowCircleUpRounded
                 v-if="cardStates.get(plugin.id) === 'update'"
                 class="size-4"
               />
-              <IconLucideDownload v-else class="size-4" />
+              <IconMaterialSymbolsDownloadRounded v-else class="size-4" />
             </template>
             {{
               cardStates.get(plugin.id) === "update"

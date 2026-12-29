@@ -325,8 +325,8 @@ const { deleteConfirmOpen, deleteDialogTitle, deleteDialogContent } = batch;
 /** 是否使用紧凑列表样式 */
 const isCompactList = computed(() => settings.appearance.songListStyle === "compact");
 
-/** 歌曲行高度 */
-const rowHeight = computed(() => (isCompactList.value ? 56 : 88));
+/** 歌曲行高度（舒适模式：74px 行体 + 2px 连体细缝） */
+const rowHeight = computed(() => (isCompactList.value ? 56 : 76));
 
 /** 碟片标题行高度 */
 const DISC_HEADER_HEIGHT = 36;
@@ -335,7 +335,7 @@ const DISC_HEADER_HEIGHT = 36;
 const discHeaderClass = computed(() =>
   isCompactList.value
     ? "mx-3 pl-3 pr-4 h-8 rounded-lg bg-on-surface/[0.04] flex items-center gap-3 text-on-surface-variant"
-    : "mx-3 pl-3 pr-6 h-8 rounded-lg bg-on-surface/[0.04] flex items-center gap-3 text-on-surface-variant border-2 border-solid border-transparent",
+    : "mx-3 pl-3 pr-6 h-8 rounded-xl bg-surface-container flex items-center gap-3 text-on-surface-variant",
 );
 
 /** 分碟时每行的精确高度，碟片首曲额外包含标题行 */
@@ -389,11 +389,27 @@ const stickyDiscHeader = computed(() =>
 );
 
 /**
+ * 计算舒适模式下连体列表项的分段圆角（按分组首尾与碟片边界自动衔接）
+ * @param index - 列表索引
+ * @returns 圆角 class
+ */
+const getComfortableRadiusClass = (index: number): string => {
+  const isFirst = index === 0 || Boolean(discLayout.value?.headers.has(index));
+  const isLast =
+    index === sortedItems.value.length - 1 || Boolean(discLayout.value?.headers.has(index + 1));
+  if (isFirst && isLast) return "rounded-[20px]";
+  if (isFirst) return "rounded-t-[20px] rounded-b-[4px]";
+  if (isLast) return "rounded-t-[4px] rounded-b-[20px]";
+  return "rounded-[4px]";
+};
+
+/**
  * 计算歌曲行样式
  * @param item - 歌曲数据
+ * @param index - 列表索引
  * @returns 行容器的 class 列表
  */
-const trackRowClass = (item: Track): string[] => {
+const trackRowClass = (item: Track, index: number): string[] => {
   const selected = batch.active.value && batch.selectedIds.value.has(item.id);
   const playing = playingId.value === item.id;
 
@@ -411,14 +427,15 @@ const trackRowClass = (item: Track): string[] => {
   }
 
   return [
-    "group flex items-center gap-3 pl-3 pr-6 h-19 rounded-xl cursor-pointer border-2 border-solid transition-[background-color,border-color] duration-200",
+    "group flex items-center gap-3 pl-3 pr-6 h-[74px] cursor-pointer transition-[background-color,border-radius] duration-200 ease-md-effects active:rounded-[14px]",
+    getComfortableRadiusClass(index),
     batch.active.value
       ? selected
-        ? "bg-primary/10 border-primary/30"
-        : "bg-surface-panel border-primary/12 hover:border-primary/20 hover:bg-on-surface/5"
+        ? "bg-secondary-container/75 text-on-secondary-container"
+        : "bg-surface-container-low hover:bg-surface-container-high"
       : playing
-        ? "bg-primary/16 border-primary/40"
-        : "bg-surface-panel border-primary/12 hover:border-primary/30 hover:bg-on-surface/8 active:bg-on-surface/12",
+        ? "bg-secondary-container/80 text-on-secondary-container"
+        : "bg-surface-container-low hover:bg-surface-container-high active:bg-surface-container-highest",
   ];
 };
 
@@ -561,7 +578,7 @@ defineExpose({
             v-if="searchQuery"
             class="flex flex-col items-center gap-2 text-on-surface-variant/40"
           >
-            <IconLucideSearchX class="size-8" />
+            <IconMaterialSymbolsSearchOffRounded class="size-8" />
             <span class="text-sm">{{ t("songList.noResults") }}</span>
           </div>
         </template>
@@ -595,7 +612,7 @@ defineExpose({
                 :disabled="batch.selectedCount.value === 0"
                 @click="batch.invertSelection"
               >
-                <template #icon><IconLucideArrowLeftRight class="size-3.5" /></template>
+                <template #icon><IconMaterialSymbolsSwapHorizRounded class="size-3.5" /></template>
                 <span>{{ t("songList.batch.invert") }}</span>
               </SButton>
               <SButton
@@ -604,7 +621,9 @@ defineExpose({
                 :disabled="batch.selectedCount.value === 0"
                 @click="batch.addToQueue"
               >
-                <template #icon><IconLucideListEnd class="size-3.5" /></template>
+                <template #icon>
+                  <IconMaterialSymbolsPlaylistPlayRounded class="size-3.5" />
+                </template>
                 <span>{{ t("songList.batch.addToQueue") }}</span>
               </SButton>
               <SButton
@@ -614,7 +633,7 @@ defineExpose({
                 :disabled="batch.selectedCount.value === 0"
                 @click="batch.batchDownload"
               >
-                <template #icon><IconLucideDownload class="size-3.5" /></template>
+                <template #icon><IconMaterialSymbolsDownloadRounded class="size-3.5" /></template>
                 <span>{{ t("songList.batch.download") }}</span>
               </SButton>
               <SButton
@@ -624,7 +643,9 @@ defineExpose({
                 :disabled="batch.selectedCount.value === 0"
                 @click="openPicker(batch.selectedItems.value)"
               >
-                <template #icon><IconLucideListPlus class="size-3.5" /></template>
+                <template #icon>
+                  <IconMaterialSymbolsPlaylistAddRounded class="size-3.5" />
+                </template>
                 <span>{{ t("collection.addTo", { type: t("collection.playlist") }) }}</span>
               </SButton>
               <SButton
@@ -634,7 +655,9 @@ defineExpose({
                 :disabled="batch.selectedCount.value === 0"
                 @click="batch.batchRemove"
               >
-                <template #icon><IconLucideListMinus class="size-3.5" /></template>
+                <template #icon>
+                  <IconMaterialSymbolsPlaylistRemoveRounded class="size-3.5" />
+                </template>
                 <span>
                   {{ t("collection.removeFrom", { type: batch.collectionTypeLabel.value }) }}
                 </span>
@@ -647,7 +670,7 @@ defineExpose({
                 :disabled="batch.selectedCount.value === 0"
                 @click="batch.batchRemoveFromCloud"
               >
-                <template #icon><IconLucideCloudOff class="size-3.5" /></template>
+                <template #icon><IconMaterialSymbolsCloudOffRounded class="size-3.5" /></template>
                 <span>{{ t("cloud.removeAction") }}</span>
               </SButton>
               <SButton
@@ -658,12 +681,12 @@ defineExpose({
                 :disabled="batch.selectedCount.value === 0"
                 @click="batch.batchDelete"
               >
-                <template #icon><IconLucideTrash2 class="size-3.5" /></template>
+                <template #icon><IconMaterialSymbolsDeleteRounded class="size-3.5" /></template>
                 <span>{{ t("songList.context.deleteFile") }}</span>
               </SButton>
               <SDivider vertical />
               <SButton variant="ghost" size="small" @click="batch.exit">
-                <template #icon><IconLucideX class="size-3.5" /></template>
+                <template #icon><IconMaterialSymbolsCloseRounded class="size-3.5" /></template>
                 <span>{{ t("songList.batch.exit") }}</span>
               </SButton>
             </div>
@@ -698,7 +721,7 @@ defineExpose({
                   </template>
                   <div class="w-60 flex flex-col gap-3 text-sm">
                     <div class="flex items-center gap-2 text-xs">
-                      <IconLucideArrowUpDown class="size-3.5" />
+                      <IconMaterialSymbolsSwapVertRounded class="size-3.5" />
                       <span>{{ t("songList.sort.mode") }}</span>
                     </div>
                     <SRadioGroup v-model:value="sortField" size="small">
@@ -717,7 +740,7 @@ defineExpose({
                     <div class="h-px bg-outline-variant/25" />
 
                     <div class="flex items-center gap-2 text-xs">
-                      <IconLucideArrowUpAz class="size-3.5" />
+                      <IconMaterialSymbolsSortByAlphaRounded class="size-3.5" />
                       <span>{{ t("songList.sort.order") }}</span>
                     </div>
                     <SRadioGroup
@@ -758,7 +781,10 @@ defineExpose({
                 class="shrink-0 flex items-center justify-center"
                 :class="showIndex ? 'w-8' : ''"
               >
-                <IconLucideDisc3 class="size-4 text-primary/70" aria-hidden="true" />
+                <IconMaterialSymbolsAlbumRounded
+                  class="size-4 text-primary/70"
+                  aria-hidden="true"
+                />
               </div>
               <h2
                 class="min-w-0 flex-1 truncate text-sm font-semibold leading-4"
@@ -786,7 +812,10 @@ defineExpose({
                 class="shrink-0 flex items-center justify-center"
                 :class="showIndex ? 'w-8' : ''"
               >
-                <IconLucideDisc3 class="size-4 text-primary/70" aria-hidden="true" />
+                <IconMaterialSymbolsAlbumRounded
+                  class="size-4 text-primary/70"
+                  aria-hidden="true"
+                />
               </div>
               <h2
                 class="min-w-0 flex-1 truncate text-sm font-semibold leading-4"
@@ -808,10 +837,10 @@ defineExpose({
               </span>
             </div>
           </div>
-          <div :class="isCompactList ? 'px-3' : 'px-3 pb-3'">
+          <div :class="isCompactList ? 'px-3' : 'px-3 pb-[2px]'">
             <div
               data-song-item
-              :class="trackRowClass(item)"
+              :class="trackRowClass(item, index)"
               @click="batch.active.value ? batch.toggle(item.id) : undefined"
               @dblclick="onTrackDblClick(item, index)"
               @contextmenu="contextTrack = item"
@@ -846,18 +875,18 @@ defineExpose({
                   >
                     {{ discLayout ? albumDiscs?.trackNumbers.get(item.id) : index + 1 }}
                   </span>
-                  <IconLucideMusic
+                  <IconMaterialSymbolsMusicNoteRounded
                     v-else
                     class="size-5 group-hover:opacity-0 transition-opacity duration-300"
                   />
                   <div
                     class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300 group-hover:scale-100 scale-80 cursor-pointer"
                   >
-                    <IconLucidePause
+                    <IconMaterialSymbolsPauseRounded
                       v-if="playingId === item.id && status.isPlaying"
                       class="size-5"
                     />
-                    <IconLucidePlay v-else class="size-5" />
+                    <IconMaterialSymbolsPlayArrowRounded v-else class="size-5" />
                   </div>
                 </template>
               </div>
@@ -887,7 +916,7 @@ defineExpose({
                         playingId === item.id ? 'text-primary/60' : 'text-on-surface-variant/55',
                       ]"
                     />
-                    <IconLucideCloud
+                    <IconMaterialSymbolsCloudRounded
                       v-if="item.cloud"
                       class="size-3.5 shrink-0 self-center"
                       :class="
@@ -919,7 +948,7 @@ defineExpose({
                       circle
                       class="shrink-0"
                     >
-                      <IconLucideCheck class="size-3" aria-hidden="true" />
+                      <IconMaterialSymbolsCheckRounded class="size-3" aria-hidden="true" />
                     </STag>
                     <STag
                       v-if="item.quality && !settings.preset.hideQualityTag"
@@ -1065,7 +1094,7 @@ defineExpose({
             @click="virtualListRef?.scrollTo(0)"
           >
             <template #icon>
-              <IconLucideArrowUp class="size-4.5" />
+              <IconMaterialSymbolsArrowUpwardRounded class="size-4.5" />
             </template>
           </SButton>
         </div>
@@ -1078,7 +1107,7 @@ defineExpose({
         >
           <SButton type="primary" variant="bordered" circle :size="40" @click="scrollToPlaying">
             <template #icon>
-              <IconLucideLocate class="size-4.5" />
+              <IconMaterialSymbolsMyLocationRounded class="size-4.5" />
             </template>
           </SButton>
         </div>

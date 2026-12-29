@@ -2,11 +2,11 @@ import type { SettingCategory } from "@/types/settings-schema";
 import McpConfigDialog from "@/components/settings/custom/McpConfigDialog.vue";
 import McpStatusCard from "@/components/settings/custom/McpStatusCard.vue";
 import AiModelConfig from "@/components/settings/custom/AiModelConfig.vue";
-import IconLucideBot from "~icons/lucide/bot";
+import IconMaterialSymbolsSmartToyRounded from "~icons/material-symbols/smart-toy-rounded";
 
 const aiIntegrationCategory: SettingCategory = {
   id: "aiIntegration",
-  icon: IconLucideBot,
+  icon: IconMaterialSymbolsSmartToyRounded,
   sections: [
     {
       id: "aiModel",

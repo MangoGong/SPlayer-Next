@@ -1174,6 +1174,10 @@
       "jp2t": "Japanese Shinjitai → Traditional",
       "t2jp": "Traditional → Japanese Shinjitai"
     },
+    "repairJapaneseKanji": {
+      "label": "Repair Simplified Kanji in Japanese Lyrics",
+      "description": "Automatically convert stray Simplified Chinese characters in Japanese original lyrics back to Japanese Shinjitai without affecting Chinese songs or translations"
+    },
     "enableOnlineTTMLLyric": {
       "label": "Enable Online TTML Lyrics",
       "description": "Fetch lyrics from AMLL TTML DB. Supports word-level timing, translation, and romanization."
@@ -1781,6 +1785,14 @@
       "custom": "Custom Color",
       "cover": "From Cover / Background",
       "solid": "No Theme Color"
+    },
+    "colorScheme": {
+      "label": "Color Scheme Algorithm",
+      "description": "Choose the Material 3 2025 dynamic color generation style",
+      "tonalSpot": "Tonal Spot (Harmonious)",
+      "expressive": "Expressive (Contrasting)",
+      "fidelity": "Fidelity (True to Cover)",
+      "vibrant": "Vibrant (High Chroma)"
     },
     "customColor": {
       "label": "Custom Theme Color",

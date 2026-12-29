@@ -1,10 +1,10 @@
 import type { SettingCategory } from "@/types/settings-schema";
 import DownloadDirConfig from "@/components/settings/custom/DownloadDirConfig.vue";
-import IconLucideDownload from "~icons/lucide/download";
+import IconMaterialSymbolsDownloadRounded from "~icons/material-symbols/download-rounded";
 
 const downloadCategory: SettingCategory = {
   id: "download",
-  icon: IconLucideDownload,
+  icon: IconMaterialSymbolsDownloadRounded,
   sections: [
     {
       id: "downloadLocation",

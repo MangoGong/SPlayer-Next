@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import IconServer from "~icons/lucide/server";
-import IconCheck from "~icons/lucide/check";
-import IconChevronLeft from "~icons/lucide/chevron-left";
+import IconServer from "~icons/material-symbols/dns-rounded";
+import IconCheck from "~icons/material-symbols/check-rounded";
+import IconChevronLeft from "~icons/material-symbols/chevron-left-rounded";
 
 const { t } = useI18n();
 defineEmits<{ (e: "next"): void; (e: "back"): void }>();

@@ -1,0 +1,145 @@
+/* Material 3 Expressive 2025 视觉令牌、动效曲线与可变字体属性 */
+
+@property --md-menu-wght {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 500;
+}
+
+:root {
+  /* 弹性动效曲线 */
+  --md-spring-spatial: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --md-spring-fast: cubic-bezier(0.42, 1.32, 0.28, 1);
+  --md-spring-effects: cubic-bezier(0.34, 0.8, 0.34, 1);
+
+  /* 表达力圆角体系 */
+  --md-shape-xs: 8px;
+  --md-shape-sm: 12px;
+  --md-shape-md: 16px;
+  --md-shape-lg: 24px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
+
+  /* 浅色模式层级阴影 */
+  --md-elevation-1: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --md-elevation-2: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --md-elevation-3: 0 14px 36px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+html.dark {
+  /* 深色模式高对比浮层分离阴影 */
+  --md-elevation-1: 0 2px 8px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.16);
+  --md-elevation-2: 0 10px 28px rgba(0, 0, 0, 0.36), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --md-elevation-3: 0 16px 40px rgba(0, 0, 0, 0.48), 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+html,
+body {
+  font-weight: 500;
+  font-synthesis-weight: none;
+  /* 激活支持 ROND 轴的可变字体（如 KittyTune Flex / Google Sans Flex）圆角形态，不干涉 wght */
+  font-variation-settings: "ROND" 100;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv05" 1;
+}
+
+/* 日文/韩文保持精准字形回退，缺字时回退至同家族可变简体字体以保持字重一致 */
+:lang(ja) {
+  font-family: var(
+    --user-font,
+    "MD3-GoogleSansRounded-VF",
+    "Google Sans Flex Rounded",
+    "Google Sans Flex",
+    "MD3-KittyTuneFlex-VF",
+    "KittyTune Flex",
+    "MD3-Inter-VF",
+    "Inter",
+    "MD3-NotoSansJP-VF",
+    "Noto Sans JP",
+    "MD3-NotoSansSC-VF",
+    "Noto Sans SC",
+    "Noto Sans",
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Noto Color Emoji"
+  );
+}
+
+:lang(ko) {
+  font-family: var(
+    --user-font,
+    "MD3-GoogleSansRounded-VF",
+    "Google Sans Flex Rounded",
+    "Google Sans Flex",
+    "MD3-KittyTuneFlex-VF",
+    "KittyTune Flex",
+    "MD3-Inter-VF",
+    "Inter",
+    "Noto Sans CJK KR",
+    "Noto Sans KR",
+    "MD3-NotoSansSC-VF",
+    "Noto Sans SC",
+    "MD3-NotoSansJP-VF",
+    "Noto Sans JP",
+    "Noto Sans",
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Noto Color Emoji"
+  );
+}
+
+/* M3E 导航项可变字重丝滑插值（无过冲减速曲线） */
+.md-menu-item {
+  --md-menu-wght: 500;
+  font-weight: var(--md-menu-wght);
+  transition:
+    --md-menu-wght 0.22s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.24s var(--md-spring-effects),
+    color 0.22s var(--md-spring-effects),
+    transform 0.26s var(--md-spring-fast),
+    height 0.24s var(--md-spring-effects),
+    padding 0.24s var(--md-spring-effects);
+}
+
+.md-menu-item:hover {
+  --md-menu-wght: 580;
+}
+
+.md-menu-item.md-menu-item-active {
+  --md-menu-wght: 740;
+}
+
+/* M3E 按钮按压形变（Shape Morphing） */
+.s-button {
+  transition:
+    color 0.2s var(--md-spring-effects),
+    background-color 0.22s var(--md-spring-effects),
+    border-color 0.22s var(--md-spring-effects),
+    border-radius 0.28s var(--md-spring-spatial),
+    transform 0.26s var(--md-spring-fast),
+    box-shadow 0.22s var(--md-spring-effects),
+    opacity 0.2s var(--md-spring-effects);
+}
+
+.s-button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.s-button.md-morph:not(:disabled):active {
+  border-radius: var(--md-shape-sm) !important;
+}
+
+/* 兼容图片背景模式的 5 级 Surface Container 透明层级 */
+html[data-appearance-style="image"] .bg-surface-container-lowest,
+html[data-appearance-style="image"] .bg-surface-container-low,
+html[data-appearance-style="image"] .bg-surface-container {
+  background-color: rgb(var(--s-surface-bright) / 0.22);
+}
+
+html[data-appearance-style="image"] .bg-surface-container-high,
+html[data-appearance-style="image"] .bg-surface-container-highest {
+  background-color: rgb(var(--s-surface-bright) / 0.55);
+  backdrop-filter: blur(14px) saturate(1.4);
+}

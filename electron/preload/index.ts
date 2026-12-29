@@ -313,6 +313,8 @@ const api = {
       subscribe<{ category?: string; highlight?: string }>("system:openSettings", callback),
     // 获取系统已安装字体
     listFonts: () => ipcRenderer.invoke("system:listFonts"),
+    // 获取本机已安装的可选可变字体（未安装时静默返回空数组）
+    getLocalVariableFonts: () => ipcRenderer.invoke("system:getLocalVariableFonts"),
     // 拉远端字节回渲染层
     fetchRemoteBytes: (url: string) => ipcRenderer.invoke("system:fetchRemoteBytes", url),
     // 弹出保存对话框让用户选择位置
@@ -456,6 +458,7 @@ const api = {
       subscribe<boolean>("window:fullscreenChange", callback),
     hide: () => ipcRenderer.send("window:hide"),
     quit: () => ipcRenderer.send("window:quit"),
+    getDecorationStyle: () => ipcRenderer.invoke("window:getDecorationStyle"),
   },
   desktopLyric: {
     // 订阅桌面歌词配置变化

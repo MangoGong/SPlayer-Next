@@ -3,16 +3,16 @@ import { toast } from "@/composables/useToast";
 import { dialog } from "@/composables/useDialog";
 import { formatFileSize } from "@/utils/format";
 import type { Component } from "vue";
-import IconLucideFolderOpen from "~icons/lucide/folder-open";
-import IconLucideTrash2 from "~icons/lucide/trash-2";
-import IconLucideRotateCcw from "~icons/lucide/rotate-ccw";
-import IconLucideRefreshCw from "~icons/lucide/refresh-cw";
-import IconLucideImage from "~icons/lucide/image";
-import IconLucideUserRound from "~icons/lucide/user-round";
-import IconLucideImagePlus from "~icons/lucide/image-plus";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideClapperboard from "~icons/lucide/clapperboard";
-import IconLucideDatabase from "~icons/lucide/database";
+import IconMaterialSymbolsFolderOpenRounded from "~icons/material-symbols/folder-open-rounded";
+import IconMaterialSymbolsDeleteRounded from "~icons/material-symbols/delete-rounded";
+import IconMaterialSymbolsUndoRounded from "~icons/material-symbols/undo-rounded";
+import IconMaterialSymbolsRefreshRounded from "~icons/material-symbols/refresh-rounded";
+import IconMaterialSymbolsImageRounded from "~icons/material-symbols/image-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
+import IconMaterialSymbolsAddPhotoAlternateRounded from "~icons/material-symbols/add-photo-alternate-rounded";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsMovieRounded from "~icons/material-symbols/movie-rounded";
+import IconMaterialSymbolsDatabaseRounded from "~icons/material-symbols/database-rounded";
 import { useCacheStats } from "@/composables/useCacheStats";
 
 defineOptions({ inheritAttrs: false });
@@ -22,11 +22,11 @@ const { stats, cacheDir, loading, clearingId, clearingKind, load, refresh, setCa
   useCacheStats();
 
 const iconMap: Record<string, Component> = {
-  covers: IconLucideImage,
-  artists: IconLucideUserRound,
-  backgrounds: IconLucideImagePlus,
-  songs: IconLucideMusic,
-  motionCovers: IconLucideClapperboard,
+  covers: IconMaterialSymbolsImageRounded,
+  artists: IconMaterialSymbolsPersonRounded,
+  backgrounds: IconMaterialSymbolsAddPhotoAlternateRounded,
+  songs: IconMaterialSymbolsMusicNoteRounded,
+  motionCovers: IconMaterialSymbolsMovieRounded,
 };
 
 const fileStats = computed(() => stats.value.filter((stat) => stat.kind === "file"));
@@ -116,7 +116,7 @@ const requestClearAll = async (): Promise<void> => {
       </div>
       <div class="shrink-0 flex items-center gap-2">
         <SButton variant="ghost" circle :title="t('settings.cacheDir.open')" @click="handleOpenDir">
-          <template #icon><IconLucideFolderOpen /></template>
+          <template #icon><IconMaterialSymbolsFolderOpenRounded /></template>
         </SButton>
         <SButton
           variant="ghost"
@@ -124,7 +124,7 @@ const requestClearAll = async (): Promise<void> => {
           :title="t('settings.cacheDir.reset')"
           @click="handleResetDir"
         >
-          <template #icon><IconLucideRotateCcw /></template>
+          <template #icon><IconMaterialSymbolsUndoRounded /></template>
         </SButton>
         <SButton variant="secondary" @click="handlePickDir">
           {{ t("settings.cacheDir.change") }}
@@ -151,7 +151,7 @@ const requestClearAll = async (): Promise<void> => {
           :title="t('settings.cacheUsage.refresh')"
           @click="refresh"
         >
-          <template #icon><IconLucideRefreshCw /></template>
+          <template #icon><IconMaterialSymbolsRefreshRounded /></template>
         </SButton>
       </div>
       <SDivider />
@@ -159,7 +159,7 @@ const requestClearAll = async (): Promise<void> => {
         <template v-for="(stat, idx) in fileStats" :key="stat.id">
           <div class="px-4 py-2.5 flex items-center gap-3">
             <component
-              :is="iconMap[stat.id] ?? IconLucideDatabase"
+              :is="iconMap[stat.id] ?? IconMaterialSymbolsDatabaseRounded"
               class="size-4 shrink-0 text-on-surface-variant"
             />
             <div class="flex-1 min-w-0">
@@ -179,7 +179,7 @@ const requestClearAll = async (): Promise<void> => {
               :title="t('settings.cacheCategoryClear.label')"
               @click="requestClear(stat.id)"
             >
-              <template #icon><IconLucideTrash2 /></template>
+              <template #icon><IconMaterialSymbolsDeleteRounded /></template>
             </SButton>
           </div>
           <SDivider v-if="idx < fileStats.length - 1" />

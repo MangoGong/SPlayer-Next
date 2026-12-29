@@ -29,7 +29,7 @@ defineProps<{ name: string; description?: string; author?: string; clickable?: b
       class="flex items-center gap-2.5 flex-wrap text-xs text-on-surface-variant/60"
     >
       <span v-if="author" class="flex items-center gap-1 min-w-0">
-        <IconLucideUser class="size-3.5 shrink-0 opacity-60" />
+        <IconMaterialSymbolsPersonRounded class="size-3.5 shrink-0 opacity-60" />
         <span class="truncate">{{ author }}</span>
       </span>
       <slot name="tags" />

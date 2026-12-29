@@ -177,13 +177,13 @@ const compareByValue = (a: unknown, b: unknown): boolean => {
         >
           {{ showPlaceholder ? placeholder : triggerLabel }}
         </span>
-        <IconLucideX
+        <IconMaterialSymbolsCloseRounded
           v-if="showClear"
-          class="size-3.5 text-on-surface-variant/50 shrink-0 cursor-pointer transition-colors duration-200 hover:text-on-surface"
+          class="size-4 text-on-surface-variant/60 shrink-0 cursor-pointer transition-colors duration-200 hover:text-on-surface"
           @click="handleClearAll"
         />
-        <IconLucideChevronDown
-          class="size-3.5 text-on-surface-variant/50 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-180"
+        <IconMaterialSymbolsKeyboardArrowDownRounded
+          class="size-4 text-on-surface-variant/60 shrink-0 transition-transform duration-240 ease-md-spatial group-data-[state=open]:rotate-180"
         />
       </ComboboxTrigger>
     </ComboboxAnchor>
@@ -191,17 +191,17 @@ const compareByValue = (a: unknown, b: unknown): boolean => {
     <ComboboxPortal>
       <ComboboxContent
         position="popper"
-        :side-offset="4"
+        :side-offset="6"
         :collision-padding="12"
         :style="{ zIndex }"
-        class="w-[var(--reka-popper-anchor-width)] overflow-hidden rounded-xl bg-surface-bright shadow-lg data-[state=open]:animate-select-in data-[state=closed]:animate-select-out"
+        class="w-[var(--reka-popper-anchor-width)] overflow-hidden rounded-[20px] bg-surface-container-highest border border-solid border-outline-variant/25 shadow-md3-2 data-[state=open]:animate-select-in data-[state=closed]:animate-select-out"
       >
         <!-- 搜索框 -->
         <div
           v-if="searchable"
-          class="flex items-center gap-2 px-3 h-9 border-b border-b-solid border-b-on-surface/8"
+          class="flex items-center gap-2 px-3 h-9 border-b border-b-solid border-b-outline-variant/25"
         >
-          <IconLucideSearch class="size-3.5 text-on-surface-variant/50 shrink-0" />
+          <IconMaterialSymbolsSearchRounded class="size-4 text-on-surface-variant/60 shrink-0" />
           <ComboboxInput
             v-model="searchTerm"
             :display-value="emptyDisplayValue"
@@ -217,7 +217,7 @@ const compareByValue = (a: unknown, b: unknown): boolean => {
           <ComboboxEmpty class="px-3 py-4 text-sm text-center text-on-surface-variant/60">
             {{ emptyText || t("common.noData") }}
           </ComboboxEmpty>
-          <ComboboxViewport class="p-1 max-h-60 overflow-y-auto">
+          <ComboboxViewport class="p-1.5 max-h-60 overflow-y-auto">
             <ComboboxItem
               v-for="opt in options"
               :key="String(opt.value)"
@@ -225,12 +225,16 @@ const compareByValue = (a: unknown, b: unknown): boolean => {
               :disabled="opt.disabled"
               :title="opt.label"
               :style="opt.style"
-              class="relative flex items-center h-8.5 px-3 pr-8 text-sm rounded-md cursor-pointer transition-[background-color,color] duration-200 data-[highlighted]:bg-on-surface/8 data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
-              :class="selectedValues.includes(opt.value) ? 'text-primary' : 'text-on-surface'"
+              class="relative flex items-center h-9 px-3 pr-8 text-sm rounded-xl cursor-pointer transition-[background-color,color] duration-180 ease-md-effects data-[highlighted]:bg-secondary-container/75 data-[highlighted]:text-on-secondary-container data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed"
+              :class="
+                selectedValues.includes(opt.value)
+                  ? 'bg-secondary-container text-on-secondary-container font-semibold'
+                  : 'text-on-surface'
+              "
             >
               <span class="truncate">{{ opt.label }}</span>
-              <ComboboxItemIndicator class="absolute right-2">
-                <IconLucideCheck class="size-3.5 text-primary" />
+              <ComboboxItemIndicator class="absolute right-2.5">
+                <IconMaterialSymbolsCheckRounded class="size-4 text-primary" />
               </ComboboxItemIndicator>
             </ComboboxItem>
           </ComboboxViewport>
@@ -260,7 +264,7 @@ const compareByValue = (a: unknown, b: unknown): boolean => {
                 >
                   <span class="truncate">{{ option.label }}</span>
                   <ComboboxItemIndicator class="absolute right-2">
-                    <IconLucideCheck class="size-3.5 text-primary" />
+                    <IconMaterialSymbolsCheckRounded class="size-3.5 text-primary" />
                   </ComboboxItemIndicator>
                 </ComboboxItem>
               </template>

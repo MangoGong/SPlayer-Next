@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { Component } from "vue";
 import type { LibraryStats } from "@shared/types/stats";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideDisc3 from "~icons/lucide/disc-3";
-import IconLucideUser from "~icons/lucide/user";
-import IconLucideClock from "~icons/lucide/clock";
-import IconLucideHardDrive from "~icons/lucide/hard-drive";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsAlbumRounded from "~icons/material-symbols/album-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
+import IconMaterialSymbolsScheduleRounded from "~icons/material-symbols/schedule-rounded";
+import IconMaterialSymbolsHardDriveRounded from "~icons/material-symbols/hard-drive-rounded";
 
 const props = defineProps<{
   /** 曲库统计概览 */
@@ -67,35 +67,40 @@ const overviewCards = computed<OverviewCard[]>(() => {
   return [
     {
       key: "songs",
-      icon: IconLucideMusic,
+      icon: IconMaterialSymbolsMusicNoteRounded,
       value: stats ? String(stats.trackCount) : "--",
       to: "/library",
     },
     {
       key: "albums",
-      icon: IconLucideDisc3,
+      icon: IconMaterialSymbolsAlbumRounded,
       value: stats ? String(stats.albumCount) : "--",
       to: "/albums/local",
     },
     {
       key: "artists",
-      icon: IconLucideUser,
+      icon: IconMaterialSymbolsPersonRounded,
       value: stats ? String(stats.artistCount) : "--",
       to: "/artists/local",
     },
     duration
       ? {
           key: "totalDuration",
-          icon: IconLucideClock,
+          icon: IconMaterialSymbolsScheduleRounded,
           value: String(duration.hours),
           unit: "h",
           value2: String(duration.minutes),
           unit2: "m",
         }
-      : { key: "totalDuration", icon: IconLucideClock, value: "--" },
+      : { key: "totalDuration", icon: IconMaterialSymbolsScheduleRounded, value: "--" },
     size
-      ? { key: "totalSize", icon: IconLucideHardDrive, value: size.value, unit: size.unit }
-      : { key: "totalSize", icon: IconLucideHardDrive, value: "--" },
+      ? {
+          key: "totalSize",
+          icon: IconMaterialSymbolsHardDriveRounded,
+          value: size.value,
+          unit: size.unit,
+        }
+      : { key: "totalSize", icon: IconMaterialSymbolsHardDriveRounded, value: "--" },
   ];
 });
 </script>

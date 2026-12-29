@@ -7,10 +7,10 @@ import { useRecognitionSession } from "@/composables/useRecognitionSession";
 import { isMac } from "@/utils/config";
 import * as player from "@/core/player";
 import { withPicSize } from "@/utils/format/netease";
-import IconLucideArrowLeft from "~icons/lucide/arrow-left";
-import IconLucideAudioWaveform from "~icons/lucide/audio-waveform";
-import IconLucidePlay from "~icons/lucide/play";
-import IconLucideSearch from "~icons/lucide/search";
+import IconMaterialSymbolsArrowBackRounded from "~icons/material-symbols/arrow-back-rounded";
+import IconMaterialSymbolsGraphicEqRounded from "~icons/material-symbols/graphic-eq-rounded";
+import IconMaterialSymbolsPlayArrowRounded from "~icons/material-symbols/play-arrow-rounded";
+import IconMaterialSymbolsSearchRounded from "~icons/material-symbols/search-rounded";
 
 const { t } = useI18n();
 const router = useRouter();
@@ -126,7 +126,7 @@ const start = (): void => {
                   : 'scale-100 opacity-100 blur-0'
               "
             >
-              <IconLucideAudioWaveform class="size-9" />
+              <IconMaterialSymbolsGraphicEqRounded class="size-9" />
             </div>
             <div
               class="absolute inset-0 flex items-center justify-center gap-1 transition-[opacity,scale,filter] duration-240 ease-[cubic-bezier(0.2,0,0,1)]"
@@ -190,7 +190,7 @@ const start = (): void => {
             </p>
           </div>
           <SButton variant="ghost" circle @click="searchCandidate(candidate)">
-            <template #icon><IconLucideSearch /></template>
+            <template #icon><IconMaterialSymbolsSearchRounded /></template>
           </SButton>
           <SButton
             type="primary"
@@ -199,7 +199,9 @@ const start = (): void => {
             :loading="playingId === candidate.songId"
             @click="playCandidate(candidate)"
           >
-            <template #icon><IconLucidePlay class="translate-x-0.25" /></template>
+            <template #icon>
+              <IconMaterialSymbolsPlayArrowRounded class="translate-x-0.25" />
+            </template>
           </SButton>
         </div>
       </div>
@@ -214,7 +216,7 @@ const start = (): void => {
         :disabled="supported === null"
         @click="start"
       >
-        <template #icon><IconLucideAudioWaveform /></template>
+        <template #icon><IconMaterialSymbolsGraphicEqRounded /></template>
         {{ t("recognition.start") }}
       </SButton>
       <SButton v-else-if="isBusy" variant="secondary" size="large" block @click="session.stop()">
@@ -227,7 +229,7 @@ const start = (): void => {
         block
         @click="session.reset()"
       >
-        <template #icon><IconLucideArrowLeft /></template>
+        <template #icon><IconMaterialSymbolsArrowBackRounded /></template>
         {{ t("common.back") }}
       </SButton>
     </template>

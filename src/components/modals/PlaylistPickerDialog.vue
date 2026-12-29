@@ -5,7 +5,7 @@ import { usePlaylistStore } from "@/stores/playlist";
 import { useUserStore } from "@/stores/user";
 import { toast } from "@/composables/useToast";
 import PlaylistCreateDialog from "./PlaylistCreateDialog.vue";
-import IconLucidePlus from "~icons/lucide/plus";
+import IconMaterialSymbolsAddRounded from "~icons/material-symbols/add-rounded";
 
 const props = defineProps<{
   open: boolean;
@@ -101,7 +101,7 @@ const handlePick = async (playlistId: string): Promise<void> => {
         <div
           class="size-12 rounded-md shrink-0 flex items-center justify-center bg-primary/10 text-primary"
         >
-          <IconLucidePlus class="size-5" />
+          <IconMaterialSymbolsAddRounded class="size-5" />
         </div>
         <span class="text-sm text-on-surface">
           {{ t("collection.create", { type: t("collection.playlist") }) }}

@@ -10,16 +10,16 @@ import { isLosslessQuality, getQualityLabel } from "@/utils/quality";
 import { formatTime } from "@/utils/time";
 import { formatFileSize } from "@/utils/format";
 import * as player from "@/core/player";
-import IconLucideLoaderCircle from "~icons/lucide/loader-circle";
-import IconLucideDownload from "~icons/lucide/download";
-import IconLucidePlay from "~icons/lucide/play";
-import IconLucidePause from "~icons/lucide/pause";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideX from "~icons/lucide/x";
-import IconLucideRotateCcw from "~icons/lucide/rotate-ccw";
-import IconLucideTrash2 from "~icons/lucide/trash-2";
-import IconLucideTriangleAlert from "~icons/lucide/triangle-alert";
-import IconLucideFolderOpen from "~icons/lucide/folder-open";
+import IconMaterialSymbolsProgressActivity from "~icons/material-symbols/progress-activity";
+import IconMaterialSymbolsDownloadRounded from "~icons/material-symbols/download-rounded";
+import IconMaterialSymbolsPlayArrowRounded from "~icons/material-symbols/play-arrow-rounded";
+import IconMaterialSymbolsPauseRounded from "~icons/material-symbols/pause-rounded";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsCloseRounded from "~icons/material-symbols/close-rounded";
+import IconMaterialSymbolsUndoRounded from "~icons/material-symbols/undo-rounded";
+import IconMaterialSymbolsDeleteRounded from "~icons/material-symbols/delete-rounded";
+import IconMaterialSymbolsWarningRounded from "~icons/material-symbols/warning-rounded";
+import IconMaterialSymbolsFolderOpenRounded from "~icons/material-symbols/folder-open-rounded";
 
 const props = defineProps<{
   /** 当前 tab 已过滤好的下载任务 */
@@ -175,23 +175,26 @@ defineExpose({ playAll });
               >
                 {{ index + 1 }}
               </span>
-              <IconLucideMusic
+              <IconMaterialSymbolsMusicNoteRounded
                 v-else
                 class="size-5 group-hover:opacity-0 transition-opacity duration-300"
               />
               <div
                 class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300 group-hover:scale-100 scale-80 cursor-pointer"
               >
-                <IconLucidePause v-if="isPlaying(item) && status.isPlaying" class="size-5" />
-                <IconLucidePlay v-else class="size-5" />
+                <IconMaterialSymbolsPauseRounded
+                  v-if="isPlaying(item) && status.isPlaying"
+                  class="size-5"
+                />
+                <IconMaterialSymbolsPlayArrowRounded v-else class="size-5" />
               </div>
             </template>
             <template v-else>
-              <IconLucideLoaderCircle
+              <IconMaterialSymbolsProgressActivity
                 v-if="item.status === 'downloading'"
                 class="size-4 animate-spin"
               />
-              <IconLucideDownload v-else class="size-4" />
+              <IconMaterialSymbolsDownloadRounded v-else class="size-4" />
             </template>
           </div>
           <!-- 信息 -->
@@ -205,7 +208,7 @@ defineExpose({ playAll });
                 >
                   {{ item.track.title }}
                 </span>
-                <IconLucideTriangleAlert
+                <IconMaterialSymbolsWarningRounded
                   v-if="item.tagWarning"
                   class="size-3.5 shrink-0 self-center text-amber-500"
                   :title="t('download.tagWarning')"
@@ -266,7 +269,7 @@ defineExpose({ playAll });
               :title="t('download.cancel')"
               @click="downloadStore.cancel(item.taskId)"
             >
-              <template #icon><IconLucideX /></template>
+              <template #icon><IconMaterialSymbolsCloseRounded /></template>
             </SButton>
             <template v-else-if="isError(item.status)">
               <SButton
@@ -276,7 +279,7 @@ defineExpose({ playAll });
                 :title="t('download.retry')"
                 @click="retry(item)"
               >
-                <template #icon><IconLucideRotateCcw /></template>
+                <template #icon><IconMaterialSymbolsUndoRounded /></template>
               </SButton>
               <SButton
                 variant="ghost"
@@ -285,7 +288,7 @@ defineExpose({ playAll });
                 :title="t('download.remove')"
                 @click="downloadStore.remove(item.taskId)"
               >
-                <template #icon><IconLucideTrash2 /></template>
+                <template #icon><IconMaterialSymbolsDeleteRounded /></template>
               </SButton>
             </template>
             <template v-else-if="isDone(item)">
@@ -296,7 +299,7 @@ defineExpose({ playAll });
                 :title="t('download.openFolder')"
                 @click="openFolder(item)"
               >
-                <template #icon><IconLucideFolderOpen /></template>
+                <template #icon><IconMaterialSymbolsFolderOpenRounded /></template>
               </SButton>
               <SButton
                 variant="ghost"
@@ -305,7 +308,7 @@ defineExpose({ playAll });
                 :title="t('download.deleteFile')"
                 @click="confirmDelete(item)"
               >
-                <template #icon><IconLucideTrash2 /></template>
+                <template #icon><IconMaterialSymbolsDeleteRounded /></template>
               </SButton>
             </template>
           </div>

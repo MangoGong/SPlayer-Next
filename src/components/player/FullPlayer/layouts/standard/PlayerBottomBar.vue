@@ -65,14 +65,14 @@ const showComments = (): void => {
 <template>
   <div
     data-player-layout="bottom-bar"
-    class="absolute bottom-0 inset-x-0 h-20 z-10 flex items-center gap-4 px-4 transition-opacity duration-400"
+    class="absolute bottom-3 inset-x-0 h-22 z-10 flex items-center gap-4 px-5 transition-opacity duration-400"
     :class="immersive ? 'opacity-0 pointer-events-none' : 'opacity-100'"
     @mouseenter="onBarEnter"
     @mouseleave="onBarLeave"
   >
     <div class="flex-1 min-w-0 flex items-center justify-start gap-2">
       <SButton type="cover" variant="ghost" size="large" circle @click="setPlayerExpanded(false)">
-        <template #icon><IconLucideChevronDown /></template>
+        <template #icon><IconMaterialSymbolsKeyboardArrowDownRounded /></template>
       </SButton>
       <SButton
         v-if="displayTrack?.source !== 'plugin'"
@@ -98,7 +98,7 @@ const showComments = (): void => {
         :disabled="!hasTrack"
         @click="showComments"
       >
-        <template #icon><IconLucideMessageCircle /></template>
+        <template #icon><IconMaterialSymbolsChatBubbleRounded /></template>
       </SButton>
       <SButton
         v-if="displayTrack?.source === 'local' || displayTrack?.source === 'netease'"
@@ -108,7 +108,7 @@ const showComments = (): void => {
         circle
         @click="displayTrack && openPicker([displayTrack])"
       >
-        <template #icon><IconLucideListPlus /></template>
+        <template #icon><IconMaterialSymbolsPlaylistAddRounded /></template>
       </SButton>
       <SDropdownMenu
         v-if="canDownload"
@@ -120,7 +120,7 @@ const showComments = (): void => {
       >
         <template #trigger>
           <SButton type="cover" variant="ghost" size="large" circle>
-            <template #icon><IconLucideDownload /></template>
+            <template #icon><IconMaterialSymbolsDownloadRounded /></template>
           </SButton>
         </template>
       </SDropdownMenu>
@@ -140,9 +140,9 @@ const showComments = (): void => {
           "
         >
           <template #icon>
-            <IconLucideHeartOff v-if="fmMode" />
+            <IconMaterialSymbolsHeartBrokenRounded v-if="fmMode" />
             <IconSpHeartMode v-else-if="heartMode" />
-            <IconLucideShuffle v-else-if="shuffleMode === 'on'" />
+            <IconMaterialSymbolsShuffleRounded v-else-if="shuffleMode === 'on'" />
             <IconSpPlayOrder v-else />
           </template>
         </SButton>
@@ -153,21 +153,21 @@ const showComments = (): void => {
           :disabled="!hasTrack || fmMode"
           @click="player.prevTrack()"
         >
-          <template #icon><IconLucideSkipBack /></template>
+          <template #icon><IconMaterialSymbolsSkipPreviousRounded /></template>
         </SButton>
         <SButton
           type="cover"
           variant="secondary"
-          size="large"
-          circle
+          :class="['w-12 h-12 !p-0', isPlaying ? '!rounded-[15px]' : '!rounded-[24px]']"
+          :icon-size="24"
           :loading="isLoading"
           :disabled="!hasTrack && !isLoading"
           @click="player.togglePlay()"
         >
           <template #icon>
             <SIconSwap :active="isPlaying">
-              <template #on><IconLucidePause /></template>
-              <template #off><IconLucidePlay /></template>
+              <template #on><IconMaterialSymbolsPauseRounded /></template>
+              <template #off><IconMaterialSymbolsPlayArrowRounded /></template>
             </SIconSwap>
           </template>
         </SButton>
@@ -178,7 +178,7 @@ const showComments = (): void => {
           :disabled="!hasTrack"
           @click="player.nextTrack()"
         >
-          <template #icon><IconLucideSkipForward /></template>
+          <template #icon><IconMaterialSymbolsSkipNextRounded /></template>
         </SButton>
         <SButton
           type="cover"
@@ -189,9 +189,9 @@ const showComments = (): void => {
           @click="player.cycleRepeatMode()"
         >
           <template #icon>
-            <IconLucideInfinity v-if="fmMode" />
-            <IconLucideRepeat1 v-else-if="repeatMode === 'one'" />
-            <IconLucideRepeat v-else />
+            <IconMaterialSymbolsAllInclusiveRounded v-if="fmMode" />
+            <IconMaterialSymbolsRepeatOneRounded v-else-if="repeatMode === 'one'" />
+            <IconMaterialSymbolsRepeatRounded v-else />
           </template>
         </SButton>
       </div>

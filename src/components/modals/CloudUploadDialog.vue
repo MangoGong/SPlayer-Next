@@ -24,7 +24,7 @@ const store = useCloudUploadStore();
       <div class="flex items-center justify-between gap-2">
         <SButton type="primary" variant="secondary" round @click="store.pickAndEnqueue()">
           <template #icon>
-            <IconLucideFilePlus2 />
+            <IconMaterialSymbolsNoteAddRounded />
           </template>
           {{ t("cloud.upload.selectFile") }}
         </SButton>
@@ -35,7 +35,7 @@ const store = useCloudUploadStore();
           @click="store.clearFinished()"
         >
           <template #icon>
-            <IconLucideTrash2 />
+            <IconMaterialSymbolsDeleteRounded />
           </template>
           {{ t("cloud.upload.clearFinished") }}
         </SButton>
@@ -46,7 +46,7 @@ const store = useCloudUploadStore();
         v-if="store.items.length === 0"
         class="flex flex-col items-center gap-3 py-12 text-center text-sm text-on-surface-variant/50"
       >
-        <IconLucideCloudUpload class="size-9 opacity-30" />
+        <IconMaterialSymbolsCloudUploadRounded class="size-9 opacity-30" />
         {{ t("cloud.upload.emptyHint") }}
       </div>
 
@@ -59,17 +59,23 @@ const store = useCloudUploadStore();
         >
           <!-- 状态图标 -->
           <div class="flex w-7 shrink-0 items-center justify-center text-on-surface-variant">
-            <IconLucideLoaderCircle
+            <IconMaterialSymbolsProgressActivity
               v-if="item.status === 'reading' || item.status === 'uploading'"
               class="size-4 animate-spin"
             />
-            <IconLucideZap v-else-if="item.status === 'instant'" class="size-4 text-primary" />
-            <IconLucideCheck v-else-if="item.status === 'success'" class="size-4 text-primary" />
-            <IconLucideTriangleAlert
+            <IconMaterialSymbolsBoltRounded
+              v-else-if="item.status === 'instant'"
+              class="size-4 text-primary"
+            />
+            <IconMaterialSymbolsCheckRounded
+              v-else-if="item.status === 'success'"
+              class="size-4 text-primary"
+            />
+            <IconMaterialSymbolsWarningRounded
               v-else-if="item.status === 'error'"
               class="size-4 text-amber-500"
             />
-            <IconLucideMusic v-else class="size-4 opacity-60" />
+            <IconMaterialSymbolsMusicNoteRounded v-else class="size-4 opacity-60" />
           </div>
 
           <!-- 信息 + 进度 -->
@@ -116,7 +122,7 @@ const store = useCloudUploadStore();
               @click="store.retry(item.id)"
             >
               <template #icon>
-                <IconLucideRotateCcw />
+                <IconMaterialSymbolsUndoRounded />
               </template>
             </SButton>
             <SButton
@@ -128,7 +134,7 @@ const store = useCloudUploadStore();
               @click="store.remove(item.id)"
             >
               <template #icon>
-                <IconLucideX />
+                <IconMaterialSymbolsCloseRounded />
               </template>
             </SButton>
           </div>

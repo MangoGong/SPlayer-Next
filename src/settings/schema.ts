@@ -15,7 +15,7 @@ import pluginsCategory from "./categories/plugins";
 import otherCategory from "./categories/other";
 import { updateSection } from "./sections/update";
 import AboutSettings from "@/components/settings/custom/AboutSettings.vue";
-import IconLucideInfo from "~icons/lucide/info";
+import IconMaterialSymbolsInfoRounded from "~icons/material-symbols/info-rounded";
 
 export const settingsSchema: SettingCategory[] = [
   generalCategory,
@@ -32,5 +32,10 @@ export const settingsSchema: SettingCategory[] = [
   localCacheCategory,
   pluginsCategory,
   otherCategory,
-  { id: "about", icon: IconLucideInfo, component: AboutSettings, sections: [updateSection] },
+  {
+    id: "about",
+    icon: IconMaterialSymbolsInfoRounded,
+    component: AboutSettings,
+    sections: [updateSection],
+  },
 ];

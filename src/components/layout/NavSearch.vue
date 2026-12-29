@@ -5,9 +5,9 @@ import { parseMusicLink } from "@/utils/link";
 import { dialog } from "@/composables/useDialog";
 import { useSearchCommands, type SearchCommandSection } from "@/composables/useSearchCommands";
 import { useSearchResults } from "@/composables/useSearchResults";
-import IconLucideZap from "~icons/lucide/zap";
-import IconLucideCommand from "~icons/lucide/command";
-import IconLucideSearch from "~icons/lucide/search";
+import IconMaterialSymbolsBoltRounded from "~icons/material-symbols/bolt-rounded";
+import IconMaterialSymbolsKeyboardCommandKeyRounded from "~icons/material-symbols/keyboard-command-key-rounded";
+import IconMaterialSymbolsSearchRounded from "~icons/material-symbols/search-rounded";
 
 const { t } = useI18n();
 const router = useRouter();
@@ -81,7 +81,7 @@ const quickSection = computed<SearchCommandSection>(() => {
   const link = parsedLink.value;
   return {
     kind: "quick",
-    icon: IconLucideZap,
+    icon: IconMaterialSymbolsBoltRounded,
     label: t("nav.searchSection.quick"),
     items: [
       ...(link
@@ -116,12 +116,12 @@ const placeholder = computed(() => {
   if (isCommand.value) {
     if (commandSections.value.length > 0) return null;
     return {
-      icon: IconLucideCommand,
+      icon: IconMaterialSymbolsKeyboardCommandKeyRounded,
       text: commandKeyword.value ? t("common.noData") : t("nav.searchCommandTip"),
     };
   }
   if (trimmedQuery.value || playedSections.value.length > 0) return null;
-  return { icon: IconLucideSearch, text: t("nav.searchCommandHint") };
+  return { icon: IconMaterialSymbolsSearchRounded, text: t("nav.searchCommandHint") };
 });
 
 /** 底部按键提示 */
@@ -233,7 +233,7 @@ watch(dialogOpen, (open) => {
       @contextmenu.prevent="dialogOpen = true"
       @mousedown.prevent
     >
-      <IconLucideSearch class="size-4 text-on-surface-variant/50 shrink-0" />
+      <IconMaterialSymbolsSearchRounded class="size-4 text-on-surface-variant/50 shrink-0" />
       <span class="flex-1 min-w-0 truncate text-base text-on-surface-variant/40 lt-md:hidden">
         {{ t("nav.searchPlaceholder") }}
       </span>
@@ -246,7 +246,7 @@ watch(dialogOpen, (open) => {
       :icon-size="20"
       @click="recognitionOpen = true"
     >
-      <template #icon><IconLucideAudioWaveform /></template>
+      <template #icon><IconMaterialSymbolsGraphicEqRounded /></template>
     </SButton>
   </div>
   <!-- 听歌识曲 -->
@@ -279,11 +279,11 @@ watch(dialogOpen, (open) => {
           <div v-if="!trimmedQuery && data.searchHistory.length > 0" class="flex flex-col gap-2">
             <div class="px-2 flex items-center justify-between">
               <div class="flex items-center gap-1.5 text-sm font-medium text-primary">
-                <IconLucideHistory class="size-4" />
+                <IconMaterialSymbolsHistoryRounded class="size-4" />
                 <span>{{ t("nav.searchSection.history") }}</span>
               </div>
               <SButton variant="ghost" size="tiny" circle @click="onClearHistory">
-                <template #icon><IconLucideTrash2 /></template>
+                <template #icon><IconMaterialSymbolsDeleteRounded /></template>
               </SButton>
             </div>
             <div class="flex flex-wrap gap-1.5">
@@ -336,7 +336,7 @@ watch(dialogOpen, (open) => {
               <STag v-if="entry.shortcut" size="small" type="default" class="shrink-0">
                 {{ entry.shortcut }}
               </STag>
-              <IconLucideArrowRight
+              <IconMaterialSymbolsArrowForwardRounded
                 v-if="entry.arrow"
                 class="size-4 shrink-0 text-on-surface-variant"
               />

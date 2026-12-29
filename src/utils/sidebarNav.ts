@@ -1,17 +1,17 @@
 import type { Component } from "vue";
 import type { SystemConfig } from "@shared/types/settings";
-import IconLucideHome from "~icons/lucide/home";
-import IconLucideMusic from "~icons/lucide/music";
-import IconLucideUser from "~icons/lucide/user";
-import IconLucideDisc3 from "~icons/lucide/disc-3";
-import IconLucideFolder from "~icons/lucide/folder";
-import IconLucideChartPie from "~icons/lucide/chart-pie";
-import IconLucideLibrary from "~icons/lucide/library";
+import IconMaterialSymbolsHomeRounded from "~icons/material-symbols/home-rounded";
+import IconMaterialSymbolsMusicNoteRounded from "~icons/material-symbols/music-note-rounded";
+import IconMaterialSymbolsPersonRounded from "~icons/material-symbols/person-rounded";
+import IconMaterialSymbolsAlbumRounded from "~icons/material-symbols/album-rounded";
+import IconMaterialSymbolsFolderRounded from "~icons/material-symbols/folder-rounded";
+import IconMaterialSymbolsPieChartRounded from "~icons/material-symbols/pie-chart-rounded";
+import IconMaterialSymbolsLibraryMusicRounded from "~icons/material-symbols/library-music-rounded";
 import IconMaterialSymbolsFavoriteOutline from "~icons/material-symbols/favorite-outline-rounded";
-import IconLucideStar from "~icons/lucide/star";
-import IconLucideHistory from "~icons/lucide/history";
-import IconLucideDownload from "~icons/lucide/download";
-import IconLucideCloud from "~icons/lucide/cloud";
+import IconMaterialSymbolsStarRounded from "~icons/material-symbols/star-rounded";
+import IconMaterialSymbolsHistoryRounded from "~icons/material-symbols/history-rounded";
+import IconMaterialSymbolsDownloadRounded from "~icons/material-symbols/download-rounded";
+import IconMaterialSymbolsCloudRounded from "~icons/material-symbols/cloud-rounded";
 
 /** 侧边栏固定导航项元数据 */
 export interface SidebarNavEntry {
@@ -27,18 +27,28 @@ export interface SidebarNavEntry {
 }
 
 const SIDEBAR_NAV_ENTRIES: SidebarNavEntry[] = [
-  { key: "/", labelKey: "nav.home", icon: IconLucideHome, pinned: true },
-  { key: "/library", labelKey: "nav.library", icon: IconLucideMusic },
-  { key: "/artists/local", labelKey: "artist.label", icon: IconLucideUser },
-  { key: "/albums/local", labelKey: "album.label", icon: IconLucideDisc3 },
-  { key: "/folders", labelKey: "folder.label", icon: IconLucideFolder },
-  { key: "/stats", labelKey: "stats.label", icon: IconLucideChartPie },
+  { key: "/", labelKey: "nav.home", icon: IconMaterialSymbolsHomeRounded, pinned: true },
+  { key: "/library", labelKey: "nav.library", icon: IconMaterialSymbolsMusicNoteRounded },
+  { key: "/artists/local", labelKey: "artist.label", icon: IconMaterialSymbolsPersonRounded },
+  { key: "/albums/local", labelKey: "album.label", icon: IconMaterialSymbolsAlbumRounded },
+  { key: "/folders", labelKey: "folder.label", icon: IconMaterialSymbolsFolderRounded },
+  { key: "/stats", labelKey: "stats.label", icon: IconMaterialSymbolsPieChartRounded },
   { key: "/liked", labelKey: "nav.liked", icon: IconMaterialSymbolsFavoriteOutline },
-  { key: "/favorites", labelKey: "nav.favorites", icon: IconLucideStar },
-  { key: "/cloud", labelKey: "nav.cloud", icon: IconLucideCloud },
-  { key: "/download", labelKey: "nav.download", icon: IconLucideDownload, feature: "download" },
-  { key: "/streaming", labelKey: "nav.streaming", icon: IconLucideLibrary, feature: "streaming" },
-  { key: "/history", labelKey: "nav.history", icon: IconLucideHistory },
+  { key: "/favorites", labelKey: "nav.favorites", icon: IconMaterialSymbolsStarRounded },
+  { key: "/cloud", labelKey: "nav.cloud", icon: IconMaterialSymbolsCloudRounded },
+  {
+    key: "/download",
+    labelKey: "nav.download",
+    icon: IconMaterialSymbolsDownloadRounded,
+    feature: "download",
+  },
+  {
+    key: "/streaming",
+    labelKey: "nav.streaming",
+    icon: IconMaterialSymbolsLibraryMusicRounded,
+    feature: "streaming",
+  },
+  { key: "/history", labelKey: "nav.history", icon: IconMaterialSymbolsHistoryRounded },
 ];
 
 /** key → 导航项元数据 */

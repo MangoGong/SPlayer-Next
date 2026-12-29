@@ -44,7 +44,7 @@ const onBeforeLeave = (el: Element): void => {
         <div
           v-for="item in toasts"
           :key="item.id"
-          class="motion-enter pointer-events-auto border border-solid border-outline-variant/30 rounded-lg px-3.5 py-2.5 flex items-center gap-2.5 text-sm bg-surface-bright text-on-surface shadow-lg whitespace-nowrap will-change-transform"
+          class="motion-enter pointer-events-auto border border-solid border-outline-variant/25 rounded-full px-4.5 py-2.5 flex items-center gap-2.5 text-sm font-medium bg-surface-container-highest text-on-surface shadow-md3-2 whitespace-nowrap will-change-transform"
         >
           <!-- 图标 -->
           <template v-if="item.icon !== false">
@@ -89,7 +89,7 @@ const onBeforeLeave = (el: Element): void => {
             class="shrink-0 p-0 border-none bg-transparent opacity-40 hover:opacity-100 cursor-pointer text-current leading-0 transition-opacity duration-200"
             @click="remove(item.id)"
           >
-            <IconLucideX class="size-3.5" />
+            <IconMaterialSymbolsCloseRounded class="size-4" />
           </button>
         </div>
       </TransitionGroup>

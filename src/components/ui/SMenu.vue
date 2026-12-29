@@ -111,12 +111,14 @@ const handleSelect = (item: SMenuItem) => {
         <div
           :ref="(el) => setItemEl(item.key, el)"
           :data-menu-key="item.key"
-          class="relative flex items-center rounded-lg cursor-pointer select-none overflow-hidden whitespace-nowrap transition-[background-color,color,height,padding] duration-250"
+          class="md-menu-item relative flex items-center cursor-pointer select-none overflow-hidden whitespace-nowrap active:scale-[0.98]"
           :class="[
-            item.showCover ? sizeClass.coverItem : sizeClass.item,
+            item.showCover
+              ? [sizeClass.coverItem, 'rounded-2xl']
+              : [sizeClass.item, 'rounded-full'],
             modelValue === item.key
-              ? 'bg-primary/10 text-primary'
-              : 'text-on-surface/80 hover:bg-on-surface/5',
+              ? 'md-menu-item-active bg-secondary-container text-on-secondary-container'
+              : 'text-on-surface/80 hover:bg-on-surface/6 hover:text-on-surface',
             item.disabled ? 'opacity-40 pointer-events-none' : '',
           ]"
           @click="handleSelect(item)"
@@ -126,7 +128,7 @@ const handleSelect = (item: SMenuItem) => {
             :src="item.cover"
             :class="[
               sizeClass.cover,
-              'shrink-0 rounded-md object-cover transition-[width,height] duration-300',
+              'shrink-0 rounded-[10px] object-cover transition-[width,height] duration-300',
             ]"
           />
           <component
@@ -148,12 +150,6 @@ const handleSelect = (item: SMenuItem) => {
           >
             <component :is="item.trailing" />
           </div>
-          <Transition name="fade">
-            <span
-              v-if="modelValue === item.key"
-              class="absolute left-0 top-2 bottom-2 w-0.75 rounded-full bg-primary"
-            />
-          </Transition>
         </div>
       </STooltip>
     </template>

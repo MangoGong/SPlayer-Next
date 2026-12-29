@@ -5,6 +5,22 @@ import type {
   TaskbarLyricSettings,
 } from "./settings";
 
+/** 窗口装饰样式探测结果（供 Linux KDE / Klassy 自适应窗口按钮与毛玻璃顶栏） */
+export interface WindowDecorationStyle {
+  style: "material-you" | "breeze";
+  buttonShape: "small-circle" | "circle";
+  boldIcons: boolean;
+  enableBlur: boolean;
+}
+
+/** 本地可选可变字体数据包 */
+export interface LocalVariableFontPayload {
+  family: string;
+  weight: string;
+  unicodeRange?: string;
+  buffer: Uint8Array;
+}
+
 /** 窗口管理 API */
 export interface WindowApi {
   /** 静态启动层就绪后显示主窗口 */
@@ -60,6 +76,8 @@ export interface WindowApi {
   hide: () => void;
   /** 退出应用 */
   quit: () => void;
+  /** 探测系统窗口装饰风格（KDE / Klassy / Breeze） */
+  getDecorationStyle: () => Promise<WindowDecorationStyle>;
 }
 
 /** 桌面歌词 API */

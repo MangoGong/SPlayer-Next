@@ -83,7 +83,7 @@ const handleConfirm = () => {
             @keydown.enter="addKeyword"
           />
           <SButton type="primary" variant="secondary" :size="34" @click="addKeyword">
-            <template #icon><IconLucidePlus /></template>
+            <template #icon><IconMaterialSymbolsAddRounded /></template>
             {{ t("common.add") }}
           </SButton>
         </div>
@@ -106,7 +106,7 @@ const handleConfirm = () => {
 
     <template #footer="{ close }">
       <SButton variant="secondary" @click="clearAll">
-        <template #icon><IconLucideTrash2 /></template>
+        <template #icon><IconMaterialSymbolsDeleteRounded /></template>
         {{ t("common.clearList") }}
       </SButton>
       <div class="flex-1" />

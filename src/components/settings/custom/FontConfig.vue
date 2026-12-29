@@ -2,7 +2,7 @@
 import type { StyleValue } from "vue";
 import { useSettingsStore } from "@/stores/settings";
 import { useSystemFonts } from "@/composables/useSystemFonts";
-import IconLucideRotateCcw from "~icons/lucide/rotate-ccw";
+import IconMaterialSymbolsUndoRounded from "~icons/material-symbols/undo-rounded";
 
 defineOptions({ inheritAttrs: false });
 
@@ -236,7 +236,7 @@ const handleSave = async (): Promise<void> => {
               :title="t('settings.fontConfig.resetRow')"
               @click="handleResetField(target.key)"
             >
-              <template #icon><IconLucideRotateCcw /></template>
+              <template #icon><IconMaterialSymbolsUndoRounded /></template>
             </SButton>
           </div>
           <SCombobox

@@ -19,6 +19,7 @@ import {
   DesktopLyricApi,
   DynamicIslandApi,
   TaskbarLyricApi,
+  LocalVariableFontPayload,
 } from "@shared/types/window";
 import { HotkeyApi } from "@shared/types/hotkey";
 import { StreamingApi } from "@shared/types/streaming";
@@ -62,6 +63,7 @@ declare global {
           callback: (payload: { category?: string; highlight?: string }) => void,
         ) => () => void;
         listFonts: () => Promise<string[]>;
+        getLocalVariableFonts: () => Promise<LocalVariableFontPayload[]>;
         fetchRemoteBytes: (url: string) => Promise<IpcResponse<Buffer | null>>;
         saveFile: (
           data: ArrayBuffer,

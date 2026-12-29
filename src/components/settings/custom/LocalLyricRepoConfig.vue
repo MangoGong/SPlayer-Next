@@ -49,7 +49,7 @@ const remove = (dir: string) => {
         :key="dir"
         class="flex items-center gap-3 rounded-lg bg-on-surface/4 px-3 py-2"
       >
-        <IconLucideFolderOpen class="size-4 shrink-0 text-on-surface-variant" />
+        <IconMaterialSymbolsFolderOpenRounded class="size-4 shrink-0 text-on-surface-variant" />
         <div class="min-w-0 flex-1">
           <div class="truncate text-sm text-on-surface">{{ folderName(dir) }}</div>
           <div class="truncate text-xs text-on-surface-variant/60">{{ dir }}</div>
@@ -60,7 +60,7 @@ const remove = (dir: string) => {
           :title="t('settings.localLyricRepoDirs.clear')"
           @click="remove(dir)"
         >
-          <template #icon><IconLucideTrash /></template>
+          <template #icon><IconMaterialSymbolsDeleteRounded /></template>
         </SButton>
       </div>
 
@@ -69,7 +69,7 @@ const remove = (dir: string) => {
       </div>
 
       <SButton variant="secondary" block @click="choose">
-        <template #icon><IconLucideFolderPlus /></template>
+        <template #icon><IconMaterialSymbolsCreateNewFolderRounded /></template>
         {{ t("settings.localLyricRepoDirs.choose") }}
       </SButton>
     </div>

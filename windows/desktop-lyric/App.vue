@@ -288,30 +288,30 @@ onBeforeUnmount(() => {
       </div>
       <div class="header-section header-center">
         <button class="header-btn" @click="onHeaderAction('prev')">
-          <IconLucideSkipBack />
+          <IconMaterialSymbolsSkipPreviousRounded />
         </button>
         <button class="header-btn" @click="onHeaderAction('toggle-play')">
-          <IconLucidePause v-if="playing" />
-          <IconLucidePlay v-else />
+          <IconMaterialSymbolsPauseRounded v-if="playing" />
+          <IconMaterialSymbolsPlayArrowRounded v-else />
         </button>
         <button class="header-btn" @click="onHeaderAction('next')">
-          <IconLucideSkipForward />
+          <IconMaterialSymbolsSkipNextRounded />
         </button>
       </div>
       <div class="header-section header-right">
         <button class="header-btn" @click="onHeaderAction('open-settings')">
-          <IconLucideSettings />
+          <IconMaterialSymbolsSettingsRounded />
         </button>
         <button
           ref="lockButton"
           class="header-btn lock-btn"
           @click="onHeaderAction('toggle-locked')"
         >
-          <IconLucideUnlock v-if="config.locked" />
-          <IconLucideLock v-else />
+          <IconMaterialSymbolsLockOpenRounded v-if="config.locked" />
+          <IconMaterialSymbolsLockRounded v-else />
         </button>
         <button class="header-btn" @click="onHeaderAction('close')">
-          <IconLucideX />
+          <IconMaterialSymbolsCloseRounded />
         </button>
       </div>
     </div>

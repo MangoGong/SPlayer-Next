@@ -14,7 +14,7 @@ import {
   parseLyric,
 } from "lyric-kit";
 import { applyLyricExclude } from "@/utils/lyric/lyricStripper";
-import { applyLyricCjkTransform } from "@/utils/lyric/cjkTransform";
+import { applyLyricCjkTransform, repairJapaneseLyricKanji } from "@/utils/lyric/cjkTransform";
 
 export const useMediaStore = defineStore("media", () => {
   watchLyricPreference();
@@ -144,7 +144,11 @@ export const useMediaStore = defineStore("media", () => {
 
   // 从原文重新解析，关闭自动生成后不会残留估算时间戳
   watch(
-    () => [useSettingsStore().lyric.cjkTransform, useSettingsStore().lyric.autoGenerateWordByWord],
+    () => [
+      useSettingsStore().lyric.cjkTransform,
+      useSettingsStore().lyric.repairJapaneseKanji,
+      useSettingsStore().lyric.autoGenerateWordByWord,
+    ],
     () => {
       if (activeLyric.value && lyricContent.value) {
         setLyric(activeLyric.value, lyricContent.value);
@@ -228,14 +232,25 @@ export const useMediaStore = defineStore("media", () => {
     lyricLoading.value = false;
     syncToMain();
 
-    // 应用 OpenCC 简繁转换
+    // 应用日文歌词简体汉字修复与 OpenCC 简繁转换
+    const shouldRepairJp = settings.lyric.repairJapaneseKanji;
     const cjkMode = settings.lyric.cjkTransform;
-    if (hasContent && cjkMode && cjkMode !== "none") {
-      applyLyricCjkTransform(nextLines, cjkMode).then((transformed) => {
-        if (token !== transformToken) return;
-        parsedLyric.value = transformed;
-        syncToMain();
-      });
+    if (hasContent && (shouldRepairJp || (cjkMode && cjkMode !== "none"))) {
+      (async () => {
+        let transformed = nextLines;
+        if (shouldRepairJp) {
+          transformed = await repairJapaneseLyricKanji(transformed);
+          if (token !== transformToken) return;
+        }
+        if (cjkMode && cjkMode !== "none") {
+          transformed = await applyLyricCjkTransform(transformed, cjkMode);
+          if (token !== transformToken) return;
+        }
+        if (transformed !== nextLines) {
+          parsedLyric.value = transformed;
+          syncToMain();
+        }
+      })();
     }
   };
 

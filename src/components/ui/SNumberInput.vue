@@ -129,15 +129,15 @@ const commitAfterStep = (): void => {
       round ? 'rounded-full' : 'rounded-lg',
       status === 'error'
         ? isFocused
-          ? 'bg-on-surface/8 border-red-500 ring-2 ring-red-500/20'
-          : 'bg-on-surface/3 border-red-500/60 hover:bg-on-surface/10'
+          ? 'bg-surface-container-highest border-error ring-2 ring-error/20'
+          : 'bg-surface-container-high border-error/60 hover:bg-surface-container-highest'
         : cover
           ? isFocused
             ? 'bg-cover/15 border-cover/60 ring-2 ring-cover/20'
             : 'bg-cover/8 border-cover/30 hover:bg-cover/15 hover:border-cover/45'
           : isFocused
-            ? 'bg-on-surface/8 border-primary ring-2 ring-primary/20'
-            : 'bg-on-surface/3 border-on-surface/15 hover:bg-on-surface/10 hover:border-on-surface/25',
+            ? 'bg-surface-container-highest border-primary ring-2 ring-primary/20'
+            : 'bg-surface-container-high border-outline-variant/25 hover:bg-surface-container-highest hover:border-outline/40',
       disabled ? 'opacity-50 cursor-not-allowed' : '',
     ]"
     @update:model-value="onUpdate"
@@ -152,7 +152,7 @@ const commitAfterStep = (): void => {
       ]"
       @click="commitAfterStep"
     >
-      <IconLucideMinus class="size-3.5" />
+      <IconMaterialSymbolsRemoveRounded class="size-4" />
     </NumberFieldDecrement>
     <slot name="prefix" />
     <!-- 中：输入 -->
@@ -191,7 +191,7 @@ const commitAfterStep = (): void => {
       ]"
       @click="commitAfterStep"
     >
-      <IconLucidePlus class="size-3.5" />
+      <IconMaterialSymbolsAddRounded class="size-4" />
     </NumberFieldIncrement>
   </NumberFieldRoot>
 </template>

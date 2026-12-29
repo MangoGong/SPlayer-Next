@@ -7,11 +7,11 @@ import { useUserStore } from "@/stores/user";
 import SongList from "@/components/list/SongList.vue";
 import { formatFileSize } from "@/utils/format";
 import * as player from "@/core/player";
-import IconLucideRefreshCw from "~icons/lucide/refresh-cw";
-import IconLucideListChecks from "~icons/lucide/list-checks";
-import IconLucideCloud from "~icons/lucide/cloud";
-import IconLucideHardDrive from "~icons/lucide/hard-drive";
-import IconLucideCloudUpload from "~icons/lucide/cloud-upload";
+import IconMaterialSymbolsRefreshRounded from "~icons/material-symbols/refresh-rounded";
+import IconMaterialSymbolsChecklistRounded from "~icons/material-symbols/checklist-rounded";
+import IconMaterialSymbolsCloudRounded from "~icons/material-symbols/cloud-rounded";
+import IconMaterialSymbolsHardDriveRounded from "~icons/material-symbols/hard-drive-rounded";
+import IconMaterialSymbolsCloudUploadRounded from "~icons/material-symbols/cloud-upload-rounded";
 
 const { t } = useI18n();
 const user = useUserStore();
@@ -49,8 +49,16 @@ const handlePlayAll = (): void => {
 const songListRef = shallowRef<InstanceType<typeof SongList> | null>(null);
 
 const moreMenuItems = computed<DropdownMenuItem[]>(() => [
-  { key: "refresh", label: t("common.refreshCache"), icon: markRaw(IconLucideRefreshCw) },
-  { key: "batch", label: t("songList.batch.manage"), icon: markRaw(IconLucideListChecks) },
+  {
+    key: "refresh",
+    label: t("common.refreshCache"),
+    icon: markRaw(IconMaterialSymbolsRefreshRounded),
+  },
+  {
+    key: "batch",
+    label: t("songList.batch.manage"),
+    icon: markRaw(IconMaterialSymbolsChecklistRounded),
+  },
 ]);
 
 const handleMoreMenu = (key: string): void => {
@@ -81,11 +89,11 @@ watch(
             class="flex items-center gap-4 text-sm text-on-surface-variant/50 truncate"
           >
             <span class="flex items-center gap-1">
-              <IconLucideCloud class="size-3.5" />
+              <IconMaterialSymbolsCloudRounded class="size-3.5" />
               {{ t("common.totalSongs", { count: trackCount }) }}
             </span>
             <span v-if="usageText" class="flex items-center gap-2 min-w-0">
-              <IconLucideHardDrive class="size-3.5 shrink-0" />
+              <IconMaterialSymbolsHardDriveRounded class="size-3.5 shrink-0" />
               <span
                 class="relative h-1.5 w-20 rounded-full bg-on-surface/10 overflow-hidden shrink-0"
               >
@@ -109,7 +117,7 @@ watch(
             @click="handlePlayAll"
           >
             <template #icon>
-              <IconLucidePlay />
+              <IconMaterialSymbolsPlayArrowRounded />
             </template>
             {{ t("common.playAll") }}
           </SButton>
@@ -120,7 +128,7 @@ watch(
             @click="uploadDialogOpen = true"
           >
             <template #icon>
-              <IconLucideCloudUpload />
+              <IconMaterialSymbolsCloudUploadRounded />
             </template>
             {{ t("cloud.upload.button") }}
           </SButton>
@@ -128,7 +136,7 @@ watch(
             <template #trigger>
               <SButton variant="secondary" circle :disabled="!user.isLoggedIn">
                 <template #icon>
-                  <IconLucideEllipsis />
+                  <IconMaterialSymbolsMoreHorizRounded />
                 </template>
               </SButton>
             </template>
@@ -143,7 +151,7 @@ watch(
           data-search-input
         >
           <template #prefix>
-            <IconLucideSearch class="size-4 text-on-surface-variant/40 shrink-0" />
+            <IconMaterialSymbolsSearchRounded class="size-4 text-on-surface-variant/40 shrink-0" />
           </template>
         </SInput>
       </div>
@@ -153,7 +161,7 @@ watch(
       <!-- 未登录 -->
       <div v-if="!user.isLoggedIn" key="login" class="flex-1 flex items-center justify-center">
         <div class="text-center text-on-surface-variant/50">
-          <IconLucideCloud class="size-12 mx-auto mb-3 opacity-30" />
+          <IconMaterialSymbolsCloudRounded class="size-12 mx-auto mb-3 opacity-30" />
           <div class="text-sm">{{ t("cloud.needLogin") }}</div>
         </div>
       </div>
@@ -184,7 +192,7 @@ watch(
       <!-- 空 -->
       <div v-else key="empty" class="flex-1 flex items-center justify-center">
         <div class="text-center text-on-surface-variant/50">
-          <IconLucideCloud class="size-12 mx-auto mb-3 opacity-30" />
+          <IconMaterialSymbolsCloudRounded class="size-12 mx-auto mb-3 opacity-30" />
           <div class="text-sm">{{ t("cloud.empty") }}</div>
         </div>
       </div>

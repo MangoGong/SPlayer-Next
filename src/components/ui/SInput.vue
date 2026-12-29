@@ -124,18 +124,18 @@ const handleEscape = (event: KeyboardEvent): void => {
 
 <template>
   <div
-    class="text-on-surface border border-solid transition-[border-color,box-shadow,background-color,width,opacity] duration-250"
+    class="text-on-surface border border-solid transition-[border-color,box-shadow,background-color,width,opacity] duration-220 ease-md-effects"
     :class="[
       isTextarea ? 'relative block' : 'flex items-center gap-2',
       sizeClasses,
-      round ? 'rounded-full' : 'rounded-lg',
+      round ? 'rounded-full' : 'rounded-xl',
       isFocused
         ? status === 'error'
-          ? 'bg-on-surface/8 border-red-500 ring-2 ring-red-500/20'
-          : 'bg-on-surface/8 border-primary ring-2 ring-primary/20'
+          ? 'bg-surface-container-highest border-error ring-2 ring-error/20'
+          : 'bg-surface-container-highest border-primary ring-2 ring-primary/20'
         : status === 'error'
-          ? 'bg-on-surface/3 border-red-500/60 hover:bg-on-surface/10'
-          : 'bg-on-surface/3 border-on-surface/15 hover:bg-on-surface/10 hover:border-on-surface/25',
+          ? 'bg-surface-container-high border-error/60 hover:bg-surface-container-highest'
+          : 'bg-surface-container-high border-outline-variant/25 hover:bg-surface-container-highest hover:border-outline/40',
       disabled ? 'opacity-50 cursor-not-allowed' : '',
     ]"
   >
@@ -159,9 +159,9 @@ const handleEscape = (event: KeyboardEvent): void => {
       />
       <!-- 清空按钮（textarea 模式右上角浮动） -->
       <Transition name="fade">
-        <IconLucideX
+        <IconMaterialSymbolsCloseRounded
           v-if="showClear"
-          class="absolute top-2 right-2 size-3.5 text-on-surface-variant/50 cursor-pointer transition-colors duration-200 hover:text-on-surface"
+          class="absolute top-2 right-2 size-4 text-on-surface-variant/60 cursor-pointer transition-colors duration-200 hover:text-on-surface"
           @mousedown.prevent.stop="handleClear"
         />
       </Transition>
@@ -191,9 +191,9 @@ const handleEscape = (event: KeyboardEvent): void => {
 
       <!-- 清空按钮：mousedown.prevent 保留输入焦点，避免触发 blur 让 focus-within 宽度回缩导致点击错位 -->
       <Transition name="fade">
-        <IconLucideX
+        <IconMaterialSymbolsCloseRounded
           v-if="showClear"
-          class="size-3.5 text-on-surface-variant/50 shrink-0 cursor-pointer transition-colors duration-200 hover:text-on-surface"
+          class="size-4 text-on-surface-variant/60 shrink-0 cursor-pointer transition-colors duration-200 hover:text-on-surface"
           @mousedown.prevent.stop="handleClear"
         />
       </Transition>

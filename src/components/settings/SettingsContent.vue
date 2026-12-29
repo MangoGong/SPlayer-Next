@@ -72,8 +72,8 @@ onMounted(() => {
 <template>
   <div class="flex h-full overflow-hidden">
     <!-- 左侧 -->
-    <div class="w-70 shrink-0 flex flex-col bg-surface-panel p-5">
-      <h2 class="text-2xl font-bold mb-1 px-1">{{ t("settings.title") }}</h2>
+    <div class="w-70 shrink-0 flex flex-col bg-surface-container-low p-5">
+      <h2 class="text-2xl font-extrabold tracking-tight mb-1 px-1">{{ t("settings.title") }}</h2>
       <p class="text-sm text-on-surface-variant/80 mb-5 px-1">{{ t("settings.subtitle") }}</p>
 
       <!-- 搜索 -->
@@ -100,7 +100,7 @@ onMounted(() => {
       <!-- 底部 -->
       <div class="shrink-0 mt-auto pt-4 px-1 flex items-center gap-1">
         <SButton variant="text" size="tiny" @click="openExternal(REPO_URL)">
-          <template #icon><IconLucideGithub /></template>
+          <template #icon><IconMaterialSymbolsCodeRounded /></template>
           {{ REPO_NAME }}
         </SButton>
         <STag size="tiny">v{{ APP_VERSION }}</STag>

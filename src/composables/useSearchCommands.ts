@@ -8,9 +8,9 @@ import { dispatch } from "@/core/hotkey/registry";
 import { useHotkeyStore } from "@/stores/hotkey";
 import { formatAccelerator } from "@shared/utils/accelerator";
 import { isMac } from "@/utils/config";
-import IconLucideSettings from "~icons/lucide/settings";
-import IconLucideCompass from "~icons/lucide/compass";
-import IconLucideCommand from "~icons/lucide/command";
+import IconMaterialSymbolsSettingsRounded from "~icons/material-symbols/settings-rounded";
+import IconMaterialSymbolsExploreRounded from "~icons/material-symbols/explore-rounded";
+import IconMaterialSymbolsKeyboardCommandKeyRounded from "~icons/material-symbols/keyboard-command-key-rounded";
 
 type SearchSettingsFn = typeof import("@/settings/searchSettings").searchSettings;
 
@@ -132,19 +132,19 @@ export const useSearchCommands = (
     return [
       {
         kind: "settings",
-        icon: IconLucideSettings,
+        icon: IconMaterialSymbolsSettingsRounded,
         label: t("settings.title"),
         items: settingItems,
       },
       {
         kind: "pages",
-        icon: IconLucideCompass,
+        icon: IconMaterialSymbolsExploreRounded,
         label: t("nav.searchSection.pages"),
         items: pageItems,
       },
       {
         kind: "actions",
-        icon: IconLucideCommand,
+        icon: IconMaterialSymbolsKeyboardCommandKeyRounded,
         label: t("nav.searchSection.actions"),
         items: actionItems,
       },

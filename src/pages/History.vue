@@ -6,7 +6,7 @@ import type { DropdownMenuItem } from "@/components/ui/SDropdownMenu.vue";
 import { useHistoryStore } from "@/stores/history";
 import SongList from "@/components/list/SongList.vue";
 import * as player from "@/core/player";
-import IconLucideTrash2 from "~icons/lucide/trash-2";
+import IconMaterialSymbolsDeleteRounded from "~icons/material-symbols/delete-rounded";
 
 const { t } = useI18n();
 const history = useHistoryStore();
@@ -31,7 +31,7 @@ const moreMenuItems = computed<DropdownMenuItem[]>(() => [
   {
     key: "clear",
     label: t("history.clear"),
-    icon: markRaw(IconLucideTrash2),
+    icon: markRaw(IconMaterialSymbolsDeleteRounded),
   },
 ]);
 
@@ -60,7 +60,7 @@ onMounted(() => {
             v-if="history.tracks.length > 0"
             class="text-sm text-on-surface-variant/50 flex items-center gap-1"
           >
-            <IconLucideMusic class="size-3.5" />
+            <IconMaterialSymbolsMusicNoteRounded class="size-3.5" />
             {{ t("common.totalSongs", { count: history.tracks.length }) }}
           </span>
         </div>
@@ -75,7 +75,7 @@ onMounted(() => {
             @click="handlePlayAll"
           >
             <template #icon>
-              <IconLucidePlay />
+              <IconMaterialSymbolsPlayArrowRounded />
             </template>
             {{ t("common.playAll") }}
           </SButton>
@@ -83,7 +83,7 @@ onMounted(() => {
             <template #trigger>
               <SButton variant="secondary" circle :disabled="history.tracks.length === 0">
                 <template #icon>
-                  <IconLucideEllipsis />
+                  <IconMaterialSymbolsMoreHorizRounded />
                 </template>
               </SButton>
             </template>
@@ -99,7 +99,9 @@ onMounted(() => {
             data-search-input
           >
             <template #prefix>
-              <IconLucideSearch class="size-4 text-on-surface-variant/40 shrink-0" />
+              <IconMaterialSymbolsSearchRounded
+                class="size-4 text-on-surface-variant/40 shrink-0"
+              />
             </template>
           </SInput>
         </div>
@@ -119,7 +121,7 @@ onMounted(() => {
       </div>
       <div v-else key="empty" class="flex-1 flex items-center justify-center">
         <div class="text-center text-on-surface-variant/50">
-          <IconLucideHistory class="size-12 mx-auto mb-3 opacity-30" />
+          <IconMaterialSymbolsHistoryRounded class="size-12 mx-auto mb-3 opacity-30" />
           <div class="text-sm">{{ t("history.empty") }}</div>
         </div>
       </div>

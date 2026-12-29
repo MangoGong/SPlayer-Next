@@ -4,11 +4,11 @@ import { useThemeStore } from "@/stores/theme";
 import FontConfig from "@/components/settings/custom/FontConfig.vue";
 import BackgroundImagePicker from "@/components/settings/custom/BackgroundImagePicker.vue";
 import SidebarCustomizeConfig from "@/components/settings/custom/SidebarCustomizeConfig.vue";
-import IconLucidePalette from "~icons/lucide/palette";
+import IconMaterialSymbolsPaletteRounded from "~icons/material-symbols/palette-rounded";
 
 const appearanceCategory: SettingCategory = {
   id: "appearance",
-  icon: IconLucidePalette,
+  icon: IconMaterialSymbolsPaletteRounded,
   sections: [
     {
       id: "theme",
@@ -49,6 +49,19 @@ const appearanceCategory: SettingCategory = {
               colorFormat: "hex",
             },
           ],
+        },
+        {
+          key: "colorScheme",
+          type: "select",
+          binding: { store: "theme", path: "colorScheme" },
+          options: [
+            { value: "tonalSpot", labelKey: "settings.colorScheme.tonalSpot" },
+            { value: "expressive", labelKey: "settings.colorScheme.expressive" },
+            { value: "fidelity", labelKey: "settings.colorScheme.fidelity" },
+            { value: "vibrant", labelKey: "settings.colorScheme.vibrant" },
+          ],
+          defaultValue: "tonalSpot",
+          disabled: () => useThemeStore().source === "solid",
         },
         {
           key: "globalTint",
@@ -136,7 +149,7 @@ const appearanceCategory: SettingCategory = {
             { value: "sidebar-full", labelKey: "settings.layoutMode.sidebarFull" },
             { value: "floating", labelKey: "settings.layoutMode.floating" },
           ],
-          defaultValue: "default",
+          defaultValue: "floating",
         },
         {
           key: "songListStyle",
@@ -158,7 +171,7 @@ const appearanceCategory: SettingCategory = {
           key: "sidebarPlaylistCover",
           type: "switch",
           binding: { store: "settings", path: "appearance.sidebarPlaylistCover" },
-          defaultValue: false,
+          defaultValue: true,
         },
         {
           key: "sidebarCustomize",

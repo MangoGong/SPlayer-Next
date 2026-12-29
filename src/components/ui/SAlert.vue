@@ -92,11 +92,11 @@ const outlineBorderClass = computed(() => {
 const containerClasses = computed(() =>
   props.variant === "outline"
     ? [
-        "border-0 border-l-4 border-solid bg-on-surface/3 rounded-lg",
+        "border-0 border-l-4 border-solid bg-surface-container-low rounded-2xl",
         outlineBorderClass.value,
         textIconClasses.value,
       ]
-    : ["rounded-lg", softBgClass.value, textIconClasses.value],
+    : ["rounded-2xl", softBgClass.value, textIconClasses.value],
 );
 </script>
 

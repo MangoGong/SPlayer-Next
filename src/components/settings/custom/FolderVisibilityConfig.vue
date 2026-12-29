@@ -95,14 +95,17 @@ const toggle = async (path: string, visible: boolean) => {
         :get-key="(node) => node.path"
       >
         <template #node="{ node, hasChildren, isExpanded }">
-          <IconLucideChevronRight
+          <IconMaterialSymbolsChevronRightRounded
             v-if="hasChildren"
             class="size-4 shrink-0 transition-transform"
             :class="{ 'rotate-90': isExpanded }"
           />
           <span v-else-if="!search.trim()" class="size-4 shrink-0" />
-          <IconLucideFolderOpen v-if="isExpanded && hasChildren" class="size-4 shrink-0" />
-          <IconLucideFolder v-else class="size-4 shrink-0" />
+          <IconMaterialSymbolsFolderOpenRounded
+            v-if="isExpanded && hasChildren"
+            class="size-4 shrink-0"
+          />
+          <IconMaterialSymbolsFolderRounded v-else class="size-4 shrink-0" />
           <span class="flex-1 truncate text-sm" :title="node.path">{{ node.name }}</span>
           <SSwitch
             :aria-label="node.path"

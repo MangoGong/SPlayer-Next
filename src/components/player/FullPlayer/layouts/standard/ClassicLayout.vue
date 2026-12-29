@@ -44,7 +44,7 @@ const toggleLyric = (): void => {
         :class="lyricVisible ? 'opacity-100' : 'opacity-40'"
         @click="toggleLyric"
       >
-        <template #icon><IconLucideTextQuote /></template>
+        <template #icon><IconMaterialSymbolsFormatQuoteRounded /></template>
       </SButton>
     </template>
   </PlayerTopBar>

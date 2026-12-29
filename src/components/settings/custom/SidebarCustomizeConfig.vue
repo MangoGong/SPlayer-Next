@@ -340,7 +340,7 @@ const handleReset = async (): Promise<void> => {
           class="flex flex-col gap-1.5 p-2"
         >
           <div class="flex items-center gap-2 px-1 min-h-6.5">
-            <IconLucideGripVertical
+            <IconMaterialSymbolsDragIndicatorRounded
               class="group-handle size-4 shrink-0 text-on-surface-variant/40 cursor-grab active:cursor-grabbing"
             />
             <SInput
@@ -361,7 +361,7 @@ const handleReset = async (): Promise<void> => {
             >
               <template #icon>
                 <SIconSwap :active="group.showName">
-                  <template #on><IconLucideType /></template>
+                  <template #on><IconMaterialSymbolsTitleRounded /></template>
                   <template #off><IconSpTypeOff /></template>
                 </SIconSwap>
               </template>
@@ -374,7 +374,7 @@ const handleReset = async (): Promise<void> => {
               round
               @click="removeGroup(gi)"
             >
-              <template #icon><IconLucideTrash2 /></template>
+              <template #icon><IconMaterialSymbolsDeleteRounded /></template>
             </SButton>
           </div>
           <div ref="navListEls" class="flex flex-col gap-1.5" :data-group-list="gi">
@@ -384,7 +384,7 @@ const handleReset = async (): Promise<void> => {
               :data-nav-key="row.key"
               class="flex items-center gap-3 px-2.5 py-1.5 rounded-lg bg-on-surface/4"
             >
-              <IconLucideGripVertical
+              <IconMaterialSymbolsDragIndicatorRounded
                 class="item-handle size-4 shrink-0 text-on-surface-variant/40 cursor-grab active:cursor-grabbing"
               />
               <component
@@ -411,8 +411,8 @@ const handleReset = async (): Promise<void> => {
                 @click="toggleHidden(row.key)"
               >
                 <template #icon>
-                  <IconLucideEyeOff v-if="isHidden(row.key)" />
-                  <IconLucideEye v-else />
+                  <IconMaterialSymbolsVisibilityOffRounded v-if="isHidden(row.key)" />
+                  <IconMaterialSymbolsVisibilityRounded v-else />
                 </template>
               </SButton>
               <div v-else class="size-6.5 shrink-0" />
@@ -427,7 +427,7 @@ const handleReset = async (): Promise<void> => {
         </SCard>
       </div>
       <SButton variant="secondary" block size="small" @click="addGroup">
-        <template #icon><IconLucidePlus /></template>
+        <template #icon><IconMaterialSymbolsAddRounded /></template>
         {{ t("settings.sidebarCustomize.addGroup") }}
       </SButton>
       <div class="flex items-center justify-between px-1">
@@ -448,11 +448,11 @@ const handleReset = async (): Promise<void> => {
             class="flex items-center gap-2 px-1 min-h-6.5 cursor-pointer select-none"
             @click="expandedMy = !expandedMy"
           >
-            <IconLucideChevronRight
+            <IconMaterialSymbolsChevronRightRounded
               class="size-4 shrink-0 text-on-surface-variant/60 transition-transform duration-200"
               :class="expandedMy ? 'rotate-90' : ''"
             />
-            <IconLucideListMusic
+            <IconMaterialSymbolsQueueMusicRounded
               class="size-4.5 shrink-0"
               :class="isHidden(SIDEBAR_GROUP_MY_PLAYLISTS) ? 'opacity-40' : 'opacity-80'"
             />
@@ -470,8 +470,10 @@ const handleReset = async (): Promise<void> => {
               @click.stop="toggleHidden(SIDEBAR_GROUP_MY_PLAYLISTS)"
             >
               <template #icon>
-                <IconLucideEyeOff v-if="isHidden(SIDEBAR_GROUP_MY_PLAYLISTS)" />
-                <IconLucideEye v-else />
+                <IconMaterialSymbolsVisibilityOffRounded
+                  v-if="isHidden(SIDEBAR_GROUP_MY_PLAYLISTS)"
+                />
+                <IconMaterialSymbolsVisibilityRounded v-else />
               </template>
             </SButton>
           </div>
@@ -493,7 +495,7 @@ const handleReset = async (): Promise<void> => {
                         ? t("collection.localPlaylist")
                         : t("collection.onlinePlaylist")
                     }}
-                    <IconLucideChevronDown class="size-3" />
+                    <IconMaterialSymbolsKeyboardArrowDownRounded class="size-3" />
                   </span>
                 </template>
               </SPopselect>
@@ -505,7 +507,7 @@ const handleReset = async (): Promise<void> => {
                 :data-playlist-key="row.key"
                 class="flex items-center gap-3 px-2.5 py-1.5 rounded-lg bg-on-surface/4"
               >
-                <IconLucideGripVertical
+                <IconMaterialSymbolsDragIndicatorRounded
                   class="item-handle size-4 shrink-0 text-on-surface-variant/40 cursor-grab active:cursor-grabbing"
                 />
                 <span
@@ -522,8 +524,8 @@ const handleReset = async (): Promise<void> => {
                   @click="toggleHidden(row.key)"
                 >
                   <template #icon>
-                    <IconLucideEyeOff v-if="isHidden(row.key)" />
-                    <IconLucideEye v-else />
+                    <IconMaterialSymbolsVisibilityOffRounded v-if="isHidden(row.key)" />
+                    <IconMaterialSymbolsVisibilityRounded v-else />
                   </template>
                 </SButton>
               </div>
@@ -542,11 +544,11 @@ const handleReset = async (): Promise<void> => {
             class="flex items-center gap-2 px-1 min-h-6.5 cursor-pointer select-none"
             @click="expandedSubscribed = !expandedSubscribed"
           >
-            <IconLucideChevronRight
+            <IconMaterialSymbolsChevronRightRounded
               class="size-4 shrink-0 text-on-surface-variant/60 transition-transform duration-200"
               :class="expandedSubscribed ? 'rotate-90' : ''"
             />
-            <IconLucideListMusic
+            <IconMaterialSymbolsQueueMusicRounded
               class="size-4.5 shrink-0"
               :class="isHidden(SIDEBAR_GROUP_SUBSCRIBED) ? 'opacity-40' : 'opacity-80'"
             />
@@ -564,8 +566,10 @@ const handleReset = async (): Promise<void> => {
               @click.stop="toggleHidden(SIDEBAR_GROUP_SUBSCRIBED)"
             >
               <template #icon>
-                <IconLucideEyeOff v-if="isHidden(SIDEBAR_GROUP_SUBSCRIBED)" />
-                <IconLucideEye v-else />
+                <IconMaterialSymbolsVisibilityOffRounded
+                  v-if="isHidden(SIDEBAR_GROUP_SUBSCRIBED)"
+                />
+                <IconMaterialSymbolsVisibilityRounded v-else />
               </template>
             </SButton>
           </div>
@@ -577,7 +581,7 @@ const handleReset = async (): Promise<void> => {
                 :data-playlist-key="row.key"
                 class="flex items-center gap-3 px-2.5 py-1.5 rounded-lg bg-on-surface/4"
               >
-                <IconLucideGripVertical
+                <IconMaterialSymbolsDragIndicatorRounded
                   class="item-handle size-4 shrink-0 text-on-surface-variant/40 cursor-grab active:cursor-grabbing"
                 />
                 <span
@@ -594,8 +598,8 @@ const handleReset = async (): Promise<void> => {
                   @click="toggleHidden(row.key)"
                 >
                   <template #icon>
-                    <IconLucideEyeOff v-if="isHidden(row.key)" />
-                    <IconLucideEye v-else />
+                    <IconMaterialSymbolsVisibilityOffRounded v-if="isHidden(row.key)" />
+                    <IconMaterialSymbolsVisibilityRounded v-else />
                   </template>
                 </SButton>
               </div>
