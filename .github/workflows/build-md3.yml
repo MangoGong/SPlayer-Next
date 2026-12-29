@@ -28,11 +28,11 @@ on:
       windows_x64:
         description: "构建 Windows x64（exe / zip）"
         type: boolean
-        default: false
+        default: true
       macos_arm64:
         description: "构建 macOS arm64（dmg / zip）"
         type: boolean
-        default: false
+        default: true
       publish_release:
         description: "滚动发布到 md3-latest Pre-release"
         type: boolean
@@ -67,8 +67,8 @@ jobs:
             PUBLISH="${{ inputs.publish_release }}"
           else
             LINUX="true"
-            WIN="false"
-            MAC="false"
+            WIN="true"
+            MAC="true"
             PUBLISH="true"
           fi
 
