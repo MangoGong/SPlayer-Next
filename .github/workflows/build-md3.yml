@@ -1,0 +1,220 @@
+# MD3 Expressive 分支自用构建与发布
+name: Build MD3 Expressive
+
+on:
+  push:
+    branches:
+      - feat/md3-expressive
+    paths:
+      - "src/**"
+      - "electron/**"
+      - "native/**"
+      - "shared/**"
+      - "public/**"
+      - "resources/**"
+      - "scripts/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "electron-builder.config.ts"
+      - "electron.vite.config.ts"
+      - "tsconfig*.json"
+      - ".github/workflows/build-md3.yml"
+  workflow_dispatch:
+    inputs:
+      linux_x64:
+        description: "构建 Linux x64（pacman / AppImage / tar.gz / deb / rpm）"
+        type: boolean
+        default: true
+      windows_x64:
+        description: "构建 Windows x64（exe / zip）"
+        type: boolean
+        default: false
+      macos_arm64:
+        description: "构建 macOS arm64（dmg / zip）"
+        type: boolean
+        default: false
+      publish_release:
+        description: "滚动发布到 md3-latest Pre-release"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: md3-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24.x
+
+jobs:
+  prepare:
+    name: Prepare Build Matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+      should_release: ${{ steps.set-matrix.outputs.should_release }}
+    steps:
+      - name: Build target matrix
+        id: set-matrix
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            LINUX="${{ inputs.linux_x64 }}"
+            WIN="${{ inputs.windows_x64 }}"
+            MAC="${{ inputs.macos_arm64 }}"
+            PUBLISH="${{ inputs.publish_release }}"
+          else
+            LINUX="true"
+            WIN="false"
+            MAC="false"
+            PUBLISH="true"
+          fi
+
+          MATRIX=$(LINUX="$LINUX" WIN="$WIN" MAC="$MAC" node -e '
+            const items = [];
+            if (process.env.LINUX === "true") {
+              items.push({ name: "Linux x64", runner: "ubuntu-24.04", target: "linux-x64" });
+            }
+            if (process.env.WIN === "true") {
+              items.push({ name: "Windows x64", runner: "windows-latest", target: "windows-x64" });
+            }
+            if (process.env.MAC === "true") {
+              items.push({ name: "macOS arm64", runner: "macos-latest", target: "macos-arm64" });
+            }
+            if (items.length === 0) {
+              console.error("至少需要选择一个构建平台");
+              process.exit(1);
+            }
+            console.log(JSON.stringify({ include: items }));
+          ')
+
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "should_release=$PUBLISH" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build on ${{ matrix.name }}
+    needs: prepare
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Check out git repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target == 'linux-x64' && matrix.runner || '' }}
+          workspaces: ". -> target"
+
+      - name: 安装系统依赖 (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            libasound2-dev libdbus-1-dev libpipewire-0.3-dev libpulse-dev pkg-config clang \
+            rpm libarchive-tools
+
+      - name: Clean workspace
+        shell: bash
+        run: rm -rf dist out
+
+      - name: 移除 .npmrc
+        shell: bash
+        run: rm -f .npmrc
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Dev Version
+        shell: bash
+        run: node scripts/gen-version.cjs dev
+
+      - name: Build ${{ matrix.name }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPDATE_CHANNEL: nightly
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: |
+          case "${{ matrix.target }}" in
+            windows-x64)
+              pnpm build:win --x64 --publish never
+              ;;
+            macos-arm64)
+              pnpm build:mac --arm64 --publish never
+              ;;
+            linux-x64)
+              pnpm build:linux --x64 --publish never
+              ;;
+            *)
+              echo "Unsupported target: ${{ matrix.target }}"
+              exit 1
+              ;;
+          esac
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: SPlayer-Next-MD3-${{ matrix.target }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.rpm
+            dist/*.tar.gz
+            dist/*.pacman
+          compression-level: 0
+          if-no-files-found: error
+
+  release:
+    name: Publish Rolling Pre-release
+    needs: [prepare, build]
+    if: needs.prepare.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: SPlayer-Next-MD3-*
+          merge-multiple: true
+          path: release-assets
+
+      - name: Publish md3-latest pre-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          TAG="md3-latest"
+          SHORT_SHA="${GITHUB_SHA:0:8}"
+          NOTES="自动构建自 \`${GITHUB_REF_NAME}\` @ \`${SHORT_SHA}\`。"
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+          fi
+
+          gh release create "$TAG" release-assets/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "SPlayer-Next MD3 Expressive (${SHORT_SHA})" \
+            --notes "$NOTES" \
+            --prerelease
